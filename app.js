@@ -3626,3 +3626,86 @@ document.addEventListener("DOMContentLoaded", () => {
   updateCountrySummaryPercentage();
   updateFilterStatus();
 });
+/* --- MODALE GUIDE TRANSPORTS & CORRESPONDANCES --- */
+(function initTransportGuideModal() {
+  function ensureTransportModal() {
+    let backdrop = document.getElementById("transport-guide-backdrop");
+    if (backdrop) return backdrop;
+
+    backdrop = document.createElement("div");
+    backdrop.id = "transport-guide-backdrop";
+    backdrop.className = "region-modal-backdrop";
+    backdrop.hidden = true;
+    backdrop.innerHTML = `
+      <div class="region-modal-card" style="max-width: 720px;" role="dialog" aria-modal="true" aria-labelledby="transport-modal-title">
+        <div class="region-modal-header">
+          <div>
+            <h3 id="transport-modal-title">Transports & liaisons</h3>
+            <p class="region-panel-sub" id="transport-modal-subtitle"></p>
+          </div>
+          <button type="button" class="region-close-btn" id="transport-modal-close" aria-label="Fermer">✕</button>
+        </div>
+        <div class="region-modal-list" id="transport-modal-body" style="gap: 1rem;"></div>
+      </div>
+    `;
+    document.body.appendChild(backdrop);
+
+    const closeBtn = backdrop.querySelector("#transport-modal-close");
+    function closeModal() {
+      backdrop.hidden = true;
+      document.body.classList.remove("modal-open");
+    }
+
+    closeBtn.addEventListener("click", closeModal);
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !backdrop.hidden) closeModal();
+    });
+
+    return backdrop;
+  }
+
+  document.addEventListener("click", (event) => {
+    const trigger = event.target.closest("[data-open-transport]");
+    if (!trigger) return;
+
+    const guideKey = trigger.getAttribute("data-open-transport");
+    const guide = window.TRANSPORT_GUIDES && window.TRANSPORT_GUIDES[guideKey];
+    if (!guide) return;
+
+    const backdrop = ensureTransportModal();
+    const titleEl = backdrop.querySelector("#transport-modal-title");
+    const subEl = backdrop.querySelector("#transport-modal-subtitle");
+    const bodyEl = backdrop.querySelector("#transport-modal-body");
+
+    titleEl.textContent = guide.countryTitle || "Transports & liaisons";
+    subEl.textContent = guide.subtitle || "";
+
+    bodyEl.innerHTML = (guide.archipelagos || [])
+      .map((arch) => {
+        const islandsHtml = (arch.islands || [])
+          .map((isl) => `
+            <div class="practical-card" style="margin-bottom: 0.6rem;">
+              <h4>${isl.name}</h4>
+              <p><strong>Inter-îles / accès :</strong> ${isl.interIsland}</p>
+              <p style="margin-top: 4px;"><strong>Sur place :</strong> ${isl.local}</p>
+              ${isl.tips ? `<p style="margin-top: 4px;"><strong>Conseil :</strong> ${isl.tips}</p>` : ""}
+            </div>
+          `)
+          .join("");
+
+        return `
+          <div>
+            <h4 style="color: var(--accent); margin-bottom: 0.5rem; font-size: 1rem;">${arch.name}</h4>
+            ${islandsHtml}
+          </div>
+        `;
+      })
+      .join("");
+
+    backdrop.hidden = false;
+    document.body.classList.add("modal-open");
+  });
+})();
