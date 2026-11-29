@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transports & correspondances</title>
+  <link rel="stylesheet" href="../../style.css">
+  <style>
+    .transport-page-main {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3.5rem;
+    }
+
+    .transport-filter-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.15rem 1.25rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .transport-filter-group + .transport-filter-group {
+      margin-top: 0.9rem;
+      padding-top: 0.85rem;
+      border-top: 1px dashed var(--border);
+    }
+
+    .transport-filter-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .transport-section {
+      margin-top: 2rem;
+      padding-top: 1.35rem;
+      border-top: 1px dashed var(--border);
+    }
+
+    .transport-section:first-of-type {
+      margin-top: 0.5rem;
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .transport-section-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 0.75rem;
+    }
+
+    .transport-island-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 1.25rem 0 0.55rem;
+    }
+
+    .transport-mode-badge {
+      align-self: flex-start;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #99f6e4;
+      margin-bottom: 0.45rem;
+    }
+
+    .transport-card-line {
+      margin: 0.3rem 0;
+      font-size: 0.88rem;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .transport-card-line strong {
+      color: #9a3412;
+    }
+
+    .transport-card-tip {
+      margin-top: 0.65rem;
+      padding: 0.6rem 0.8rem;
+      border-radius: 10px;
+      background: #fff8ee;
+      border-left: 3px solid var(--warm);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .transport-empty-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      text-align: center;
+      color: var(--muted);
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (max-width: 640px) {
+      .transport-page-main {
+        padding: 1rem 0.85rem 3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="transport-page-main">
+    <div class="destination-header-block">
+      <nav class="sticky-nav" aria-label="Retour">
+        <a href="../polynesie-francaise.html" id="back-to-country-link" class="home-link">← Retour</a>
+      </nav>
+      <h1 class="destination-hero-title" id="transport-page-title">Transports &amp; <span>correspondances</span></h1>
+    </div>
+
+    <div class="country-overview-box" style="margin-bottom: 1.25rem;">
+      <p class="country-summary-text" id="transport-page-subtitle" style="margin-bottom: 0;">
+        Chargement des informations de transport...
+      </p>
+    </div>
+
+    <section id="transport-filters-wrapper" class="transport-filter-box" style="display: none;">
+      <div class="transport-filter-group">
+        <span class="transport-filter-label">Archipel / zone</span>
+        <div class="pill-row budget-pills" id="region-filters"></div>
+      </div>
+
+      <div class="transport-filter-group">
+        <span class="transport-filter-label">Mode de transport</span>
+        <div class="pill-row theme-pills" id="mode-filters"></div>
+      </div>
+    </section>
+
+    <div id="transport-page-content"></div>
+  </main>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const countrySlug = (params.get("pays") || "polynesie-francaise").toLowerCase();
+
+      const backLink = document.getElementById("back-to-country-link");
+      if (backLink) {
+        backLink.href = `../${countrySlug}.html`;
+      }
+
+      const MODES = [
+        { key: "all", label: "Tous les modes" },
+        { key: "plane", label: "Avion" },
+        { key: "boat", label: "Bateau / Ferry" },
+        { key: "bus", label: "Bus / Navette" },
+        { key: "car", label: "Voiture / 4x4" },
+        { key: "bike", label: "Vélo / Scoot" }
+      ];
+
+      let activeRegion = "all";
+      let activeMode = "all";
+      let guideData = null;
+
+      function detectModeKey(item) {
+        const raw = `${item.mode || ""} ${item.bestChoice || ""} ${item.route || ""}`.toLowerCase();
+        if (raw.includes("avion") || raw.includes("vol") || raw.includes("air tahiti") || raw.includes("plane")) {
+          return "plane";
+        }
+        if (raw.includes("ferry") || raw.includes("bateau") || raw.includes("navette maritime") || raw.includes("boat") || raw.includes("pirogue")) {
+          return "boat";
+        }
+        if (raw.includes("bus") || raw.includes("truck") || raw.includes("navette")) {
+          return "bus";
+        }
+        if (raw.includes("voiture") || raw.includes("4x4") || raw.includes("location") || raw.includes("car")) {
+          return "car";
+        }
+        if (raw.includes("vélo") || raw.includes("velo") || raw.includes("scooter") || raw.includes("bike")) {
+          return "bike";
+        }
+        return "other";
+      }
+
+      function matchesMode(item) {
+        if (activeMode === "all") return true;
+        return detectModeKey(item) === activeMode;
+      }
+
+      function formatTitleWithHighlight(rawTitle) {
+        if (!rawTitle) return `Transports &amp; <span>correspondances</span>`;
+        const parts = rawTitle.split(" — ");
+        if (parts.length === 2) {
+          return `${parts[0]} — <span>${parts[1]}</span>`;
+        }
+        return rawTitle;
+      }
+
+      function renderCard(item) {
+        const modeLabel = item.mode || item.bestChoice || "Trajet";
+        return `
+          <article class="practical-card">
+            <span class="transport-mode-badge">${modeLabel}</span>
+            <h4>${item.route || "Itinéraire"}</h4>
+            ${item.bestChoice ? `<p class="transport-card-line"><strong>Meilleur choix :</strong> ${item.bestChoice}</p>` : ""}
+            ${item.howTo ? `<p class="transport-card-line">${item.howTo}</p>` : ""}
+            ${(item.priceLocal || item.priceEur) ? `
+              <p class="transport-card-line">
+                <strong>Tarif indicatif :</strong>
+                ${item.priceLocal || ""}${item.priceLocal && item.priceEur ? " · " : ""}${item.priceEur || ""}
+              </p>
+            ` : ""}
+            ${item.alternatives ? `<p class="transport-card-line"><strong>Alternatives :</strong> ${item.alternatives}</p>` : ""}
+            ${item.localTip ? `<div class="transport-card-tip"><strong>Astuce :</strong> ${item.localTip}</div>` : ""}
+          </article>
+        `;
+      }
+
+      function renderFilters() {
+        const wrapper = document.getElementById("transport-filters-wrapper");
+        const regionContainer = document.getElementById("region-filters");
+        const modeContainer = document.getElementById("mode-filters");
+        if (!wrapper || !regionContainer || !modeContainer || !guideData) return;
+
+        wrapper.style.display = "block";
+
+        const regions = guideData.regions || {};
+        const regionButtons = [
+          `<button type="button" class="filter-pill ${activeRegion === "all" ? "is-active" : ""}" data-region="all">Toutes les zones</button>`
+        ];
+
+        Object.entries(regions).forEach(([regKey, regVal]) => {
+          regionButtons.push(
+            `<button type="button" class="filter-pill ${activeRegion === regKey ? "is-active" : ""}" data-region="${regKey}">${regVal.label || regKey}</button>`
+          );
+        });
+
+        regionContainer.innerHTML = regionButtons.join("");
+        regionContainer.querySelectorAll("[data-region]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeRegion = btn.getAttribute("data-region");
+            renderFilters();
+            renderContent();
+          });
+        });
+
+        modeContainer.innerHTML = MODES.map((m) =>
+          `<button type="button" class="filter-pill ${activeMode === m.key ? "is-active" : ""}" data-mode="${m.key}">${m.label}</button>`
+        ).join("");
+
+        modeContainer.querySelectorAll("[data-mode]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeMode = btn.getAttribute("data-mode");
+            renderFilters();
+            renderContent();
+          });
+        });
+      }
+
+      function renderContent() {
+        const container = document.getElementById("transport-page-content");
+        if (!container || !guideData) return;
+
+        let html = "";
+
+        if (activeRegion === "all" && Array.isArray(guideData.generalTips) && guideData.generalTips.length > 0) {
+          const filteredTips = guideData.generalTips.filter(matchesMode);
+          if (filteredTips.length > 0) {
+            html += `
+              <section class="transport-section">
+                <h3 class="transport-section-title">Conseils généraux &amp; liaisons principales</h3>
+                <div class="practical-info-grid">
+                  ${filteredTips.map(renderCard).join("")}
+                </div>
+              </section>
+            `;
+          }
+        }
+
+        const regions = guideData.regions || {};
+        Object.entries(regions).forEach(([regKey, regVal]) => {
+          if (activeRegion !== "all" && activeRegion !== regKey) return;
+
+          const islands = regVal.islands || {};
+          let islandsHtml = "";
+
+          Object.entries(islands).forEach(([islandName, routes]) => {
+            const matchingRoutes = (Array.isArray(routes) ? routes : []).filter(matchesMode);
+            if (matchingRoutes.length > 0) {
+              islandsHtml += `
+                <h4 class="transport-island-title">${islandName}</h4>
+                <div class="practical-info-grid">
+                  ${matchingRoutes.map(renderCard).join("")}
+                </div>
+              `;
+            }
+          });
+
+          if (islandsHtml) {
+            html += `
+              <section class="transport-section">
+                <h3 class="transport-section-title">${regVal.label || regKey}</h3>
+                ${islandsHtml}
+              </section>
+            `;
+          }
+        });
+
+        if (!html) {
+          html = `
+            <div class="transport-empty-box">
+              Aucun trajet ne correspond à cette combinaison de filtres.
+            </div>
+          `;
+        }
+
+        container.innerHTML = html;
+      }
+
+      const script = document.createElement("script");
+      script.src = `transports-${countrySlug}.data.js`;
+
+      script.onload = () => {
+        guideData = window.TRANSPORT_GUIDE_DATA && window.TRANSPORT_GUIDE_DATA[countrySlug];
+        const titleEl = document.getElementById("transport-page-title");
+        const subtitleEl = document.getElementById("transport-page-subtitle");
+        const container = document.getElementById("transport-page-content");
+
+        if (!guideData) {
+          if (subtitleEl) {
+            subtitleEl.textContent = `Aucune donnée trouvée pour "${countrySlug}" dans TRANSPORT_GUIDE_DATA.`;
+          }
+          return;
+        }
+
+        document.title = `${guideData.countryTitle || "Transports"} — Correspondances`;
+        if (titleEl) {
+          titleEl.innerHTML = formatTitleWithHighlight(guideData.countryTitle);
+        }
+        if (subtitleEl) {
+          subtitleEl.textContent = guideData.subtitle || "";
+        }
+
+        renderFilters();
+        renderContent();
+
+        if (container && !container.innerHTML.trim()) {
+          container.innerHTML = `<div class="transport-empty-box">Aucune donnée disponible.</div>`;
+        }
+      };
+
+      script.onerror = () => {
+        const subtitleEl = document.getElementById("transport-page-subtitle");
+        if (subtitleEl) {
+          subtitleEl.textContent = `Impossible de charger le fichier transports-${countrySlug}.data.js dans ce dossier.`;
+        }
+      };
+
+      document.head.appendChild(script);
+    })();
+  </script>
+</body>
+</html>
