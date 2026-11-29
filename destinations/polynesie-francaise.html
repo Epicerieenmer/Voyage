@@ -26,11 +26,17 @@
 
       <div class="practical-info-grid">
         <div class="practical-card">
-          <h4>✈️ Transports & liaisons inter-îles</h4>
-          <p>
-            Arrivée internationale à <span class="place-mention" data-lat="-17.5567" data-lng="-149.6114" data-zoom="11" data-label="Aéroport de Tahiti-Faa'a">Tahiti (Papeete)</span>, liaisons rapides en ferry vers <span class="place-mention" data-lat="-17.5333" data-lng="-149.8333" data-zoom="11" data-label="Moorea">Moorea</span>, vols domestiques (Air Tahiti / Pass multi-îles à réserver tôt) ou navigation en voilier. Sur place : bus autour de Tahiti, vélo/scooter sur les petites îles et 4x4 aux Marquises.
-          </p>
-        </div>
+  <h4>✈️ Transports & liaisons inter-îles</h4>
+  <p>
+    Arrivée internationale à <span class="place-mention" data-lat="-17.5567" data-lng="-149.6114" data-zoom="11" data-label="Aéroport de Tahiti-Faa'a">Tahiti (Papeete)</span>, liaisons rapides en ferry vers <span class="place-mention" data-lat="-17.5333" data-lng="-149.8333" data-zoom="11" data-label="Moorea">Moorea</span>, vols domestiques (Air Tahiti / Pass multi-îles à réserver tôt) ou navigation en voilier. Sur place : bus autour de Tahiti, vélo/scooter sur les petites îles et 4x4 aux Marquises.
+  </p>
+ <a href="js.transports/transports.html?pays=polynesie-francaise" class="transport-detail-btn">
+  Voir toutes les correspondances par île →
+</a>
+
+
+</div>
+
 
         <div class="practical-card">
           <h4>💶 Monnaie (XPF) & budget</h4>
@@ -106,9 +112,12 @@
 
     <div id="destination-dynamic-sections"></div>
   </main>
-
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="../api-client.js"></script>
+  <script src="js.transports/transport-polynesie-francaise.data.js"></script>
   <script src="js.destinations/polynesie-francaise.data.js"></script>
   <script src="../app.js"></script>
 </body>
+
+
 </html>
