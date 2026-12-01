@@ -1,5 +1,5 @@
-const CACHE_NAME = 'carnet-voyage-v1';
-const TILE_CACHE = 'carnet-carte-tuiles-v1';
+const CACHE_NAME = 'carnet-voyage-v2';
+const TILE_CACHE = 'carnet-carte-tuiles-v2';
 
 const CORE_ASSETS = [
   './',
