@@ -1,0 +1,1592 @@
+const DESTINATION_PAGE_DATA = {
+  archipels: [
+    {
+      id: "java",
+      title: "Région : 1. Java & Archipel de Karimunjawa",
+      mapLabel: "Java & Karimunjawa — Jakarta, Bandung, Ciwidey, Lembang, Yogyakarta, Borobudur, Prambanan, Dieng, Karimunjawa, Malang, Bromo, Tumpak Sewu, Kawah Ijen & Banyuwangi",
+      lat: -7.5,
+      lng: 110.8,
+      zoom: 7,
+      intro: "Île la plus peuplée et volcanique d'Indonésie et ses îles associées — Temples de Borobudur et Prambanan, culture de Yogyakarta, plateau de Dieng, archipel de Karimunjawa, caldeira du mont Bromo, cascades de Tumpak Sewu, cratère acide du Kawah Ijen, parcs de l'est (Baluran, Alas Purwo, Meru Betiri, Djawatan), hauts plateaux de Bandung et vieux quartiers de Jakarta.",
+      islands: [
+        {
+          id: "yogyakarta-java-centre",
+          label: "Yogyakarta, Borobudur, Prambanan, Dieng & Karimunjawa",
+          lat: -7.7956,
+          lng: 110.3695,
+          zoom: 9,
+          activities: [
+            {
+              theme: "culture",
+              subtheme: "monument",
+              tags: ["unesco", "bouddhisme", "borobudur", "prambanan"],
+              title: "Temple de Borobudur & ensemble hindou de Prambanan",
+              summary: "Découverte des deux grands ensembles monumentaux près de Yogyakarta : les terrasses et stupas ajourés de Borobudur et les tours de Prambanan (accès encadré / réservation anticipée recommandée).",
+              duration: "Demi-journée à Journée",
+              departure: "Depuis Yogyakarta",
+              price: 45,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 774000,
+              priceUnit: "/p",
+              priceLabel: "~45 € (~774 000 Rp)/p",
+              transport: "🚗 Voiture / 🛵 Scooter",
+              lat: -7.6079,
+              lng: 110.2038
+            },
+            {
+              theme: "culture",
+              subtheme: "spectacle",
+              tags: ["kraton", "ramayana", "yogyakarta", "musée"],
+              title: "Kraton, Taman Sari, musées (Affandi / Wayang Kekayon) & spectacle de Ramayana",
+              summary: "Immersion culturelle à Yogyakarta : palais du sultan, bassins royaux de Taman Sari, musées d'art et danses/spectacles traditionnels.",
+              duration: "Demi-journée à Soirée",
+              departure: "Depuis le centre de Yogyakarta",
+              price: 15,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 258000,
+              priceUnit: "/p",
+              priceLabel: "~15 € (~258 000 Rp)/p",
+              transport: "🚶 À pied / Becak / Grab",
+              lat: -7.8053,
+              lng: 110.3642
+            },
+            {
+              theme: "culture",
+              subtheme: "atelier",
+              tags: ["batik", "artisanat", "yogyakarta", "batik-seno"],
+              title: "Ateliers de batik traditionnel & découverte artisanale à Yogyakarta",
+              summary: "Initiation au dessin à la cire (canting) et aux techniques de teinture du batik javanais dans des ateliers locaux.",
+              duration: "1h30 à 2h30",
+              departure: "Depuis le centre de Yogyakarta",
+              price: 15,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 258000,
+              priceUnit: "/p",
+              priceLabel: "~15 € (~258 000 Rp)/p",
+              transport: "🚶 À pied / Becak / Grab",
+              lat: -7.8014,
+              lng: 110.3647
+            },
+            {
+              theme: "gastronomie",
+              subtheme: "marche",
+              tags: ["food-tour", "malioboro", "yogyakarta", "gudeg"],
+              title: "Balade gourmande (food tour), marchés & spécialités javanaises (gudeg)",
+              summary: "Dégustation de cuisine de rue, plats traditionnels javanais, fruits tropicaux et douceurs locales à Yogyakarta.",
+              duration: "2h à 3h30",
+              departure: "Depuis Yogyakarta",
+              price: 15,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 258000,
+              priceUnit: "/p",
+              priceLabel: "~15 € (~258 000 Rp)/p",
+              transport: "🚶 À pied / Becak / Grab",
+              lat: -7.7926,
+              lng: 110.3658
+            },
+            {
+              theme: "nature",
+              subtheme: "point-de-vue",
+              tags: ["cratères", "lacs", "dieng"],
+              title: "Plateau de Dieng : lacs volcaniques, fumerolles & temples anciens",
+              summary: "Haut plateau volcanique d'altitude offrant des lacs aux teintes minérales, évents soufrés et petits sanctuaires anciens.",
+              duration: "Journée",
+              departure: "Depuis Yogyakarta ou Wonosobo",
+              price: 25,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 430000,
+              priceUnit: "/p",
+              priceLabel: "~25 € (~430 000 Rp)/p",
+              transport: "🚗 Voiture / 🛵 Moto",
+              lat: -7.2064,
+              lng: 109.9056
+            },
+            {
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["îles", "snorkeling", "karimunjawa", "bukit-love"],
+              title: "Séjour îles, plages, Bukit Love & snorkeling dans l'archipel de Karimunjawa",
+              summary: "Eaux limpides, sable blanc, récifs coralliens, excursions snorkeling nord/sud et panoramas depuis Bukit Love au large de Jepara.",
+              duration: "2 à 6 jours",
+              departure: "Depuis Jepara ou Semarang",
+              price: 45,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 774000,
+              priceUnit: "/p",
+              priceLabel: "~45 € (~774 000 Rp)/p",
+              transport: "⛴️ Ferry / Bateau",
+              lat: -5.875,
+              lng: 110.425
+            }
+          ]
+        },
+        {
+          id: "java-est-volcans",
+          label: "Mont Bromo, Malang, Tumpak Sewu, Kawah Ijen & Parcs de l'Est (Baluran / Banyuwangi)",
+          lat: -7.9425,
+          lng: 112.953,
+          zoom: 8,
+          activities: [
+            {
+              theme: "aventure",
+              subtheme: "point-de-vue",
+              tags: ["volcan", "caldeira", "bromo", "seruni"],
+              title: "Lever du soleil sur la caldeira du mont Bromo, mer de sable & cratère",
+              summary: "Panorama matinal sur les cônes volcaniques du Bromo, du Batok et du Semeru depuis Seruni Point/les hauteurs de Tengger, et marche jusqu'au cratère (billet en ligne requis).",
+              duration: "Demi-journée (départ matinal)",
+              departure: "Depuis Cemoro Lawang / Probolinggo",
+              price: 35,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 602000,
+              priceUnit: "/p",
+              priceLabel: "~35 € (~602 000 Rp)/p",
+              transport: "🚙 Jeep 4x4 + 🚶 Randonnée",
+              lat: -7.9425,
+              lng: 112.953
+            },
+            {
+              theme: "aventure",
+              subtheme: "rando",
+              tags: ["cascades", "canyon", "tumpak-sewu", "malang"],
+              title: "Cascades en rideau de Tumpak Sewu, grotte de Tetes & région de Malang",
+              summary: "Amphithéâtre de chutes d'eau entouré de parois végétales et descente encadrée dans le canyon près de Malang/Lumajang.",
+              duration: "Demi-journée à Journée",
+              departure: "Depuis Malang ou Lumajang",
+              price: 20,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 344000,
+              priceUnit: "/p",
+              priceLabel: "~20 € (~344 000 Rp)/p",
+              transport: "🚗 Voiture / 🛵 Moto + 🚶 Marche",
+              lat: -8.2306,
+              lng: 112.9169
+            },
+            {
+              theme: "aventure",
+              subtheme: "rando",
+              tags: ["volcan", "lac-acide", "kawah-ijen"],
+              title: "Ascension nocturne au cratère et lac acide turquoise du Kawah Ijen",
+              summary: "Marche de nuit jusqu'au cratère pour observer les lueurs des gaz soufrés, les porteurs de soufre et le lac turquoise à l'aube.",
+              duration: "Demi-journée (départ de nuit)",
+              departure: "Depuis Banyuwangi / Licin",
+              price: 30,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 516000,
+              priceUnit: "/p",
+              priceLabel: "~30 € (~516 000 Rp)/p",
+              transport: "🚗 Voiture + 🚶 Randonnée",
+              lat: -8.0583,
+              lng: 114.2422
+            },
+            {
+              theme: "nature",
+              subtheme: "parc",
+              tags: ["savane", "faune", "baluran", "djawatan", "banyuwangi"],
+              title: "Parc de Baluran, forêt de Djawatan, Alas Purwo / Meru Betiri & littoral de Banyuwangi",
+              summary: "Savane ouverte (Bama), arbres centenaires moussus de Djawatan, plages sauvages (Pulau Merah, Sukamade, Rajegwesi), village Osing et snorkeling à Bangsring/Tabuhan.",
+              duration: "Journée",
+              departure: "Depuis Banyuwangi",
+              price: 20,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 344000,
+              priceUnit: "/p",
+              priceLabel: "~20 € (~344 000 Rp)/p",
+              transport: "🚗 Voiture / 🛵 Moto",
+              lat: -7.855,
+              lng: 114.375
+            }
+          ]
+        },
+        {
+          id: "java-ouest-jakarta-bandung",
+          label: "Jakarta, Bogor & Hauts Plateaux de Bandung (Ciwidey, Lembang, Rengganis)",
+          lat: -6.2088,
+          lng: 106.8456,
+          zoom: 9,
+          activities: [
+            {
+              theme: "culture",
+              subtheme: "musee",
+              tags: ["histoire", "kota-tua", "jakarta"],
+              title: "Kota Tua (vieux Batavia), Musée national & quartiers de Jakarta",
+              summary: "Architecture coloniale autour de Fatahillah, collections muséales et contrastes urbains de la capitale.",
+              duration: "Demi-journée",
+              departure: "Depuis le centre de Jakarta",
+              price: 5,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 86000,
+              priceUnit: "/p",
+              priceLabel: "~5 € (~86 000 Rp)/p",
+              transport: "🚆 Commuter / Grab / 🚶 À pied",
+              lat: -6.1352,
+              lng: 106.8133
+            },
+            {
+              theme: "nature",
+              subtheme: "parc",
+              tags: ["thé", "cratère", "bandung", "ciwidey", "lembang"],
+              title: "Kawah Putih, Tangkuban Parahu, champs de thé, vallée de Ciwidey, Rengganis & Lembang",
+              summary: "Lac de cratère clair, volcans accessibles, plantations de thé d'altitude, sources thermales, passerelle/tyrolienne à Rengganis et marché flottant de Lembang.",
+              duration: "Journée",
+              departure: "Depuis Bandung",
+              price: 25,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 430000,
+              priceUnit: "/p",
+              priceLabel: "~25 € (~430 000 Rp)/p",
+              transport: "🚗 Voiture / 🛵 Moto",
+              lat: -7.1667,
+              lng: 107.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      id: "bali-nusa",
+      title: "Région : 2. Bali, Nusa Penida, Nusa Lembongan & Nusa Ceningan",
+      mapLabel: "Bali & Îles Nusa — Ubud, Tegallalang, Jatiluwih, Uluwatu, Munduk, Amed, Lovina, Nusa Penida, Nusa Lembongan & Nusa Ceningan",
+      lat: -8.45,
+      lng: 115.25,
+      zoom: 9,
+      intro: "Île de Bali et îles Nusa (Nusa Penida, Nusa Lembongan, Nusa Ceningan) — Rizières en terrasses, temples sacrés, danses traditionnelles, cascades, falaises, surf et récifs.",
+      islands: [
+        {
+          id: "bali-interieur-sud",
+          label: "Bali : Ubud, Rizières, Temples & Côte Sud (Uluwatu, Canggu, Seminyak, Jimbaran)",
+          lat: -8.5069,
+          lng: 115.2625,
+          zoom: 10,
+          activities: [
+            {
+              theme: "nature",
+              subtheme: "rando",
+              tags: ["rizières", "terrasses", "bali", "jatiluwih"],
+              title: "Rizières en terrasses de Tegallalang ou Jatiluwih & Campuhan Ridge Walk",
+              summary: "Terrasses agricoles irriguées (subak) et balades panoramiques entre rizières et collines autour d'Ubud ou du centre de Bali.",
+              duration: "2h à 3h",
+              departure: "Depuis Ubud ou Tabanan",
+              price: 5,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 86000,
+              priceUnit: "/p",
+              priceLabel: "~5 € (~86 000 Rp)/p",
+              transport: "🚗 Voiture / 🛵 Scooter / 🚶 À pied",
+              lat: -8.4312,
+              lng: 115.2792
+            },
+            {
+              theme: "culture",
+              subtheme: "monument",
+              tags: ["temple", "purification", "bali", "gunung-kawi"],
+              title: "Temples de Bali : Tirta Empul, Gunung Kawi, Goa Gajah, Tanah Lot ou Besakih",
+              summary: "Sources sacrées, temples rupestres, sanctuaires en bord de mer ou complexe de Besakih au pied du mont Agung.",
+              duration: "1h30 à 3h",
+              departure: "Depuis Ubud, Canggu ou l'est/sud de Bali",
+              price: 5,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 86000,
+              priceUnit: "/p",
+              priceLabel: "~5 € (~86 000 Rp)/p",
+              transport: "🚗 Voiture / 🛵 Scooter",
+              lat: -8.4222,
+              lng: 115.3136
+            },
+            {
+              theme: "culture",
+              subtheme: "spectacle",
+              tags: ["danse", "kecak", "ubud"],
+              title: "Spectacle de danse traditionnelle balinaise (Kecak, Legong ou Barong)",
+              summary: "Représentations culturelles en soirée à Ubud ou sur les falaises d'Uluwatu face à l'océan.",
+              duration: "1h à 1h30",
+              departure: "Depuis Ubud ou Uluwatu",
+              price: 10,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 172000,
+              priceUnit: "/p",
+              priceLabel: "~10 € (~172 000 Rp)/p",
+              transport: "🚶 À pied / Grab / 🚗 Voiture",
+              lat: -8.5069,
+              lng: 115.2625
+            },
+            {
+              theme: "mer",
+              subtheme: "point-de-vue",
+              tags: ["falaises", "surf", "uluwatu"],
+              title: "Falaises d'Uluwatu, plages du Bukit, surf & littoral sud (Canggu / Seminyak / Jimbaran)",
+              summary: "Promontoires calcaires, spots de surf, criques du sud de Bali et couchers de soleil sur le littoral.",
+              duration: "Demi-journée à Journée",
+              departure: "Depuis Uluwatu / Canggu / Seminyak / Jimbaran",
+              price: 10,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 172000,
+              priceUnit: "/p",
+              priceLabel: "~10 € (~172 000 Rp)/p",
+              transport: "🚗 Voiture / 🛵 Scooter",
+              lat: -8.8292,
+              lng: 115.0849
+            },
+            {
+              theme: "gastronomie",
+              subtheme: "atelier",
+              tags: ["cuisine", "café", "ubud"],
+              title: "Cours de cuisine balinaise, marché local & dégustation de café/épices",
+              summary: "Visite d'un marché matinal, préparation de plats balinais et découverte des cultures de café, cacao et épices.",
+              duration: "2h à 4h",
+              departure: "Depuis Ubud ou Kintamani/Tegallalang",
+              price: 25,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 430000,
+              priceUnit: "/p",
+              priceLabel: "~25 € (~430 000 Rp)/p",
+              transport: "🚗 Voiture / 🛵 Scooter / 🚶 À pied",
+              lat: -8.5069,
+              lng: 115.2625
+            },
+            {
+              theme: "pratique",
+              subtheme: "bien-etre",
+              tags: ["massage", "yoga", "ubud"],
+              title: "Massage balinais traditionnel, spa & séance de yoga",
+              summary: "Soins corporels traditionnels, détente en spa ou cours de yoga dans les studios d'Ubud, Canggu ou Seminyak.",
+              duration: "1h à 1h30",
+              departure: "Depuis Ubud, Canggu ou Seminyak",
+              price: 15,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 258000,
+              priceUnit: "/p",
+              priceLabel: "~15 € (~258 000 Rp)/p",
+              transport: "🚶 À pied / Grab / 🛵 Scooter",
+              lat: -8.51,
+              lng: 115.265
+            }
+          ]
+        },
+        {
+          id: "bali-nord-est-volcans",
+          label: "Bali Nord & Est : Mont Batur, Mont Agung, Munduk, Tirta Gangga, Amed & Lovina",
+          lat: -8.2417,
+          lng: 115.375,
+          zoom: 10,
+          activities: [
+            {
+              theme: "aventure",
+              subtheme: "rando",
+              tags: ["volcan", "lever-de-soleil", "batur-agung"],
+              title: "Ascension du mont Batur ou du mont Agung au lever du soleil",
+              summary: "Randonnée volcanique jusqu'au cratère du Batur ou sur les pentes de l'Agung, point culminant de Bali.",
+              duration: "Demi-journée (départ de nuit)",
+              departure: "Depuis Kintamani / Toya Bungkah / Besakih / Ubud",
+              price: 45,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 774000,
+              priceUnit: "/p",
+              priceLabel: "~45 € (~774 000 Rp)/p",
+              transport: "🚗 Voiture + 🚶 Randonnée",
+              lat: -8.2417,
+              lng: 115.375
+            },
+            {
+              theme: "nature",
+              subtheme: "parc",
+              tags: ["cascades", "lacs", "munduk", "bratan"],
+              title: "Cascades de Munduk / Sekumpul / Banyumala, Ulun Danu Bratan & lacs jumeaux",
+              summary: "Chutes d'eau en forêt d'altitude, temple du lac Bratan et belvédères sur les lacs Buyan et Tamblingan.",
+              duration: "Demi-journée à Journée",
+              departure: "Depuis Munduk, Bedugul ou Ubud",
+              price: 15,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 258000,
+              priceUnit: "/p",
+              priceLabel: "~15 € (~258 000 Rp)/p",
+              transport: "🚗 Voiture / 🛵 Scooter",
+              lat: -8.2739,
+              lng: 115.0725
+            },
+            {
+              theme: "culture",
+              subtheme: "monument",
+              tags: ["palais-eau", "village", "karangasem"],
+              title: "Tirta Gangga, Taman Ujung, Lempuyang & villages de l'est de Bali",
+              summary: "Bassins et jardins aquatiques, portes et temples de l'est de l'île et balades côtières autour de Candidasa/Amed.",
+              duration: "Demi-journée à Journée",
+              departure: "Depuis Candidasa, Amed ou Ubud",
+              price: 15,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 258000,
+              priceUnit: "/p",
+              priceLabel: "~15 € (~258 000 Rp)/p",
+              transport: "🚗 Voiture / 🛵 Scooter",
+              lat: -8.4125,
+              lng: 115.5881
+            },
+            {
+              theme: "mer",
+              subtheme: "plongee",
+              tags: ["snorkeling", "dauphins", "amed-lovina", "tulamben"],
+              title: "Snorkeling/plongée à Amed (Jemeluk / tortues) & Tulamben ou sortie bateau à l'aube à Lovina",
+              summary: "Coraux, petit temple immergé de Jemeluk et épave à Amed/Tulamben sur la côte est, ou sortie matinale en mer depuis Lovina au nord.",
+              duration: "2h à Demi-journée",
+              departure: "Depuis Amed, Tulamben ou Lovina",
+              price: 20,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 344000,
+              priceUnit: "/p",
+              priceLabel: "~20 € (~344 000 Rp)/p",
+              transport: "🚤 Jukung / Bateau",
+              lat: -8.3347,
+              lng: 115.6561
+            }
+          ]
+        },
+        {
+          id: "nusa-penida",
+          label: "Île de Nusa Penida",
+          lat: -8.7275,
+          lng: 115.5444,
+          zoom: 11,
+          activities: [
+            {
+              theme: "mer",
+              subtheme: "point-de-vue",
+              tags: ["falaises", "crique", "nusa-penida"],
+              title: "Falaises de Kelingking, Broken Beach, Angel's Billabong & Diamond Beach (Nusa Penida)",
+              summary: "Côtes escarpées, arches rocheuses, bassins naturels et plages encaissées sur l'île de Nusa Penida.",
+              duration: "Journée",
+              departure: "Depuis Toyapakeh / Sampalan (Nusa Penida)",
+              price: 35,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 602000,
+              priceUnit: "/p",
+              priceLabel: "~35 € (~602 000 Rp)/p",
+              transport: "🚤 Fast-boat + 🚗 Voiture",
+              lat: -8.7511,
+              lng: 115.4733
+            },
+            {
+              theme: "mer",
+              subtheme: "plongee",
+              tags: ["snorkeling", "raies-manta", "nusa-penida"],
+              title: "Snorkeling ou plongée vers Manta Point & Crystal Bay (Nusa Penida)",
+              summary: "Sorties marines le long des falaises et récifs au sud et à l'ouest de Nusa Penida.",
+              duration: "Demi-journée à Journée",
+              departure: "Depuis Nusa Penida ou Sanur",
+              price: 35,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 602000,
+              priceUnit: "/p",
+              priceLabel: "~35 € (~602 000 Rp)/p",
+              transport: "🚤 Bateau",
+              lat: -8.735,
+              lng: 115.458
+            }
+          ]
+        },
+        {
+          id: "nusa-lembongan-ceningan",
+          label: "Îles de Nusa Lembongan & Nusa Ceningan",
+          lat: -8.69,
+          lng: 115.45,
+          zoom: 12,
+          activities: [
+            {
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["mangrove", "pont-jaune", "lembongan-ceningan"],
+              title: "Forêt de mangroves, Blue Lagoon & traversée du pont jaune (Nusa Lembongan & Nusa Ceningan)",
+              summary: "Balade en pirogue dans les mangroves, falaises et lagons de Nusa Ceningan reliée à Lembongan par le pont jaune.",
+              duration: "Demi-journée à Journée",
+              departure: "Depuis Jungutbatu / Mushroom Bay (Nusa Lembongan)",
+              price: 25,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 430000,
+              priceUnit: "/p",
+              priceLabel: "~25 € (~430 000 Rp)/p",
+              transport: "🚤 Fast-boat + 🛵 Scooter / 🚲 Vélo",
+              lat: -8.69,
+              lng: 115.45
+            }
+          ]
+        }
+      ]
+    },
+    {
+      id: "lombok-gili",
+      title: "Région : 3. Lombok, Gili Trawangan, Gili Air, Gili Meno & Secret Gilis",
+      mapLabel: "Lombok & Îles Gili — Kuta Lombok, Bukit Merese, Tetebatu, Rinjani, Pink Beach, Gili Trawangan, Gili Air & Gili Meno",
+      lat: -8.5833,
+      lng: 116.25,
+      zoom: 9,
+      intro: "Île de Lombok et ses archipels d'îles (Gili Trawangan, Gili Air, Gili Meno et Secret Gilis) — Baies, surf, coucher de soleil à Bukit Merese, Tetebatu, Rinjani et récifs.",
+      islands: [
+        {
+          id: "lombok-continent",
+          label: "Île de Lombok : Kuta Lombok, Tetebatu / Senaru / Rinjani & Pink Beach",
+          lat: -8.895,
+          lng: 116.2775,
+          zoom: 10,
+          activities: [
+            {
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["plages", "surf", "kuta-lombok", "bukit-merese"],
+              title: "Plages, surf & coucher de soleil à Bukit Merese (Tanjung Aan, Selong Belanak, Mawun)",
+              summary: "Baies de sable clair, initiation au surf et panoramas sur les collines et l'océan au sud de Lombok.",
+              duration: "Demi-journée à Journée",
+              departure: "Depuis Kuta Lombok",
+              price: 10,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 172000,
+              priceUnit: "/p",
+              priceLabel: "~10 € (~172 000 Rp)/p",
+              transport: "🛵 Scooter / 🚗 Voiture",
+              lat: -8.9072,
+              lng: 116.3131
+            },
+            {
+              theme: "mer",
+              subtheme: "bateau",
+              tags: ["pink-beach", "snorkeling", "ekas", "secret-gilis"],
+              title: "Excursion bateau vers Pink Beach, péninsule d'Ekas ou Secret Gilis",
+              summary: "Sorties côtières et snorkeling vers les criques de sable rosé et îlots moins fréquentés de Lombok.",
+              duration: "Demi-journée à Journée",
+              departure: "Depuis Kuta Lombok ou Sekotong",
+              price: 25,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 430000,
+              priceUnit: "/p",
+              priceLabel: "~25 € (~430 000 Rp)/p",
+              transport: "🚤 Bateau",
+              lat: -8.8667,
+              lng: 116.5167
+            },
+            {
+              theme: "nature",
+              subtheme: "rando",
+              tags: ["rizières", "cascades", "tetebatu-senaru", "sasak"],
+              title: "Rizières de Tetebatu, culture sasak & cascades (Benang Stokel, Benang Kelambu ou Senaru)",
+              summary: "Marches entre rizières en terrasses, plantations, villages sasak et chutes d'eau sur les versants du mont Rinjani.",
+              duration: "Demi-journée à Journée",
+              departure: "Depuis Tetebatu, Senaru ou Kuta Lombok",
+              price: 15,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 258000,
+              priceUnit: "/p",
+              priceLabel: "~15 € (~258 000 Rp)/p",
+              transport: "🚶 À pied + guide / 🚗 Voiture",
+              lat: -8.545,
+              lng: 116.425
+            },
+            {
+              theme: "aventure",
+              subtheme: "rando",
+              tags: ["volcan", "trek", "rinjani", "sembalun"],
+              title: "Trek sur le mont Rinjani (depuis Sembalun ou Senaru)",
+              summary: "Randonnée d'altitude vers le bord de la caldeira et le lac Segara Anak du mont Rinjani.",
+              duration: "2 à 4 jours",
+              departure: "Depuis Sembalun ou Senaru",
+              price: 85,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 1462000,
+              priceUnit: "/p",
+              priceLabel: "~85 € (~1 462 000 Rp)/p",
+              transport: "🚗 Voiture + 🚶 Trek encadré",
+              lat: -8.4117,
+              lng: 116.4575
+            }
+          ]
+        },
+        {
+          id: "gili-trawangan",
+          label: "Île de Gili Trawangan",
+          lat: -8.35,
+          lng: 116.03,
+          zoom: 13,
+          activities: [
+            {
+              theme: "mer",
+              subtheme: "plongee",
+              tags: ["tortues", "snorkeling", "gili-trawangan"],
+              title: "Snorkeling, plongée & tour de l'île à vélo à Gili Trawangan",
+              summary: "Observation des tortues marines, balades côtières à vélo ou à pied et couchers de soleil sur la côte ouest.",
+              duration: "Demi-journée à Journée",
+              departure: "Depuis Gili Trawangan",
+              price: 25,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 430000,
+              priceUnit: "/p",
+              priceLabel: "~25 € (~430 000 Rp)/p",
+              transport: "🚤 Bateau / 🚲 Vélo / 🚶 À pied",
+              lat: -8.35,
+              lng: 116.03
+            }
+          ]
+        },
+        {
+          id: "gili-air-meno",
+          label: "Îles de Gili Air & Gili Meno",
+          lat: -8.3583,
+          lng: 116.0667,
+          zoom: 13,
+          activities: [
+            {
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["lagon", "snorkeling", "gili-air-meno", "basket-nest"],
+              title: "Snorkeling (tortues & statues sous-marines) & détente entre Gili Air et Gili Meno",
+              summary: "Eaux calmes, récifs coralliens, tortues, installations sous-marines et atmosphère paisible sur les deux îles voisines.",
+              duration: "Demi-journée à Journée",
+              departure: "Depuis Gili Air ou Gili Meno",
+              price: 20,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 344000,
+              priceUnit: "/p",
+              priceLabel: "~20 € (~344 000 Rp)/p",
+              transport: "🚤 Bateau / 🚲 Vélo / 🚶 À pied",
+              lat: -8.3583,
+              lng: 116.0667
+            }
+          ]
+        }
+      ]
+    },
+    {
+      id: "flores-komodo-sumbawa-sumba",
+      title: "Région : 4. Komodo, Rinca, Flores, Sumbawa, Sumba, Alor & Rote",
+      mapLabel: "Petites îles de la Sonde — Padar, Komodo, Rinca, Kanawa, Flores, Sumbawa, Sumba, Alor & Rote",
+      lat: -8.65,
+      lng: 120.2,
+      zoom: 7,
+      intro: "Îles du parc de Komodo (Padar, Komodo, Rinca, Kanawa), île de Flores (Labuan Bajo, Wae Rebo, Bajawa, Kelimutu), Sumbawa, Sumba et îles orientales de la Sonde (Alor, Rote).",
+      islands: [
+        {
+          id: "iles-komodo-rinca-padar",
+          label: "Îles de Komodo, Rinca, Padar & Kanawa",
+          lat: -8.55,
+          lng: 119.55,
+          zoom: 10,
+          activities: [
+            {
+              theme: "mer",
+              subtheme: "bateau",
+              tags: ["croisière", "padar", "komodo-rinca", "kanawa"],
+              title: "Sortie bateau ou croisière vers Padar, Komodo/Rinca, Kanawa & Pink Beach",
+              summary: "Crêtes de Padar, plages coralliennes, snorkeling et observation encadrée des varans sur Komodo ou Rinca.",
+              duration: "Journée ou Croisière",
+              departure: "Depuis le port de Labuan Bajo",
+              price: 95,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 1634000,
+              priceUnit: "/p",
+              priceLabel: "~95 € (~1 634 000 Rp)/p",
+              transport: "🚤 Bateau",
+              lat: -8.6556,
+              lng: 119.5833
+            }
+          ]
+        },
+        {
+          id: "ile-flores",
+          label: "Île de Flores : Labuan Bajo, Wae Rebo, Ruteng, Bajawa & Kelimutu",
+          lat: -8.7714,
+          lng: 121.8197,
+          zoom: 8,
+          activities: [
+            {
+              theme: "culture",
+              subtheme: "tradition",
+              tags: ["village", "montagne", "wae-rebo", "bajawa"],
+              title: "Village d'altitude de Wae Rebo, rizières de Ruteng & villages traditionnels de Bajawa",
+              summary: "Maisons coniques mbaru niang en forêt, rizières en toile d'araignée, sources chaudes et villages de Flores.",
+              duration: "1 à 3 jours",
+              departure: "Depuis Denge / Ruteng / Bajawa",
+              price: 45,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 774000,
+              priceUnit: "/p",
+              priceLabel: "~45 € (~774 000 Rp)/p",
+              transport: "🚗 Voiture + 🚶 Randonnée",
+              lat: -8.7686,
+              lng: 120.2856
+            },
+            {
+              theme: "nature",
+              subtheme: "point-de-vue",
+              tags: ["lacs-volcaniques", "montagne", "kelimutu"],
+              title: "Lacs volcaniques de Kelimutu au lever du soleil",
+              summary: "Découverte des trois cratères aux lacs de couleurs variables au sommet du mont Kelimutu près de Moni.",
+              duration: "Matinée",
+              departure: "Depuis Moni ou Ende",
+              price: 20,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 344000,
+              priceUnit: "/p",
+              priceLabel: "~20 € (~344 000 Rp)/p",
+              transport: "🚗 Voiture / 🛵 Moto + 🚶 Marche",
+              lat: -8.7714,
+              lng: 121.8197
+            }
+          ]
+        },
+        {
+          id: "ile-sumbawa",
+          label: "Île de Sumbawa (Lakey Peak, Moyo & Satonda)",
+          lat: -8.65,
+          lng: 117.75,
+          zoom: 8,
+          activities: [
+            {
+              theme: "mer",
+              subtheme: "plongee",
+              tags: ["surf", "îles", "sumbawa", "moyo"],
+              title: "Surf, plages & îles autour de Sumbawa (Lakey Peak, île de Moyo & Satonda)",
+              summary: "Littoral sauvage, vagues réputées et îles préservées à l'est de Lombok.",
+              duration: "2 à 5 jours",
+              departure: "Depuis Bima / Dompu ou Sumbawa Besar",
+              price: 55,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 946000,
+              priceUnit: "/p",
+              priceLabel: "~55 € (~946 000 Rp)/p",
+              transport: "🚗 Voiture + 🚤 Bateau",
+              lat: -8.73,
+              lng: 118.38
+            }
+          ]
+        },
+        {
+          id: "ile-sumba",
+          label: "Île de Sumba (Est & Ouest — Savanes, Mégalithes, Cascades & Plages)",
+          lat: -9.65,
+          lng: 120.25,
+          zoom: 8,
+          activities: [
+            {
+              theme: "aventure",
+              subtheme: "route-panoramique",
+              tags: ["savanes", "mégalithes", "sumba"],
+              title: "Découverte de Sumba : collines et savanes, mégalithes, cascades & plages",
+              summary: "Grands espaces sauvages, villages traditionnels, pierres levées et littoraux peu fréquentés sur l'île de Sumba.",
+              duration: "3 à 5 jours",
+              departure: "Depuis Tambolaka ou Waingapu",
+              price: 65,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 1118000,
+              priceUnit: "/p",
+              priceLabel: "~65 € (~1 118 000 Rp)/p",
+              transport: "🚗 Voiture / 🛵 Moto",
+              lat: -9.65,
+              lng: 120.25
+            }
+          ]
+        },
+        {
+          id: "iles-alor-rote",
+          label: "Îles d'Alor & de Rote (Extrême Sud-Est de la Sonde)",
+          lat: -8.25,
+          lng: 124.5,
+          zoom: 8,
+          activities: [
+            {
+              theme: "mer",
+              subtheme: "plongee",
+              tags: ["plongée", "surf", "alor-rote"],
+              title: "Plongée sur les détroits d'Alor ou surf & plages sur l'île de Rote",
+              summary: "Fonds marins riches dans l'archipel d'Alor et vagues / plages tranquilles au sud de Timor occidental sur Rote.",
+              duration: "3 à 5 jours",
+              departure: "Depuis Kalabahi (Alor) ou Ba'a (Rote)",
+              price: 70,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 1204000,
+              priceUnit: "/p",
+              priceLabel: "~70 € (~1 204 000 Rp)/p",
+              transport: "✈️ Vol régional + 🚤 Bateau / 🛵 Moto",
+              lat: -8.25,
+              lng: 124.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      id: "sumatra",
+      title: "Région : 5. Sumatra & Île de Samosir",
+      mapLabel: "Sumatra & Samosir — Lac Toba, Île de Samosir, Bukit Lawang (Leuser), Berastagi, Bukittinggi & Vallée de Harau",
+      lat: 2.68,
+      lng: 98.85,
+      zoom: 7,
+      intro: "Grande île sauvage de Sumatra et île volcanique de Samosir au cœur du lac Toba — Forêt tropicale de Gunung Leuser, volcans de Berastagi et culture minangkabau.",
+      islands: [
+        {
+          id: "samosir-lac-toba",
+          label: "Île de Samosir & Lac Toba",
+          lat: 2.6844,
+          lng: 98.8756,
+          zoom: 10,
+          activities: [
+            {
+              theme: "nature",
+              subtheme: "point-de-vue",
+              tags: ["lac-volcanique", "culture", "samosir-toba", "batak"],
+              title: "Exploration de l'île de Samosir, villages batak & panoramas sur le lac Toba",
+              summary: "Balades à vélo, scooter ou voiture autour de l'île de Samosir, découverte des maisons batak et points de vue sur la caldeira.",
+              duration: "1 à 3 jours",
+              departure: "Depuis Tuk-Tuk / Samosir ou Parapat",
+              price: 15,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 258000,
+              priceUnit: "/p",
+              priceLabel: "~15 € (~258 000 Rp)/p",
+              transport: "⛴️ Ferry + 🛵 Scooter / 🚗 Voiture",
+              lat: 2.6844,
+              lng: 98.8756
+            }
+          ]
+        },
+        {
+          id: "sumatra-nord-leuser-berastagi",
+          label: "Sumatra Nord : Bukit Lawang (Gunung Leuser) & Berastagi",
+          lat: 3.5536,
+          lng: 98.1286,
+          zoom: 9,
+          activities: [
+            {
+              theme: "aventure",
+              subtheme: "rando",
+              tags: ["jungle", "orangs-outans", "bukit-lawang", "leuser"],
+              title: "Randonnée encadrée en forêt tropicale à Bukit Lawang (parc de Gunung Leuser)",
+              summary: "Marche en jungle et balade fluviale le long des rivières à la lisière du parc national de Gunung Leuser.",
+              duration: "Demi-journée à Plusieurs jours",
+              departure: "Depuis Bukit Lawang",
+              price: 45,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 774000,
+              priceUnit: "/p",
+              priceLabel: "~45 € (~774 000 Rp)/p",
+              transport: "🚶 Randonnée + guide agréé",
+              lat: 3.5536,
+              lng: 98.1286
+            },
+            {
+              theme: "aventure",
+              subtheme: "rando",
+              tags: ["volcan", "randonnée", "berastagi", "sibayak"],
+              title: "Ascension du mont Sibayak ou Sinabung depuis Berastagi",
+              summary: "Randonnée volcanique sur les hauteurs de Berastagi avec fumerolles et vue sur les vallées du nord de Sumatra.",
+              duration: "Demi-journée",
+              departure: "Depuis Berastagi",
+              price: 15,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 258000,
+              priceUnit: "/p",
+              priceLabel: "~15 € (~258 000 Rp)/p",
+              transport: "🚗 Voiture / Bus + 🚶 Randonnée",
+              lat: 3.2414,
+              lng: 98.5228
+            }
+          ]
+        },
+        {
+          id: "sumatra-ouest-minangkabau",
+          label: "Sumatra Ouest : Bukittinggi, Vallée de Harau & Pays Minangkabau",
+          lat: -0.3056,
+          lng: 100.3692,
+          zoom: 9,
+          activities: [
+            {
+              theme: "culture",
+              subtheme: "monument",
+              tags: ["minangkabau", "canyon", "bukittinggi", "harau"],
+              title: "Gorges de Sianok, vallée de Harau & patrimoine minangkabau (Bukittinggi)",
+              summary: "Falaises entourant les rizières, cascades de Harau et maisons à toits recourbés dans l'ouest de Sumatra.",
+              duration: "1 à 2 jours",
+              departure: "Depuis Bukittinggi",
+              price: 15,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 258000,
+              priceUnit: "/p",
+              priceLabel: "~15 € (~258 000 Rp)/p",
+              transport: "🚗 Voiture / 🛵 Scooter",
+              lat: -0.3056,
+              lng: 100.3692
+            }
+          ]
+        }
+      ]
+    },
+    {
+      id: "sulawesi-borneo",
+      title: "Région : 6. Sulawesi, Bunaken, Wakatobi & Bornéo (Kalimantan)",
+      mapLabel: "Sulawesi & Bornéo — Tana Toraja, Lac Tempe, Pantai Bira, Île de Bunaken, Tomohon, Îles Wakatobi & Tanjung Puting",
+      lat: -2.97,
+      lng: 119.9,
+      zoom: 6,
+      intro: "Sulawesi et ses îles (Bunaken, Wakatobi) ainsi que Bornéo/Kalimantan (Tanjung Puting) — Traditions toraja, récifs coralliens et navigation fluviale.",
+      islands: [
+        {
+          id: "sulawesi-tana-toraja",
+          label: "Sulawesi Sud : Tana Toraja (Rantepao), Lac Tempe & Pantai Bira",
+          lat: -2.9736,
+          lng: 119.8975,
+          zoom: 8,
+          activities: [
+            {
+              theme: "culture",
+              subtheme: "tradition",
+              tags: ["tongkonan", "toraja", "rantepao"],
+              title: "Villages tongkonan, rizières & sites funéraires de Tana Toraja (Rantepao)",
+              summary: "Découverte de l'architecture traditionnelle toraja, des marchés de Rantepao et des vallées des hautes terres.",
+              duration: "1 à 5 jours",
+              departure: "Depuis Rantepao ou Makale",
+              price: 25,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 430000,
+              priceUnit: "/p",
+              priceLabel: "~25 € (~430 000 Rp)/p",
+              transport: "🚗 Voiture / 🛵 Moto + guide local",
+              lat: -2.9736,
+              lng: 119.8975
+            },
+            {
+              theme: "mer",
+              subtheme: "bateau",
+              tags: ["lac", "plages", "tempe-bira"],
+              title: "Balade sur le lac Tempe & plages/plongée à Pantai Bira",
+              summary: "Maisons flottantes sur le lac Tempe et sable clair/eaux claires à Pantai Bira à la pointe sud de Sulawesi.",
+              duration: "2 à 5 jours",
+              departure: "Depuis Sengkang ou Bulukumba / Pantai Bira",
+              price: 30,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 516000,
+              priceUnit: "/p",
+              priceLabel: "~30 € (~516 000 Rp)/p",
+              transport: "🚤 Bateau + 🚗 Voiture",
+              lat: -5.6167,
+              lng: 120.45
+            }
+          ]
+        },
+        {
+          id: "ile-bunaken-tomohon",
+          label: "Île de Bunaken & Hauts Plateaux de Tomohon (Nord Sulawesi)",
+          lat: 1.6222,
+          lng: 124.7564,
+          zoom: 10,
+          activities: [
+            {
+              theme: "mer",
+              subtheme: "plongee",
+              tags: ["plongée", "snorkeling", "bunaken-tomohon"],
+              title: "Snorkeling ou plongée sur l'île de Bunaken & excursions autour de Tomohon",
+              summary: "Tombants coralliens de Bunaken au nord de Manado et paysages volcaniques/marchés autour de Tomohon.",
+              duration: "Demi-journée à Journée",
+              departure: "Depuis Manado ou Tomohon",
+              price: 40,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 688000,
+              priceUnit: "/p",
+              priceLabel: "~40 € (~688 000 Rp)/p",
+              transport: "🚤 Bateau + 🚗 Voiture",
+              lat: 1.6222,
+              lng: 124.7564
+            }
+          ]
+        },
+        {
+          id: "iles-wakatobi",
+          label: "Archipel de Wakatobi (Wanci, Hoga, Tomia & Binongko)",
+          lat: -5.35,
+          lng: 123.5833,
+          zoom: 9,
+          activities: [
+            {
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["récifs", "îles", "wakatobi", "hoga-tomia"],
+              title: "Exploration des îles et récifs de Wakatobi (Wanci, Hoga, Tomia & Binongko)",
+              summary: "Lagons, plages paisibles et coraux préservés dans l'archipel de Wakatobi au sud-est de Sulawesi.",
+              duration: "Plusieurs jours",
+              departure: "Depuis Wanci / Hoga / Tomia / Binongko",
+              price: 75,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 1290000,
+              priceUnit: "/p",
+              priceLabel: "~75 € (~1 290 000 Rp)/p",
+              transport: "🚤 Bateau",
+              lat: -5.35,
+              lng: 123.5833
+            }
+          ]
+        },
+        {
+          id: "borneo-tanjung-puting",
+          label: "Bornéo / Kalimantan : Tanjung Puting",
+          lat: -2.75,
+          lng: 111.95,
+          zoom: 10,
+          activities: [
+            {
+              theme: "nature",
+              subtheme: "bateau",
+              tags: ["klotok", "faune", "tanjung-puting", "bornéo"],
+              title: "Croisière fluviale en klotok & observation de la faune à Tanjung Puting",
+              summary: "Navigation sur la rivière Sekonyer en bateau traditionnel (klotok) au cœur de la forêt tropicale de Bornéo.",
+              duration: "2 à 3 jours",
+              departure: "Depuis Kumai / Pangkalan Bun",
+              price: 95,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 1634000,
+              priceUnit: "/p",
+              priceLabel: "~95 € (~1 634 000 Rp)/p",
+              transport: "🚤 Bateau klotok",
+              lat: -2.75,
+              lng: 111.95
+            }
+          ]
+        }
+      ]
+    },
+    {
+      id: "papouasie-raja-ampat",
+      title: "Région : 7. Raja Ampat (Waigeo, Batanta, Salawati, Kri, Arborek, Misool, Wayag) & Papouasie",
+      mapLabel: "Raja Ampat & Papouasie — Waigeo, Batanta, Salawati, Piaynemo, Kri, Arborek, Wayag, Misool & Vallée de Baliem",
+      lat: -0.55,
+      lng: 130.5,
+      zoom: 8,
+      intro: "Îles de Raja Ampat (Waigeo, Batanta, Salawati, Kri, Arborek, Wayag, Misool) et hautes vallées de Papouasie — Îlots calcaires, lagons, snorkeling/plongée et randonnées.",
+      islands: [
+        {
+          id: "raja-ampat-waigeo-batanta-kri-arborek",
+          label: "Îles de Waigeo, Batanta, Salawati, Kri, Arborek & Piaynemo",
+          lat: -0.5567,
+          lng: 130.5256,
+          zoom: 10,
+          activities: [
+            {
+              theme: "mer",
+              subtheme: "point-de-vue",
+              tags: ["karsts", "lagon", "piaynemo-kri-arborek", "waigeo-batanta"],
+              title: "Belvédère de Piaynemo, récifs & villages (Kri / Arborek) et îles de Waigeo, Batanta & Salawati",
+              summary: "Panorama sur les îlots calcaires, snorkeling/plongée sur les récifs, cascades/jungle et découverte des îles de Raja Ampat.",
+              duration: "Journée ou Séjour",
+              departure: "Depuis Waisai / Kri / Arborek / Sorong",
+              price: 95,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 1634000,
+              priceUnit: "/p",
+              priceLabel: "~95 € (~1 634 000 Rp)/p",
+              transport: "🚤 Speedboat / Bateau",
+              lat: -0.5567,
+              lng: 130.5256
+            }
+          ]
+        },
+        {
+          id: "raja-ampat-misool-wayag",
+          label: "Îles de Misool & Archipel de Wayag",
+          lat: -1.85,
+          lng: 130.15,
+          zoom: 9,
+          activities: [
+            {
+              theme: "mer",
+              subtheme: "bateau",
+              tags: ["lagons", "falaises", "misool-wayag"],
+              title: "Sorties bateau ou croisière vers les lagons et îlots de Misool & Wayag",
+              summary: "Lacs marins, grottes, plages et formations karstiques emblématiques de Raja Ampat.",
+              duration: "Journée ou Croisière",
+              departure: "Depuis Misool, Waisai ou Sorong",
+              price: 100,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 1720000,
+              priceUnit: "/p",
+              priceLabel: "~100 € (~1 720 000 Rp)/p",
+              transport: "🚤 Bateau / Croisière",
+              lat: -1.85,
+              lng: 130.15
+            }
+          ]
+        },
+        {
+          id: "papouasie-vallee-baluem",
+          label: "Papouasie : Wamena & Vallée de Baliem",
+          lat: -4.1,
+          lng: 138.95,
+          zoom: 9,
+          activities: [
+            {
+              theme: "aventure",
+              subtheme: "rando",
+              tags: ["trek", "vallée", "baliem"],
+              title: "Marche entre villages et vallées de la vallée de Baliem (Wamena)",
+              summary: "Randonnée sur les hauts plateaux de Papouasie entre rivières, jardins et villages traditionnels.",
+              duration: "2 à 5 jours",
+              departure: "Depuis Wamena",
+              price: 75,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 1290000,
+              priceUnit: "/p",
+              priceLabel: "~75 € (~1 290 000 Rp)/p",
+              transport: "🚶 Randonnée + 🚗 Voiture",
+              lat: -4.1,
+              lng: 138.95
+            }
+          ]
+        }
+      ]
+    },
+    {
+      id: "moluques",
+      title: "Région : 8. Moluques (Banda, Ambon, Seram, Ternate, Tidore, Halmahera, Morotai & Îles Kei)",
+      mapLabel: "Moluques — Banda Neira, Pulau Hatta, Pulau Ai, Ambon, Saparua, Seram, Ternate, Tidore, Halmahera, Morotai & Îles Kei",
+      lat: -3.7,
+      lng: 128.18,
+      zoom: 6,
+      intro: "Archipel des îles aux épices — Forts coloniaux, muscade et girofle à Banda Neira, plongée et muck diving à Ambon, randonnées à Seram, sultanats et volcans au nord (Ternate, Tidore, Halmahera, Morotai) et plages de sable blanc aux îles Kei.",
+      islands: [
+        {
+          id: "iles-banda",
+          label: "Îles Banda (Banda Neira, Pulau Hatta, Pulau Ai & Gunung Api)",
+          lat: -4.5247,
+          lng: 129.8989,
+          zoom: 11,
+          activities: [
+            {
+              theme: "culture",
+              subtheme: "monument",
+              tags: ["épices", "forts", "banda-neira"],
+              title: "Forts coloniaux (Fort Belgica / Fort Nassau), plantations de muscade & volcan Gunung Api à Banda Neira",
+              summary: "Découverte de l'histoire du commerce des épices, des forteresses, des séchoirs à muscade/girofle et de l'ascension du Gunung Api.",
+              duration: "1 à 3 jours",
+              departure: "Depuis Banda Neira",
+              price: 25,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 430000,
+              priceUnit: "/p",
+              priceLabel: "~25 € (~430 000 Rp)/p",
+              transport: "🚶 À pied / 🚤 Navette / 🚶 Randonnée",
+              lat: -4.5247,
+              lng: 129.8989
+            },
+            {
+              theme: "mer",
+              subtheme: "plongee",
+              tags: ["coraux", "snorkeling", "pulau-hatta-ai"],
+              title: "Snorkeling, plongée & îles de Pulau Hatta et Pulau Ai",
+              summary: "Jardins de corail, tombants, plages tranquilles et séjours insulaires autour de Banda Neira.",
+              duration: "Demi-journée à Plusieurs jours",
+              departure: "Depuis Banda Neira / Pulau Hatta / Pulau Ai",
+              price: 45,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 774000,
+              priceUnit: "/p",
+              priceLabel: "~45 € (~774 000 Rp)/p",
+              transport: "🚤 Bateau",
+              lat: -4.5833,
+              lng: 130.05
+            }
+          ]
+        },
+        {
+          id: "ambon-saparua-seram",
+          label: "Îles d'Ambon, Saparua & Seram (Parc de Manusela / Mont Binaya)",
+          lat: -3.6954,
+          lng: 128.1814,
+          zoom: 8,
+          activities: [
+            {
+              theme: "mer",
+              subtheme: "plongee",
+              tags: ["muck-diving", "histoire", "ambon-saparua"],
+              title: "Plongée/muck diving à Ambon, Natsepa Beach, Fort Victoria & île de Saparua",
+              summary: "Fonds marins de la baie d'Ambon, musée Siwalima, patrimoine colonial et plages/récifs d'Ambon et Saparua.",
+              duration: "1 à 3 jours",
+              departure: "Depuis Ambon ou Saparua",
+              price: 45,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 774000,
+              priceUnit: "/p",
+              priceLabel: "~45 € (~774 000 Rp)/p",
+              transport: "🚗 Voiture + 🚤 Bateau",
+              lat: -3.6954,
+              lng: 128.1814
+            },
+            {
+              theme: "aventure",
+              subtheme: "rando",
+              tags: ["trek", "jungle", "seram-manusela"],
+              title: "Randonnée en forêt et montagne sur l'île de Seram (parc de Manusela / mont Binaya)",
+              summary: "Trekking en forêt tropicale, villages traditionnels et reliefs d'altitude sur la grande île de Seram.",
+              duration: "2 à 6 jours",
+              departure: "Depuis Masohi / Sawai (Seram)",
+              price: 75,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 1290000,
+              priceUnit: "/p",
+              priceLabel: "~75 € (~1 290 000 Rp)/p",
+              transport: "🚗 Voiture + 🚤 Bateau + 🚶 Trek",
+              lat: -3.15,
+              lng: 129.55
+            }
+          ]
+        },
+        {
+          id: "moluques-nord-kei",
+          label: "Nord Moluques (Ternate, Tidore, Halmahera, Morotai) & Îles Kei",
+          lat: 0.7833,
+          lng: 127.3667,
+          zoom: 7,
+          activities: [
+            {
+              theme: "culture",
+              subtheme: "monument",
+              tags: ["sultanats", "volcans", "ternate-tidore-halmahera"],
+              title: "Sultanats, forts & volcans du nord des Moluques (Ternate, Tidore, Halmahera & Morotai)",
+              summary: "Palais des sultans, Fort Oranje, volcans Gamalama, Ibu ou Dukono, ornithologie à Halmahera et histoire/côtes à Morotai.",
+              duration: "2 à 6 jours",
+              departure: "Depuis Ternate, Sofifi / Tobelo (Halmahera) ou Morotai",
+              price: 65,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 1118000,
+              priceUnit: "/p",
+              priceLabel: "~65 € (~1 118 000 Rp)/p",
+              transport: "🚗 Voiture + 🚤 Bateau + 🚶 Randonnée",
+              lat: 0.7833,
+              lng: 127.3667
+            },
+            {
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["plages", "sable-blanc", "îles-kei"],
+              title: "Plages de sable blanc (Ohoidertawun / Pasir Panjang) & îles de l'archipel de Kei",
+              summary: "Littoraux tranquilles, eaux claires et îles peu fréquentées au sud-est de la mer de Banda.",
+              duration: "2 à 5 jours",
+              departure: "Depuis Langgur / Tual (Îles Kei)",
+              price: 55,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 946000,
+              priceUnit: "/p",
+              priceLabel: "~55 € (~946 000 Rp)/p",
+              transport: "🚗 Voiture + 🚤 Bateau",
+              lat: -5.6667,
+              lng: 132.75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      id: "belitung-bangka-mentawai",
+      title: "Région : 9. Îles de Sumatra (Belitung, Bangka & Mentawai)",
+      mapLabel: "Belitung, Bangka & Mentawai — Tanjung Tinggi, Île Lengkuas, Siberut, Sipora & Pagai",
+      lat: -2.75,
+      lng: 107.65,
+      zoom: 7,
+      intro: "Îles satellites de Sumatra — Blocs de granit et eaux turquoise à Belitung et Bangka, et vagues d'océan Indien et forêts à l'archipel des Mentawai.",
+      islands: [
+        {
+          id: "belitung-bangka",
+          label: "Îles de Belitung & Bangka",
+          lat: -2.7425,
+          lng: 107.6386,
+          zoom: 10,
+          activities: [
+            {
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["granit", "îlots", "belitung", "lengkuas"],
+              title: "Rochers granitiques de Tanjung Tinggi, phare de l'île Lengkuas & island hopping à Belitung",
+              summary: "Sorties bateau entre les îlots granitiques, plages de sable blanc et eaux calmes autour de Tanjung Pandan et Belitung.",
+              duration: "Demi-journée à Journée",
+              departure: "Depuis Tanjung Pandan / Tanjung Tinggi (Belitung)",
+              price: 35,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 602000,
+              priceUnit: "/p",
+              priceLabel: "~35 € (~602 000 Rp)/p",
+              transport: "🚤 Bateau + 🚗 Voiture / 🛵 Scooter",
+              lat: -2.7425,
+              lng: 107.6386
+            },
+            {
+              theme: "mer",
+              subtheme: "plongee",
+              tags: ["plages", "côte", "bangka"],
+              title: "Plages, formations rocheuses & littoral de l'île de Bangka",
+              summary: "Côtes bordées de rochers, baies tranquilles et découvertes locales sur l'île de Bangka.",
+              duration: "Demi-journée à Journée",
+              departure: "Depuis Sungailiat / Pangkal Pinang (Bangka)",
+              price: 25,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 430000,
+              priceUnit: "/p",
+              priceLabel: "~25 € (~430 000 Rp)/p",
+              transport: "🚗 Voiture / 🛵 Scooter",
+              lat: -1.86,
+              lng: 106.11
+            }
+          ]
+        },
+        {
+          id: "iles-mentawai",
+          label: "Archipel des Mentawai (Siberut, Sipora & Pagai)",
+          lat: -2.05,
+          lng: 99.65,
+          zoom: 8,
+          activities: [
+            {
+              theme: "mer",
+              subtheme: "surf",
+              tags: ["surf", "vagues", "mentawai", "sipora"],
+              title: "Sessions de surf & bateaux vers les spots des îles Mentawai (Sipora, Siberut & Pagai)",
+              summary: "Vagues réputées de l'océan Indien au large de Sumatra, accessibles en ferry rapide ou bateau de charter.",
+              duration: "Plusieurs jours",
+              departure: "Depuis Padang / Tuapejat (Sipora) / Siberut",
+              price: 95,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 1634000,
+              priceUnit: "/p",
+              priceLabel: "~95 € (~1 634 000 Rp)/p",
+              transport: "⛴️ Ferry rapide / 🚤 Bateau",
+              lat: -2.05,
+              lng: 99.65
+            },
+            {
+              theme: "aventure",
+              subtheme: "rando",
+              tags: ["forêt", "immersion", "siberut"],
+              title: "Marche en forêt tropicale & découverte culturelle sur l'île de Siberut",
+              summary: "Sentiers en forêt humide, rivières et rencontres encadrées dans l'intérieur de l'île de Siberut.",
+              duration: "2 à 5 jours",
+              departure: "Depuis Muara Siberut",
+              price: 75,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 1290000,
+              priceUnit: "/p",
+              priceLabel: "~75 € (~1 290 000 Rp)/p",
+              transport: "🚤 Pirogue + 🚶 Marche + guide",
+              lat: -1.35,
+              lng: 98.95
+            }
+          ]
+        }
+      ]
+    },
+    {
+      id: "derawan-anambas-natuna",
+      title: "Région : 10. Îles Derawan, Maratua, Togian, Anambas & Natuna",
+      mapLabel: "Derawan, Maratua, Kakaban, Îles Togian, Anambas & Natuna",
+      lat: 1.5,
+      lng: 118.5,
+      zoom: 6,
+      intro: "Archipels maritimes isolés — Tortues et lagons de Derawan et Maratua, îles Togian au cœur du golfe de Tomini, et îlots granitiques d'Anambas et Natuna.",
+      islands: [
+        {
+          id: "iles-derawan-maratua-kakaban",
+          label: "Archipel de Derawan (Derawan, Maratua, Kakaban & Sangalaki)",
+          lat: 2.2833,
+          lng: 118.2417,
+          zoom: 10,
+          activities: [
+            {
+              theme: "mer",
+              subtheme: "plongee",
+              tags: ["tortues", "manta", "derawan", "maratua"],
+              title: "Snorkeling, plongée & sorties bateaux à Derawan, Maratua & Sangalaki",
+              summary: "Tortues marines, lagons turquoise, récifs coralliens et sorties vers les îles de l'archipel de Derawan au Kalimantan oriental.",
+              duration: "2 à 5 jours",
+              departure: "Depuis Tanjung Redeb / Berau",
+              price: 70,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 1204000,
+              priceUnit: "/p",
+              priceLabel: "~70 € (~1 204 000 Rp)/p",
+              transport: "🚗 Voiture + 🚤 Speedboat",
+              lat: 2.2833,
+              lng: 118.2417
+            }
+          ]
+        },
+        {
+          id: "iles-togian",
+          label: "Archipel des Îles Togian (Golfe de Tomini, Sulawesi)",
+          lat: -0.4,
+          lng: 121.9,
+          zoom: 9,
+          activities: [
+            {
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["récifs", "îles", "togian", "golfe-tomini"],
+              title: "Séjour îles, snorkeling & balades en bateau dans l'archipel des Togian",
+              summary: "Petites îles volcaniques et coralliennes entourées de récifs et d'eaux calmes au centre du golfe de Tomini.",
+              duration: "3 à 7 jours",
+              departure: "Depuis Gorontalo, Ampana ou Luwuk",
+              price: 55,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 946000,
+              priceUnit: "/p",
+              priceLabel: "~55 € (~946 000 Rp)/p",
+              transport: "⛴️ Ferry / 🚤 Bateau",
+              lat: -0.4,
+              lng: 121.9
+            }
+          ]
+        },
+        {
+          id: "anambas-natuna",
+          label: "Archipel d'Anambas & Îles Natuna",
+          lat: 3.25,
+          lng: 106.25,
+          zoom: 8,
+          activities: [
+            {
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["îlots", "granit", "anambas", "natuna"],
+              title: "Exploration des îlots, plages & formations granitiques d'Anambas et Natuna",
+              summary: "Îles isolées en mer de Chine méridionale offrant des plages tranquilles, des eaux claires et des rochers granitiques.",
+              duration: "3 à 6 jours",
+              departure: "Depuis Tarempa (Anambas) ou Ranai (Natuna)",
+              price: 80,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 1376000,
+              priceUnit: "/p",
+              priceLabel: "~80 € (~1 376 000 Rp)/p",
+              transport: "✈️ Vol régional + 🚤 Bateau",
+              lat: 3.25,
+              lng: 106.25
+            }
+          ]
+        }
+      ]
+    },
+    {
+      id: "timor-moluques-suite",
+      title: "Région : 11. Timor Occidental & Îles Complémentaires des Moluques",
+      mapLabel: "Timor Occidental (Kupang, Soe) & Moluques (Obi, Bacan)",
+      lat: -10.1772,
+      lng: 123.607,
+      zoom: 7,
+      intro: "Extrémité sud-est de l'archipel et îles complémentaires des Moluques — Plateaux et tissages de Timor occidental, plages et récifs autour de Kupang, et îles d'Obi et Bacan.",
+      islands: [
+        {
+          id: "timor-occidental-kupang",
+          label: "Timor Occidental (Kupang, Soe & Côtes)",
+          lat: -10.1772,
+          lng: 123.607,
+          zoom: 9,
+          activities: [
+            {
+              theme: "culture",
+              subtheme: "artisanat",
+              tags: ["tissage", "ikat", "timor", "kupang"],
+              title: "Découverte des tissages traditionnels (tenun ikat), hauts plateaux de Soe & plages de Kupang",
+              summary: "Art textile traditionnel du Timor, collines et villages de l'intérieur et sorties côtières autour de Kupang.",
+              duration: "2 à 4 jours",
+              departure: "Depuis Kupang",
+              price: 45,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 774000,
+              priceUnit: "/p",
+              priceLabel: "~45 € (~774 000 Rp)/p",
+              transport: "🚗 Voiture / 🛵 Moto",
+              lat: -10.1772,
+              lng: 123.607
+            }
+          ]
+        },
+        {
+          id: "moluques-obi-bacan",
+          label: "Îles d'Obi & Bacan (Moluques)",
+          lat: -1.45,
+          lng: 127.65,
+          zoom: 9,
+          activities: [
+            {
+              theme: "nature",
+              subtheme: "parc",
+              tags: ["îles", "forêt", "obi", "bacan"],
+              title: "Randonnées côtières, forêts & récifs des îles d'Obi et de Bacan",
+              summary: "Îles préservées des Moluques au relief boisé et aux littoraux peu fréquentés.",
+              duration: "2 à 5 jours",
+              departure: "Depuis Labuha (Bacan) ou Laiwui (Obi)",
+              price: 60,
+              localCurrency: "IDR",
+              localSymbol: "Rp",
+              localPrice: 1032000,
+              priceUnit: "/p",
+              priceLabel: "~60 € (~1 032 000 Rp)/p",
+              transport: "⛴️ Ferry / 🚤 Bateau + 🚗 Voiture",
+              lat: -1.45,
+              lng: 127.65
+            }
+          ]
+        }
+      ]
+    }
+  ]
+};
