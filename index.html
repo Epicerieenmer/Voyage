@@ -13,9 +13,12 @@
     <header class="hero">
       <h1>Carnet de Voyage</h1>
       <p class="subtitle">Mes retours d'expérience et itinéraires — et ta propre carte mentale des pays parcourus.</p>
+      <button type="button" id="btn-download-home-offline" class="filter-pill">
+        📥 Mode hors ligne (Accueil & carte)
+      </button>
     </header>
 
-         <!-- ENCADRÉ SAISON : phrase explicative + 12 mois + sous-continents -->
+    <!-- ENCADRÉ SAISON : phrase explicative + 12 mois + sous-continents -->
     <div class="season-compass-bar" id="season-compass-bar" aria-label="Sous-continents à favoriser selon le mois">
       <p class="season-intro-text">
         Repère saisonnier : sélectionne un mois pour voir les sous-continents à favoriser.
@@ -113,10 +116,18 @@
     </div>
   </div>
 
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="api-client.js"></script>
   <script src="regions.data.js?v=3" defer></script>
   <script src="app.js?v=3" defer></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch((err) => {
+          console.warn("Service Worker non enregistré :", err);
+        });
+      });
+    }
+  </script>
 </body>
-
 </html>

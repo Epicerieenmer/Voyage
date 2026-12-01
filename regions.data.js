@@ -2744,7 +2744,7 @@ const VISITOR_REGIONS_DATA = {
     lng: 104.991,
     zoom: 7,
     unit: "provinces",
-    ready: false,
+    ready: true,
     regions: [
       { name: "Siem Reap (Angkor)", lat: 13.3633, lng: 103.8564 },
       { name: "Phnom Penh", lat: 11.5564, lng: 104.9282 },
@@ -2762,7 +2762,7 @@ const VISITOR_REGIONS_DATA = {
     lng: 113.9213,
     zoom: 4,
     unit: "provinces / îles",
-    ready: false,
+    ready: true,
     regions: [
       { name: "Bali", lat: -8.4095, lng: 115.1889 },
       { name: "Java (Yogyakarta / Bromo / Jakarta)", lat: -7.7956, lng: 110.3695 },
@@ -2782,7 +2782,7 @@ const VISITOR_REGIONS_DATA = {
     lng: 102.4955,
     zoom: 6,
     unit: "provinces",
-    ready: false,
+    ready: true,
     regions: [
       { name: "Luang Prabang", lat: 19.8856, lng: 102.1347 },
       { name: "Vientiane", lat: 17.9757, lng: 102.6331 },
@@ -2886,7 +2886,7 @@ const VISITOR_REGIONS_DATA = {
     lng: 108.2772,
     zoom: 6,
     unit: "provinces / régions",
-    ready: false,
+    ready: true,
     regions: [
       { name: "Nord (Hanoï / Baie d'Ha Long / Sapa)", lat: 21.0285, lng: 105.8542 },
       { name: "Centre (Hội An / Huê / Đà Nẵng)", lat: 15.8801, lng: 108.338 },

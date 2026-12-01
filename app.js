@@ -30,6 +30,159 @@ document.addEventListener("DOMContentLoaded", () => {
     return `https://www.google.com/maps/search/?api=1&query=${query}`;
   };
 
+  // =========================================================================
+  // TAXONOMIE COMPLÈTE : THÈMES PRINCIPAUX + SOUS-THÈMES + TAGS TRANSVERSAUX
+  // =========================================================================
+  const TAXONOMY = {
+    nature: {
+      label: "🌿 Nature & Grands Espaces",
+      icon: "🌿",
+      subthemes: {
+        parc: { label: "🌳 Parcs & Réserves", icon: "🌿" },
+        "point-de-vue": { label: "🌄 Points de vue & Sommets", icon: "🌄" },
+        cascade: { label: "💦 Cascades & Rivières", icon: "💦" },
+        foret: { label: "🌲 Forêts & Volcans", icon: "🌋" },
+        faune: { label: "🦜 Faune & Observation", icon: "🦜" }
+      }
+    },
+    mer: {
+      label: "🌊 Mer, Lagons & Eau",
+      icon: "🌊",
+      subthemes: {
+        lagon: { label: "🏝️ Plages, Lagons & Motu", icon: "🏝️" },
+        plongee: { label: "🤿 Plongée & Snorkeling", icon: "🤿" },
+        surf: { label: "🏄 Surf & Glisse", icon: "🏄" },
+        bateau: { label: "⛵ Sorties mer & Kayak", icon: "⛵" },
+        "faune-marine": { label: "🐋 Baleines, Raies & Tortues", icon: "🐋" }
+      }
+    },
+    aventure: {
+      label: "🥾 Rando & Activités",
+      icon: "🥾",
+      subthemes: {
+        rando: { label: "🥾 Randonnées & Treks", icon: "🥾" },
+        velo: { label: "🚴 Vélo & VTT", icon: "🚴" },
+        escalade: { label: "🧗 Grimpe & Canyoning", icon: "🧗" },
+        excursion: { label: "🚤 Excursions & Tours", icon: "🚤" },
+        bienetre: { label: "♨️ Sources chaudes & Détente", icon: "♨️" }
+      }
+    },
+    culture: {
+      label: "🗿 Culture & Patrimoine",
+      icon: "🗿",
+      subthemes: {
+        culture: { label: "🗿 Traditions & Histoire", icon: "🗿" },
+        monument: { label: "🏛️ Monuments & Sites sacrés", icon: "🏛️" },
+        musee: { label: "🖼️ Musées & Galeries", icon: "🖼️" },
+        architecture: { label: "🏰 Architecture & Villages", icon: "🏰" },
+        festivite: { label: "🎭 Festivals & Spectacles", icon: "🎭" }
+      }
+    },
+    gastronomie: {
+      label: "🧺 Saveurs & Vie Locale",
+      icon: "🧺",
+      subthemes: {
+        marche: { label: "🧺 Marchés locaux", icon: "🧺" },
+        gastronomie: { label: "🍍 Spécialités & Street-food", icon: "🍍" },
+        cafe: { label: "☕ Cafés, Bars & Rooftops", icon: "☕" },
+        vignoble: { label: "🍷 Domaines, Rhums & Brasseries", icon: "🍷" }
+      }
+    },
+    pratique: {
+      label: "🧭 Logistique & Séjours",
+      icon: "🧭",
+      subthemes: {
+        hebergement: { label: "🏡 Hébergements & Écolodges", icon: "🏡" },
+        transport: { label: "⛴️ Ferry / Navettes / Liaisons", icon: "⛴️" },
+        utile: { label: "📌 Infos & Essentiels", icon: "📌" }
+      }
+    }
+  };
+
+  // Correspondance legacy (au cas où d'anciens thèmes plats sont encore dans les données)
+  const LEGACY_THEME_MAP = {
+    rando: { theme: "aventure", subtheme: "rando" },
+    parc: { theme: "nature", subtheme: "parc" },
+    "point-de-vue": { theme: "nature", subtheme: "point-de-vue" },
+    monument: { theme: "culture", subtheme: "monument" },
+    culture: { theme: "culture", subtheme: "culture" },
+    marche: { theme: "gastronomie", subtheme: "marche" },
+    lagon: { theme: "mer", subtheme: "lagon" },
+    plongee: { theme: "mer", subtheme: "plongee" },
+    activite: { theme: "aventure", subtheme: "excursion" },
+    hebergement: { theme: "pratique", subtheme: "hebergement" }
+  };
+
+  const resolveActivityTaxonomy = (act) => {
+    let rawTheme = String(act?.theme || "").trim();
+    let rawSub = String(act?.subtheme || act?.sousTheme || "").trim();
+
+    if (LEGACY_THEME_MAP[rawTheme] && !TAXONOMY[rawTheme]) {
+      const mapped = LEGACY_THEME_MAP[rawTheme];
+      rawTheme = mapped.theme;
+      if (!rawSub) rawSub = mapped.subtheme;
+    }
+
+    const theme = TAXONOMY[rawTheme] ? rawTheme : "aventure";
+    const subthemesObj = TAXONOMY[theme].subthemes || {};
+    const firstSubKey = Object.keys(subthemesObj)[0] || "excursion";
+    const subtheme = subthemesObj[rawSub] ? rawSub : firstSubKey;
+
+    const rawTags = Array.isArray(act?.tags) ? act.tags : [];
+    const normalizedTags = Array.from(
+      new Set(
+        [theme, subtheme, ...rawTags]
+          .map((t) => {
+            const cleaned = String(t || "").trim();
+            if (!cleaned) return "";
+            if (LEGACY_THEME_MAP[cleaned]) {
+              return LEGACY_THEME_MAP[cleaned].subtheme;
+            }
+            return cleaned;
+          })
+          .filter(Boolean)
+      )
+    );
+
+    const subMeta = subthemesObj[subtheme] || {
+      label: subtheme,
+      icon: TAXONOMY[theme]?.icon || "📍"
+    };
+
+    return {
+      theme,
+      subtheme,
+      tags: normalizedTags,
+      themeLabel: TAXONOMY[theme]?.label || theme,
+      subthemeLabel: subMeta.label,
+      icon: subMeta.icon || TAXONOMY[theme]?.icon || "📍"
+    };
+  };
+
+  const themeIcons = {};
+  const themeLabels = {};
+  const subthemeLabels = {};
+
+  Object.entries(TAXONOMY).forEach(([tKey, tVal]) => {
+    themeIcons[tKey] = tVal.icon;
+    themeLabels[tKey] = tVal.label;
+    Object.entries(tVal.subthemes || {}).forEach(([sKey, sVal]) => {
+      themeIcons[sKey] = sVal.icon;
+      subthemeLabels[sKey] = sVal.label;
+    });
+  });
+
+  Object.entries(LEGACY_THEME_MAP).forEach(([oldKey, mapping]) => {
+    if (!themeIcons[oldKey]) {
+      themeIcons[oldKey] = themeIcons[mapping.subtheme] || themeIcons[mapping.theme] || "📍";
+    }
+    if (!themeLabels[oldKey]) {
+      themeLabels[oldKey] = subthemeLabels[mapping.subtheme] || themeLabels[mapping.theme] || oldKey;
+    }
+  });
+
+  const themeOrder = Object.keys(TAXONOMY);
+
   // 1. Repositionner le bouton Accueil dans l'en-tête de destination
   const stickyNavEl = document.querySelector(".sticky-nav");
   const headerBlockEl = document.querySelector(".destination-header-block");
@@ -47,6 +200,31 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  function hideEmptySubthemes() {
+    document.querySelectorAll(".subtheme-pills button, .subtheme-pills .filter-pill, .subtheme-pill").forEach((pill) => {
+      if (pill.dataset.subtheme === "all" || /tous les sous-thèmes/i.test(pill.textContent)) {
+        pill.classList.remove("is-empty");
+        pill.hidden = false;
+        return;
+      }
+
+      const countEl = pill.querySelector(".pill-count, .subtheme-count, .count, small, span:last-child");
+      const rawCount = countEl ? countEl.textContent.trim() : "";
+      const endsWithZero = /(?:^|\s)0$/.test(pill.textContent.replace(/\s+/g, " ").trim());
+      const isZero = rawCount === "0" || endsWithZero;
+
+      pill.classList.toggle("is-empty", isZero);
+      pill.hidden = isZero;
+    });
+
+    document.querySelectorAll(".subtheme-group").forEach((group) => {
+      const visibleItems = group.querySelectorAll(".activity-item:not([hidden])").length;
+      const isEmpty = visibleItems === 0;
+      group.classList.toggle("is-empty", isEmpty);
+      group.hidden = isEmpty;
+    });
+  }
+
   // Placer le panneau (avec la carte et les filtres) juste sous le titre et au-dessus du résumé
   const stickyTopPanelEl = document.querySelector(".sticky-top-panel");
   const overviewBox = document.querySelector(".country-overview-box");
@@ -54,7 +232,7 @@ document.addEventListener("DOMContentLoaded", () => {
     overviewBox.parentNode.insertBefore(stickyTopPanelEl, overviewBox);
   }
 
-  // Ordre exact de haut en bas : Région -> Ville -> Maps -> Budget -> Filtre (Thème)
+  // Ordre exact de haut en bas : Région -> Ville -> Maps -> Budget -> Filtre (Thème + Sous-thème)
   if (stickyTopPanelEl) {
     stickyTopPanelEl.classList.remove("is-state-selected");
 
@@ -96,7 +274,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   window.addEventListener("scroll", handleScrollUpButton, { passive: true });
 
-  // 2. Génération dynamique des sections de destination
+  // 2. Génération dynamique des sections de destination avec Thèmes + Sous-thèmes dépliables
   const dynamicSectionsMount = document.getElementById("destination-dynamic-sections");
   const destData =
     typeof DESTINATION_PAGE_DATA !== "undefined"
@@ -116,122 +294,138 @@ document.addEventListener("DOMContentLoaded", () => {
   const ITEM_LABEL_LOWER = ITEM_LABEL.toLowerCase();
   const ALL_ITEMS_LABEL = pageLabels.allItems || `Toutes les ${ITEM_LABEL_LOWER}s`;
 
-  const themeIcons = {
-    rando: "🥾",
-    parc: "🌿",
-    "point-de-vue": "🌄",
-    monument: "🏛️",
-    culture: "🗿",
-    marche: "🧺",
-    lagon: "🏝️",
-    plongee: "🤿",
-    activite: "🚤",
-    hebergement: "🛶"
-  };
+  const renderActivityCardHtml = (act, tax) => {
+    const summaryText = act.summary || act.description || "";
+    const durationText = act.duration || "";
+    const departureText = act.departure || "";
+    const transportText = act.transport || "";
+    const priceText =
+      act.priceLabel || (Number(act.price) === 0 ? "Gratuit" : `~${act.price} €/p`);
+    const tagsAttr = tax.tags.join(",");
+    const extraTags = tax.tags.filter((t) => t !== tax.theme && t !== tax.subtheme);
 
-  const themeLabels = {
-    rando: "🥾 Randonnées",
-    parc: "🌿 Parcs & Nature",
-    "point-de-vue": "🌄 Points de vue",
-    monument: "🏛️ Monuments",
-    culture: "🗿 Culture & Traditions",
-    marche: "🧺 Marchés & Gastronomie",
-    lagon: "🏝️ Lagons & Motu",
-    plongee: "🤿 Plongée & Faune marine",
-    activite: "🚤 Activités & Excursions",
-    hebergement: "🛶 Logistique & Hébergement"
+    return `
+      <label
+        class="check-item activity-item"
+        ${act.id ? `data-activity-id="${escapeAttr(act.id)}"` : ""}
+        data-subplace="${escapeAttr(act.islandId || "")}"
+        data-subplace-label="${escapeAttr(act.islandLabel || "")}"
+        data-theme="${escapeAttr(tax.theme)}"
+        data-subtheme="${escapeAttr(tax.subtheme)}"
+        data-tags="${escapeAttr(tagsAttr)}"
+        data-lat="${escapeAttr(act.lat)}"
+        data-lng="${escapeAttr(act.lng)}"
+        data-price="${escapeAttr(act.price ?? 0)}"
+        data-transport="${escapeAttr(transportText)}"
+        data-duration="${escapeAttr(durationText)}"
+        data-departure="${escapeAttr(departureText)}"
+        data-summary="${escapeAttr(summaryText)}"
+      >
+        <input type="checkbox">
+        <div class="activity-content">
+          <span class="activity-title">${escapeAttr(act.title)}</span>
+          <div class="activity-details">
+            <p class="activity-summary">${escapeAttr(summaryText || "Résumé non renseigné pour cette activité.")}</p>
+            <div class="activity-specs">
+              ${durationText ? `<span class="activity-spec">⏱️ <strong>Temps :</strong> ${escapeAttr(durationText)}</span>` : ""}
+              ${departureText ? `<span class="activity-spec">🚩 <strong>Départ :</strong> ${escapeAttr(departureText)}</span>` : ""}
+              ${transportText ? `<span class="activity-spec">🧭 <strong>Accès :</strong> ${escapeAttr(transportText)}</span>` : ""}
+              <span class="activity-spec">💶 <strong>Budget :</strong> ${escapeAttr(priceText)}</span>
+            </div>
+          </div>
+          <div class="activity-meta">
+            <span class="activity-tag price-tag">${escapeAttr(priceText)}</span>
+            <span class="activity-tag subtheme-tag">${escapeAttr(tax.subthemeLabel)}</span>
+            ${extraTags.slice(0, 3).map((tg) => `<span class="activity-tag extra-tag">#${escapeAttr(tg)}</span>`).join("")}
+            ${durationText ? `<span class="activity-tag duration-tag">⏱️ ${escapeAttr(durationText)}</span>` : ""}
+            ${transportText ? `<span class="activity-tag transport-tag">${escapeAttr(transportText)}</span>` : ""}
+          </div>
+        </div>
+      </label>
+    `;
   };
 
   if (dynamicSectionsMount && destData && Array.isArray(destData.archipels)) {
-    const themeOrder = [
-      "rando",
-      "parc",
-      "point-de-vue",
-      "monument",
-      "culture",
-      "marche",
-      "lagon",
-      "plongee",
-      "activite",
-      "hebergement"
-    ];
-
     dynamicSectionsMount.innerHTML = destData.archipels
       .map((arch) => {
         const islandsHtml = (arch.islands || [])
           .map((isl) => {
-            const grouped = {};
-            (isl.activities || []).forEach((act) => {
-              const t = act.theme || "activite";
-              if (!grouped[t]) grouped[t] = [];
-              grouped[t].push({ ...act, islandId: isl.id, islandLabel: isl.label });
+            const tree = {};
+            const seenInIsland = new Set();
+
+            (isl.activities || []).forEach((act, i) => {
+              const uniqueKey = act.id || `${isl.id}__${i}__${act.title}`;
+              if (seenInIsland.has(uniqueKey)) return;
+              seenInIsland.add(uniqueKey);
+
+              const tax = resolveActivityTaxonomy(act);
+              if (!tree[tax.theme]) tree[tax.theme] = {};
+              if (!tree[tax.theme][tax.subtheme]) tree[tax.theme][tax.subtheme] = [];
+              tree[tax.theme][tax.subtheme].push({
+                ...act,
+                islandId: isl.id,
+                islandLabel: isl.label,
+                _tax: tax
+              });
             });
 
-            const themesHtml = Object.keys(grouped)
+            const themesHtml = Object.keys(tree)
               .sort((a, b) => {
                 const ia = themeOrder.indexOf(a);
                 const ib = themeOrder.indexOf(b);
                 return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
               })
               .map((tKey) => {
-                const itemsHtml = grouped[tKey]
-                  .map((act) => {
-                    const summaryText = act.summary || act.description || "";
-                    const durationText = act.duration || "";
-                    const departureText = act.departure || "";
-                    const transportText = act.transport || "";
-                    const priceText =
-                      act.priceLabel || (act.price === 0 ? "Gratuit" : `~${act.price} €/p`);
+                const subMap = tree[tKey];
+                const subKeys = Object.keys(subMap);
+                const totalInTheme = subKeys.reduce((acc, sk) => acc + subMap[sk].length, 0);
+
+                const subthemesHtml = subKeys
+                  .map((sKey) => {
+                    const actsList = subMap[sKey];
+                    const itemsHtml = actsList
+                      .map((act) => renderActivityCardHtml(act, act._tax))
+                      .join("");
 
                     return `
-                      <label
-                        class="check-item activity-item"
-                        data-subplace="${escapeAttr(act.islandId)}"
-                        data-subplace-label="${escapeAttr(act.islandLabel)}"
-                        data-theme="${escapeAttr(tKey)}"
-                        data-lat="${escapeAttr(act.lat)}"
-                        data-lng="${escapeAttr(act.lng)}"
-                        data-price="${escapeAttr(act.price)}"
-                        data-transport="${escapeAttr(transportText)}"
-                        data-duration="${escapeAttr(durationText)}"
-                        data-departure="${escapeAttr(departureText)}"
-                        data-summary="${escapeAttr(summaryText)}"
-                      >
-                        <input type="checkbox">
-                        <div class="activity-content">
-                          <span class="activity-title">${act.title}</span>
-                          <div class="activity-details">
-                            <p class="activity-summary">${summaryText || "Résumé non renseigné pour cette activité."}</p>
-                            <div class="activity-specs">
-                              ${durationText ? `<span class="activity-spec">⏱️ <strong>Temps :</strong> ${escapeAttr(durationText)}</span>` : ""}
-                              ${departureText ? `<span class="activity-spec">🚩 <strong>Départ :</strong> ${escapeAttr(departureText)}</span>` : ""}
-                              ${transportText ? `<span class="activity-spec">🧭 <strong>Accès :</strong> ${escapeAttr(transportText)}</span>` : ""}
-                              <span class="activity-spec">💶 <strong>Budget :</strong> ${escapeAttr(priceText)}</span>
-                            </div>
-                          </div>
-                          <div class="activity-meta">
-                            <span class="activity-tag price-tag">${priceText}</span>
-                            ${durationText ? `<span class="activity-tag duration-tag">⏱️ ${escapeAttr(durationText)}</span>` : ""}
-                            ${transportText ? `<span class="activity-tag transport-tag">${escapeAttr(transportText)}</span>` : ""}
-                          </div>
+                      <div class="subtheme-group" data-theme="${escapeAttr(tKey)}" data-subtheme="${escapeAttr(sKey)}">
+                        <div class="subtheme-header">
+                          <span class="subtheme-title">${escapeAttr(subthemeLabels[sKey] || sKey)}</span>
+                          <span class="subtheme-count">${actsList.length}</span>
                         </div>
-                      </label>
+                        <div class="subtheme-items">
+                          ${itemsHtml}
+                        </div>
+                      </div>
                     `;
                   })
                   .join("");
 
                 return `
-                  <div class="theme-group" data-theme="${tKey}">
-                    <h5 class="theme-title">${themeLabels[tKey] || tKey}</h5>
-                    ${itemsHtml}
+                  <div class="theme-group is-expanded" data-theme="${escapeAttr(tKey)}">
+                    <button
+                      type="button"
+                      class="theme-group-toggle"
+                      data-theme-toggle="${escapeAttr(tKey)}"
+                      aria-expanded="true"
+                    >
+                      <span class="theme-title">${escapeAttr(themeLabels[tKey] || tKey)}</span>
+                      <span class="theme-group-meta">
+                        <span class="theme-count-badge">${totalInTheme}</span>
+                        <span class="theme-chevron" aria-hidden="true">▾</span>
+                      </span>
+                    </button>
+                    <div class="theme-group-body">
+                      ${subthemesHtml}
+                    </div>
                   </div>
                 `;
               })
               .join("");
 
             return `
-              <div class="subplace-group" data-subplace="${isl.id}" data-subplace-label="${isl.label}"${typeof isl.lat === "number" ? ` data-lat="${isl.lat}"` : ""}${typeof isl.lng === "number" ? ` data-lng="${isl.lng}"` : ""}${typeof isl.zoom === "number" ? ` data-zoom="${isl.zoom}"` : ""}>
-                <h4 class="subplace-heading">🏝️ ${isl.label}</h4>
+              <div class="subplace-group" data-subplace="${escapeAttr(isl.id)}" data-subplace-label="${escapeAttr(isl.label)}"${typeof isl.lat === "number" ? ` data-lat="${isl.lat}"` : ""}${typeof isl.lng === "number" ? ` data-lng="${isl.lng}"` : ""}${typeof isl.zoom === "number" ? ` data-zoom="${isl.zoom}"` : ""}>
+                <h4 class="subplace-heading">🏝️ ${escapeAttr(isl.label)}</h4>
                 ${themesHtml}
               </div>
             `;
@@ -239,14 +433,24 @@ document.addEventListener("DOMContentLoaded", () => {
           .join("");
 
         return `
-          <section id="${arch.id}" data-lat="${arch.lat}" data-lng="${arch.lng}" data-zoom="${arch.zoom || 8}" data-map-label="${arch.mapLabel || arch.title}" hidden>
-            <h3>${arch.title}</h3>
-            <p class="state-intro">${arch.intro || ""}</p>
+          <section id="${escapeAttr(arch.id)}" data-lat="${escapeAttr(arch.lat)}" data-lng="${escapeAttr(arch.lng)}" data-zoom="${escapeAttr(arch.zoom || 8)}" data-map-label="${escapeAttr(arch.mapLabel || arch.title)}" hidden>
+            <h3>${escapeAttr(arch.title)}</h3>
+            <p class="state-intro">${escapeAttr(arch.intro || "")}</p>
             ${islandsHtml}
           </section>
         `;
       })
       .join("");
+
+    dynamicSectionsMount.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const groupEl = btn.closest(".theme-group");
+        if (!groupEl) return;
+        const expanded = !groupEl.classList.contains("is-expanded");
+        groupEl.classList.toggle("is-expanded", expanded);
+        btn.setAttribute("aria-expanded", String(expanded));
+      });
+    });
   }
 
   let syncMapWithFilters = () => {};
@@ -360,7 +564,9 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   const persistCheckboxes = () => {
-    localStorage.setItem(pageKey, JSON.stringify(checkboxes.map((cb) => cb.checked)));
+    try {
+      localStorage.setItem(pageKey, JSON.stringify(checkboxes.map((cb) => cb.checked)));
+    } catch (_) {}
   };
 
   const syncActivityVisualStates = () => {
@@ -378,7 +584,13 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   if (checkboxes.length > 0) {
-    const saved = JSON.parse(localStorage.getItem(pageKey) || "null");
+    let saved = null;
+    try {
+      saved = JSON.parse(localStorage.getItem(pageKey) || "null");
+    } catch (_) {
+      saved = null;
+    }
+
     if (Array.isArray(saved)) {
       checkboxes.forEach((box, i) => {
         if (typeof saved[i] === "boolean") {
@@ -455,10 +667,32 @@ document.addEventListener("DOMContentLoaded", () => {
   const subplaceBarEl = document.getElementById("subplace-filter-bar") || document.querySelector(".subplace-pills");
   const stateBarEl = document.querySelector(".state-pills");
   const budgetButtons = Array.from(document.querySelectorAll("#budget-filter-bar [data-budget]"));
-  const themeButtons = Array.from(document.querySelectorAll("#theme-filter-bar [data-theme]"));
+  let themeButtons = Array.from(document.querySelectorAll("#theme-filter-bar [data-theme]"));
   const stateButtons = Array.from(document.querySelectorAll(".state-pills [data-state]"));
   const destinationSections = Array.from(document.querySelectorAll(".container section[id]"));
   const allSections = Array.from(document.querySelectorAll(".container section[id][data-lat][data-lng]"));
+
+  let subthemeBarEl = document.getElementById("subtheme-filter-bar");
+  if (themeBarEl && !subthemeBarEl) {
+    subthemeBarEl = document.createElement("div");
+    subthemeBarEl.id = "subtheme-filter-bar";
+    subthemeBarEl.className = "subtheme-pills";
+    subthemeBarEl.hidden = true;
+    themeBarEl.insertAdjacentElement("afterend", subthemeBarEl);
+  }
+
+  if (themeBarEl && themeButtons.length === 0) {
+    themeBarEl.innerHTML = `
+      <button type="button" class="filter-pill is-active" data-theme="all">✨ Tous les thèmes</button>
+      ${Object.entries(TAXONOMY)
+        .map(
+          ([tKey, tCfg]) =>
+            `<button type="button" class="filter-pill" data-theme="${escapeAttr(tKey)}">${escapeAttr(tCfg.label)}</button>`
+        )
+        .join("")}
+    `;
+    themeButtons = Array.from(themeBarEl.querySelectorAll("[data-theme]"));
+  }
 
   const enableHorizontalWheelScroll = (barEl) => {
     if (!barEl) return;
@@ -476,6 +710,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   enableHorizontalWheelScroll(stateBarEl);
   enableHorizontalWheelScroll(subplaceBarEl);
+  enableHorizontalWheelScroll(themeBarEl);
+  enableHorizontalWheelScroll(subthemeBarEl);
 
   let map = null;
   let stateMarkersLayer = null;
@@ -505,7 +741,8 @@ document.addEventListener("DOMContentLoaded", () => {
       scrollWheelZoom: false,
       tap: true
     }).setView(defaultCenter, defaultZoom);
-
+window.map = map;
+window.destinationMap = map;
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       attribution: "&copy; OpenStreetMap",
       maxZoom: 18
@@ -538,6 +775,120 @@ document.addEventListener("DOMContentLoaded", () => {
 
     refreshMapSize(120);
   }
+
+  let isPanelMinimized = false;
+  let showMapInPanel = true;
+  let activeState = "all";
+  let activeSubplace = "all";
+  let activeBudget = "all";
+  let selectedThemes = new Set();
+  let selectedSubthemes = new Set();
+  let showPriceInPanel = false;
+  let showFiltersInPanel = false;
+
+  if (stickyTopPanelEl && !stickyTopPanelEl.querySelector(".panel-shortcuts-bar")) {
+    const mapBoxShortcutEl =
+      stickyTopPanelEl.querySelector(".sticky-map-box") || document.querySelector(".sticky-map-box");
+    const budgetBarShortcutEl =
+      document.getElementById("budget-filter-bar") || document.querySelector(".budget-pills");
+    const themeBarShortcutEl =
+      document.getElementById("theme-filter-bar") || document.querySelector(".theme-pills");
+
+    const shortcutsBar = document.createElement("div");
+    shortcutsBar.className = "panel-shortcuts-bar";
+    shortcutsBar.innerHTML = `
+      <div class="panel-shortcuts-group">
+        <button type="button" class="panel-shortcut-btn" data-shortcut="map">🗺️ Carte</button>
+        <button type="button" class="panel-shortcut-btn" data-shortcut="price">💶 Prix</button>
+        <button type="button" class="panel-shortcut-btn" data-shortcut="filters">🏷️ Filtres</button>
+      </div>
+      <button type="button" class="panel-collapse-btn" id="toggle-full-panel-btn" hidden>
+        ⬆ Réduire
+      </button>
+    `;
+
+    if (mapBoxShortcutEl && mapBoxShortcutEl.parentNode === stickyTopPanelEl) {
+      stickyTopPanelEl.insertBefore(shortcutsBar, mapBoxShortcutEl);
+    } else {
+      stickyTopPanelEl.prepend(shortcutsBar);
+    }
+
+    const mapShortcutBtn = shortcutsBar.querySelector('[data-shortcut="map"]');
+    const priceShortcutBtn = shortcutsBar.querySelector('[data-shortcut="price"]');
+    const filtersShortcutBtn = shortcutsBar.querySelector('[data-shortcut="filters"]');
+    const collapsePanelBtn = document.getElementById("toggle-full-panel-btn");
+
+    syncPanelShortcutsUI = () => {
+      const hasSelectedPlace = activeState !== "all";
+
+      if (collapsePanelBtn) {
+        collapsePanelBtn.hidden = !hasSelectedPlace;
+        collapsePanelBtn.textContent = isPanelMinimized ? "⬇ Déplier" : "⬆ Réduire";
+      }
+
+      stickyTopPanelEl.classList.toggle("is-panel-minimized", hasSelectedPlace && isPanelMinimized);
+
+      const hideDetails = hasSelectedPlace && isPanelMinimized;
+
+      if (mapBoxShortcutEl) {
+        const shouldShowMap = !hideDetails && showMapInPanel;
+        mapBoxShortcutEl.hidden = !shouldShowMap;
+        mapBoxShortcutEl.classList.toggle("is-collapsed", !shouldShowMap);
+        if (mapShortcutBtn) {
+          mapShortcutBtn.classList.toggle("is-active", showMapInPanel && !hideDetails);
+        }
+        if (shouldShowMap) {
+          refreshMapSize(100);
+        }
+      }
+
+      if (budgetBarShortcutEl) {
+        const shouldShowPrice = !hideDetails && hasSelectedPlace && showPriceInPanel;
+        budgetBarShortcutEl.hidden = !shouldShowPrice;
+        if (priceShortcutBtn) {
+          const hasBudget = activeBudget !== "all";
+          priceShortcutBtn.classList.toggle("is-active", shouldShowPrice || hasBudget);
+        }
+      }
+
+      if (themeBarShortcutEl) {
+        const shouldShowFilters = !hideDetails && hasSelectedPlace && showFiltersInPanel;
+        themeBarShortcutEl.hidden = !shouldShowFilters;
+        if (subthemeBarEl) {
+          const shouldShowSubs = shouldShowFilters && selectedThemes.size > 0;
+          subthemeBarEl.hidden = !shouldShowSubs;
+        }
+        if (filtersShortcutBtn) {
+          const hasFilter = selectedThemes.size > 0 || selectedSubthemes.size > 0;
+          filtersShortcutBtn.classList.toggle("is-active", shouldShowFilters || hasFilter);
+        }
+      }
+    };
+
+    mapShortcutBtn?.addEventListener("click", () => {
+      isPanelMinimized = false;
+      showMapInPanel = !showMapInPanel;
+      syncPanelShortcutsUI();
+    });
+
+    priceShortcutBtn?.addEventListener("click", () => {
+      isPanelMinimized = false;
+      showPriceInPanel = !showPriceInPanel;
+      syncPanelShortcutsUI();
+    });
+
+    filtersShortcutBtn?.addEventListener("click", () => {
+      isPanelMinimized = false;
+      showFiltersInPanel = !showFiltersInPanel;
+      syncPanelShortcutsUI();
+    });
+
+    collapsePanelBtn?.addEventListener("click", () => {
+      isPanelMinimized = !isPanelMinimized;
+      syncPanelShortcutsUI();
+    });
+  }
+
   // Géolocalisation en direct sur la carte
   let userLocationMarker = null;
   let userAccuracyCircle = null;
@@ -690,115 +1041,6 @@ document.addEventListener("DOMContentLoaded", () => {
     headerBar.appendChild(toggleBtn);
   }
 
-  let activeState = "all";
-  let activeSubplace = "all";
-  let activeBudget = "all";
-  let activeTheme = "all";
-
-  let showMapInPanel = true;
-  let showPriceInPanel = false;
-  let showFiltersInPanel = false;
-  let isPanelMinimized = false;
-
-  if (stickyTopPanelEl && !stickyTopPanelEl.querySelector(".panel-shortcuts-bar")) {
-    const mapBoxShortcutEl =
-      stickyTopPanelEl.querySelector(".sticky-map-box") || document.querySelector(".sticky-map-box");
-    const budgetBarShortcutEl =
-      document.getElementById("budget-filter-bar") || document.querySelector(".budget-pills");
-    const themeBarShortcutEl =
-      document.getElementById("theme-filter-bar") || document.querySelector(".theme-pills");
-
-    const shortcutsBar = document.createElement("div");
-    shortcutsBar.className = "panel-shortcuts-bar";
-    shortcutsBar.innerHTML = `
-      <div class="panel-shortcuts-group">
-        <button type="button" class="panel-shortcut-btn" data-shortcut="map">🗺️ Carte</button>
-        <button type="button" class="panel-shortcut-btn" data-shortcut="price">💶 Prix</button>
-        <button type="button" class="panel-shortcut-btn" data-shortcut="filters">🏷️ Filtres</button>
-      </div>
-      <button type="button" class="panel-collapse-btn" id="toggle-full-panel-btn" hidden>
-        ⬆ Réduire
-      </button>
-    `;
-
-    if (mapBoxShortcutEl && mapBoxShortcutEl.parentNode === stickyTopPanelEl) {
-      stickyTopPanelEl.insertBefore(shortcutsBar, mapBoxShortcutEl);
-    } else {
-      stickyTopPanelEl.prepend(shortcutsBar);
-    }
-
-    const mapShortcutBtn = shortcutsBar.querySelector('[data-shortcut="map"]');
-    const priceShortcutBtn = shortcutsBar.querySelector('[data-shortcut="price"]');
-    const filtersShortcutBtn = shortcutsBar.querySelector('[data-shortcut="filters"]');
-    const collapsePanelBtn = document.getElementById("toggle-full-panel-btn");
-
-    syncPanelShortcutsUI = () => {
-      const hasSelectedPlace = activeState !== "all";
-
-      if (collapsePanelBtn) {
-        collapsePanelBtn.hidden = !hasSelectedPlace;
-        collapsePanelBtn.textContent = isPanelMinimized ? "⬇ Déplier" : "⬆ Réduire";
-      }
-
-      stickyTopPanelEl.classList.toggle("is-panel-minimized", hasSelectedPlace && isPanelMinimized);
-
-      const hideDetails = hasSelectedPlace && isPanelMinimized;
-
-      if (mapBoxShortcutEl) {
-        const shouldShowMap = !hideDetails && showMapInPanel;
-        mapBoxShortcutEl.hidden = !shouldShowMap;
-        mapBoxShortcutEl.classList.toggle("is-collapsed", !shouldShowMap);
-        if (mapShortcutBtn) {
-          mapShortcutBtn.classList.toggle("is-active", showMapInPanel && !hideDetails);
-        }
-        if (shouldShowMap) {
-          refreshMapSize(100);
-        }
-      }
-
-      if (budgetBarShortcutEl) {
-        const shouldShowPrice = !hideDetails && hasSelectedPlace && showPriceInPanel;
-        budgetBarShortcutEl.hidden = !shouldShowPrice;
-        if (priceShortcutBtn) {
-          const hasBudget = activeBudget !== "all";
-          priceShortcutBtn.classList.toggle("is-active", shouldShowPrice || hasBudget);
-        }
-      }
-
-      if (themeBarShortcutEl) {
-        const shouldShowFilters = !hideDetails && hasSelectedPlace && showFiltersInPanel;
-        themeBarShortcutEl.hidden = !shouldShowFilters;
-        if (filtersShortcutBtn) {
-          const hasTheme = activeTheme !== "all";
-          filtersShortcutBtn.classList.toggle("is-active", shouldShowFilters || hasTheme);
-        }
-      }
-    };
-
-    mapShortcutBtn?.addEventListener("click", () => {
-      isPanelMinimized = false;
-      showMapInPanel = !showMapInPanel;
-      syncPanelShortcutsUI();
-    });
-
-    priceShortcutBtn?.addEventListener("click", () => {
-      isPanelMinimized = false;
-      showPriceInPanel = !showPriceInPanel;
-      syncPanelShortcutsUI();
-    });
-
-    filtersShortcutBtn?.addEventListener("click", () => {
-      isPanelMinimized = false;
-      showFiltersInPanel = !showFiltersInPanel;
-      syncPanelShortcutsUI();
-    });
-
-    collapsePanelBtn?.addEventListener("click", () => {
-      isPanelMinimized = !isPanelMinimized;
-      syncPanelShortcutsUI();
-    });
-  }
-
   const getSubplaceId = (el) => el.getAttribute("data-subplace") || el.getAttribute("data-island") || "";
 
   const matchesSubplace = (itemSubplaceId) => {
@@ -814,9 +1056,31 @@ document.addEventListener("DOMContentLoaded", () => {
     return true;
   };
 
-  const matchesTheme = (theme) => {
-    if (activeTheme === "all") return true;
-    return (theme || "activite") === activeTheme;
+  const itemMatchesSelectedThemes = (itemEl) => {
+    if (selectedThemes.size === 0) return true;
+    const theme = itemEl.getAttribute("data-theme") || "aventure";
+    const tags = (itemEl.getAttribute("data-tags") || "")
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+    return Array.from(selectedThemes).some((tKey) => theme === tKey || tags.includes(tKey));
+  };
+
+  const matchesThemeAndSubtheme = (itemEl) => {
+    if (!itemMatchesSelectedThemes(itemEl)) return false;
+
+    if (selectedSubthemes.size > 0) {
+      const subtheme = itemEl.getAttribute("data-subtheme") || "";
+      const tags = (itemEl.getAttribute("data-tags") || "")
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean);
+
+      return Array.from(selectedSubthemes).some((sKey) => subtheme === sKey || tags.includes(sKey));
+    }
+
+    return true;
   };
 
   const movePillSmoothlyToLeft = (barEl, pillEl) => {
@@ -838,6 +1102,93 @@ document.addEventListener("DOMContentLoaded", () => {
       scrollNow();
       setTimeout(scrollNow, 60);
     });
+  };
+
+  const renderSubthemePillsForActiveTheme = (sectionEl = null) => {
+    if (!subthemeBarEl) return;
+
+    const activeThemeKeys = Array.from(selectedThemes).filter((tKey) => Boolean(TAXONOMY[tKey]));
+    if (activeThemeKeys.length === 0) {
+      subthemeBarEl.hidden = true;
+      subthemeBarEl.innerHTML = "";
+      return;
+    }
+
+    const combinedSubs = [];
+    const seenSubKeys = new Set();
+    activeThemeKeys.forEach((tKey) => {
+      const subsObj = TAXONOMY[tKey].subthemes || {};
+      Object.entries(subsObj).forEach(([sKey, sCfg]) => {
+        if (!seenSubKeys.has(sKey)) {
+          seenSubKeys.add(sKey);
+          combinedSubs.push({ sKey, sCfg, parentTheme: tKey });
+        }
+      });
+    });
+
+    const scopeItems = sectionEl
+      ? Array.from(sectionEl.querySelectorAll(".activity-item"))
+      : [];
+
+    const countForSub = (sKey) =>
+      scopeItems.filter((item) => {
+        const subId = getSubplaceId(item);
+        const rawPrice = Number(item.getAttribute("data-price"));
+        const price = Number.isNaN(rawPrice) ? 0 : rawPrice;
+        if (!matchesSubplace(subId) || !matchesBudget(price)) return false;
+        if (!itemMatchesSelectedThemes(item)) return false;
+        const itemSub = item.getAttribute("data-subtheme") || "";
+        const itemTags = (item.getAttribute("data-tags") || "").split(",").filter(Boolean);
+        return itemSub === sKey || itemTags.includes(sKey);
+      }).length;
+
+    const allSubsSelected = selectedSubthemes.size === 0;
+    subthemeBarEl.hidden = !showFiltersInPanel || isPanelMinimized;
+    subthemeBarEl.innerHTML = `
+      <button
+        type="button"
+        class="filter-pill subtheme-pill ${allSubsSelected ? "is-active" : ""}"
+        data-subtheme="all"
+      >
+        Tous les sous-thèmes
+      </button>
+      ${combinedSubs
+        .map(({ sKey, sCfg }) => {
+          const cnt = countForSub(sKey);
+          const isSubActive = selectedSubthemes.has(sKey);
+          return `
+            <button
+              type="button"
+              class="filter-pill subtheme-pill ${isSubActive ? "is-active" : ""}"
+              data-subtheme="${escapeAttr(sKey)}"
+            >
+              <span>${escapeAttr(sCfg.label)}</span>
+              <span class="pill-count">${cnt}</span>
+            </button>
+          `;
+        })
+        .join("")}
+    `;
+
+    subthemeBarEl.querySelectorAll("[data-subtheme]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const clickedSub = btn.getAttribute("data-subtheme") || "all";
+        if (clickedSub === "all") {
+          selectedSubthemes.clear();
+        } else if (selectedSubthemes.has(clickedSub)) {
+          selectedSubthemes.delete(clickedSub);
+        } else {
+          selectedSubthemes.add(clickedSub);
+        }
+        applyDestinationFilters();
+        if (selectedSubthemes.has(clickedSub)) {
+          const updatedBtn = subthemeBarEl.querySelector(`[data-subtheme="${clickedSub}"]`);
+          movePillSmoothlyToLeft(subthemeBarEl, updatedBtn);
+        }
+      });
+    });
+
+    hideEmptySubthemes();
   };
 
   syncMapWithFilters = () => {
@@ -982,8 +1333,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const title = item.querySelector(".activity-title")?.textContent?.trim() || "Activité";
       const priceTag = item.querySelector(".price-tag")?.textContent?.trim() || "";
-      const theme = item.getAttribute("data-theme") || "activite";
-      const icon = themeIcons[theme] || "📍";
+      const subtheme = item.getAttribute("data-subtheme") || "";
+      const theme = item.getAttribute("data-theme") || "aventure";
+      const icon = themeIcons[subtheme] || themeIcons[theme] || "📍";
       const isChecked = Boolean(item.querySelector("input[type='checkbox']")?.checked);
       const isPreview = item.classList.contains("is-preview") && !isChecked;
 
@@ -1144,43 +1496,75 @@ document.addEventListener("DOMContentLoaded", () => {
         .filter((el) => !el.hidden && !el.closest("[hidden]"));
       const checkedCount = visibleItems.filter((el) => el.querySelector("input[type='checkbox']")?.checked).length;
 
-      countEl.innerHTML = `<strong>${visibleItems.length}</strong> activité${visibleItems.length > 1 ? "s" : ""} affichée${visibleItems.length > 1 ? "s" : ""} · <strong>${checkedCount}</strong> faite${checkedCount > 1 ? "s" : ""}`;
+      const themeNames = Array.from(selectedThemes).map(
+        (tKey) => TAXONOMY[tKey]?.label || tKey
+      );
+      const subNames = Array.from(selectedSubthemes).map(
+        (sKey) => subthemeLabels[sKey] || sKey
+      );
 
-      const hasSubFilter = activeSubplace !== "all" || activeBudget !== "all" || activeTheme !== "all";
+      const themeBadge =
+        themeNames.length > 0
+          ? ` · <strong>${escapeAttr(themeNames.join(", "))}</strong>`
+          : "";
+      const subBadge =
+        subNames.length > 0
+          ? ` › <strong>${escapeAttr(subNames.join(", "))}</strong>`
+          : "";
+
+      countEl.innerHTML = `<strong>${visibleItems.length}</strong> activité${visibleItems.length > 1 ? "s" : ""} affichée${visibleItems.length > 1 ? "s" : ""} · <strong>${checkedCount}</strong> faite${checkedCount > 1 ? "s" : ""}${themeBadge}${subBadge}`;
+
+      const hasSubFilter =
+        activeSubplace !== "all" ||
+        activeBudget !== "all" ||
+        selectedThemes.size > 0 ||
+        selectedSubthemes.size > 0;
       resetBtn.hidden = !hasSubFilter;
     };
 
     resetBtn.addEventListener("click", () => {
       activeSubplace = "all";
       activeBudget = "all";
-      activeTheme = "all";
+      selectedThemes.clear();
+      selectedSubthemes.clear();
       applyDestinationFilters({ scrollSubplaceToStart: true });
     });
   }
 
   if (stateButtons.length > 0 && destinationSections.length > 0) {
     const filterStorageKey = "dest_filters_" + window.location.pathname;
-    const savedFilters = JSON.parse(localStorage.getItem(filterStorageKey) || "{}");
+    let savedFilters = {};
+    try {
+      savedFilters = JSON.parse(localStorage.getItem(filterStorageKey) || "{}");
+    } catch (_) {
+      savedFilters = {};
+    }
 
     const validBudgets = new Set(["all", "free", "50", "100"]);
-    const validThemes = new Set([
-      "all",
-      "rando",
-      "parc",
-      "point-de-vue",
-      "monument",
-      "culture",
-      "marche",
-      "lagon",
-      "plongee",
-      "activite",
-      "hebergement"
-    ]);
+    const validThemeKeys = new Set(Object.keys(TAXONOMY));
+    const validSubthemeKeys = new Set(
+      Object.values(TAXONOMY).flatMap((tCfg) => Object.keys(tCfg.subthemes || {}))
+    );
 
     activeState = "all";
     activeSubplace = "all";
     activeBudget = validBudgets.has(savedFilters.budget) ? savedFilters.budget : "all";
-    activeTheme = validThemes.has(savedFilters.theme) ? savedFilters.theme : "all";
+
+    const initialThemes = Array.isArray(savedFilters.themes)
+      ? savedFilters.themes
+      : savedFilters.theme && savedFilters.theme !== "all"
+        ? [savedFilters.theme]
+        : [];
+    selectedThemes = new Set(initialThemes.filter((t) => validThemeKeys.has(t)));
+
+    const initialSubthemes = Array.isArray(savedFilters.subthemes)
+      ? savedFilters.subthemes
+      : savedFilters.subtheme && savedFilters.subtheme !== "all"
+        ? [savedFilters.subtheme]
+        : [];
+    selectedSubthemes = new Set(
+      initialSubthemes.filter((s) => validSubthemeKeys.has(s) && selectedThemes.size > 0)
+    );
 
     applyDestinationFilters = (options = {}) => {
       const { scrollStateToStart = false, scrollSubplaceToStart = false } = options;
@@ -1191,21 +1575,25 @@ document.addEventListener("DOMContentLoaded", () => {
         stickyTopPanelEl.classList.toggle("is-state-selected", hasSelectedPlace);
       }
 
-      localStorage.setItem(
-        filterStorageKey,
-        JSON.stringify({
-          state: activeState,
-          subplace: activeSubplace,
-          budget: activeBudget,
-          theme: activeTheme
-        })
-      );
+      try {
+        localStorage.setItem(
+          filterStorageKey,
+          JSON.stringify({
+            state: activeState,
+            subplace: activeSubplace,
+            budget: activeBudget,
+            themes: Array.from(selectedThemes),
+            subthemes: Array.from(selectedSubthemes)
+          })
+        );
+      } catch (_) {}
 
       if (overviewBoxEl) overviewBoxEl.hidden = hasSelectedPlace;
       if (budgetBarEl) budgetBarEl.hidden = !hasSelectedPlace || !showPriceInPanel || isPanelMinimized;
       if (themeBarEl) themeBarEl.hidden = !hasSelectedPlace || !showFiltersInPanel || isPanelMinimized;
 
       renderSubplacePillsForSection(currentSection);
+      renderSubthemePillsForActiveTheme(currentSection);
 
       destinationSections.forEach((sec) => {
         const stateMatch = hasSelectedPlace && sec.id === activeState;
@@ -1217,16 +1605,39 @@ document.addEventListener("DOMContentLoaded", () => {
         itemsInSec.forEach((item) => {
           const rawPrice = Number(item.getAttribute("data-price"));
           const price = Number.isNaN(rawPrice) ? 0 : rawPrice;
-          const theme = item.getAttribute("data-theme") || "activite";
           const subplaceId = getSubplaceId(item);
-          item.hidden = !(matchesSubplace(subplaceId) && matchesBudget(price) && matchesTheme(theme));
+          item.hidden = !(
+            matchesSubplace(subplaceId) &&
+            matchesBudget(price) &&
+            matchesThemeAndSubtheme(item)
+          );
+        });
+
+        sec.querySelectorAll(".subtheme-group").forEach((subGroup) => {
+          const hasVisibleInSubGroup = Array.from(
+            subGroup.querySelectorAll(".activity-item[data-price]")
+          ).some((el) => !el.hidden);
+          subGroup.hidden = !hasVisibleInSubGroup;
+          subGroup.classList.toggle("is-empty", !hasVisibleInSubGroup);
         });
 
         sec.querySelectorAll(".theme-group").forEach((group) => {
-          const hasVisible = Array.from(group.querySelectorAll(".activity-item[data-price]")).some(
-            (el) => !el.hidden
-          );
-          group.hidden = !hasVisible;
+          const visibleActsInGroup = Array.from(
+            group.querySelectorAll(".activity-item[data-price]")
+          ).filter((el) => !el.hidden);
+          const isEmpty = visibleActsInGroup.length === 0;
+          group.hidden = isEmpty;
+          group.classList.toggle("is-empty", isEmpty);
+
+          const countBadge = group.querySelector(".theme-count-badge");
+          if (countBadge) {
+            countBadge.textContent = String(visibleActsInGroup.length);
+          }
+
+          if (selectedThemes.size > 0 || selectedSubthemes.size > 0) {
+            group.classList.add("is-expanded");
+            group.querySelector("[data-theme-toggle]")?.setAttribute("aria-expanded", "true");
+          }
         });
 
         sec.querySelectorAll(".subplace-group, .island-subgroup").forEach((sub) => {
@@ -1247,7 +1658,9 @@ document.addEventListener("DOMContentLoaded", () => {
       });
 
       themeButtons.forEach((btn) => {
-        btn.classList.toggle("is-active", btn.getAttribute("data-theme") === activeTheme);
+        const tVal = btn.getAttribute("data-theme");
+        const isActive = tVal === "all" ? selectedThemes.size === 0 : selectedThemes.has(tVal);
+        btn.classList.toggle("is-active", isActive);
       });
 
       if (scrollStateToStart && activeState !== "all") {
@@ -1260,6 +1673,7 @@ document.addEventListener("DOMContentLoaded", () => {
         movePillSmoothlyToLeft(subplaceBarEl, activeSubBtn);
       }
 
+      hideEmptySubthemes();
       syncPanelShortcutsUI();
       syncMapWithFilters();
       updateFilterStatus();
@@ -1288,8 +1702,30 @@ document.addEventListener("DOMContentLoaded", () => {
 
     themeButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
-        activeTheme = btn.getAttribute("data-theme") || "all";
+        const clickedTheme = btn.getAttribute("data-theme") || "all";
+        if (clickedTheme === "all") {
+          selectedThemes.clear();
+          selectedSubthemes.clear();
+        } else if (selectedThemes.has(clickedTheme)) {
+          selectedThemes.delete(clickedTheme);
+          const removedSubs = Object.keys(TAXONOMY[clickedTheme]?.subthemes || {});
+          removedSubs.forEach((sk) => {
+            const stillInOtherTheme = Array.from(selectedThemes).some(
+              (otherT) => Boolean(TAXONOMY[otherT]?.subthemes?.[sk])
+            );
+            if (!stillInOtherTheme) {
+              selectedSubthemes.delete(sk);
+            }
+          });
+        } else {
+          selectedThemes.add(clickedTheme);
+        }
+
         applyDestinationFilters();
+        if (clickedTheme !== "all" && selectedThemes.has(clickedTheme)) {
+          const updatedBtn = themeBarEl?.querySelector(`[data-theme="${clickedTheme}"]`);
+          movePillSmoothlyToLeft(themeBarEl, updatedBtn);
+        }
       });
     });
 
@@ -1582,16 +2018,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
         whereTravelContinentsGrid.querySelectorAll("[data-travel-continent]").forEach((btn) => {
           btn.addEventListener("click", () => {
-                      if (searchInputEl) {
-            searchInputEl.value = "";
-            const clearBtn = searchInputEl.parentElement?.querySelector(".search-clear-btn");
-            if (clearBtn) clearBtn.hidden = true;
-          }
-          if (searchResultsEl) {
-            searchResultsEl.hidden = true;
-            searchResultsEl.style.display = "none";
-            searchResultsEl.innerHTML = "";
-          }
+            if (searchInputEl) {
+              searchInputEl.value = "";
+              const clearBtn = searchInputEl.parentElement?.querySelector(".search-clear-btn");
+              if (clearBtn) clearBtn.hidden = true;
+            }
+            if (searchResultsEl) {
+              searchResultsEl.hidden = true;
+              searchResultsEl.style.display = "none";
+              searchResultsEl.innerHTML = "";
+            }
 
             const chosenContinent = btn.getAttribute("data-travel-continent");
             activeTravelContinent = chosenContinent;
@@ -1811,7 +2247,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
           const destEntry = VISITOR_REGIONS_DATA[destCountryName] || {};
           const destFlag = destEntry.flag || "🗺️";
-          const destReady = Boolean(destEntry.ready || true);
+          const destReady = Boolean(destEntry.ready);
 
           loadedDestData.archipels.forEach((arch) => {
             const archTitle = arch.title || arch.name || "";
@@ -1851,6 +2287,7 @@ document.addEventListener("DOMContentLoaded", () => {
               (isl.activities || []).forEach((act) => {
                 const actTitle = act.title || act.name || "";
                 if (!actTitle) return;
+                const tax = resolveActivityTaxonomy(act);
 
                 pushUnique({
                   kind: "activity",
@@ -1858,9 +2295,9 @@ document.addEventListener("DOMContentLoaded", () => {
                   priority: 55,
                   title: actTitle,
                   parent: islLabel || archTitle || destCountryName,
-                  icon: themeIcons[act.theme] || "📍",
-                  meta: [islLabel, destCountryName].filter(Boolean).join(" · "),
-                  extraSearch: `${act.theme || ""} ${act.summary || ""} ${act.description || ""} ${act.transport || ""}`,
+                  icon: tax.icon,
+                  meta: [islLabel, destCountryName, tax.subthemeLabel].filter(Boolean).join(" · "),
+                  extraSearch: `${tax.theme} ${tax.subtheme} ${tax.tags.join(" ")} ${act.summary || ""} ${act.description || ""} ${act.transport || ""}`,
                   country: destCountryName,
                   ready: destReady,
                   targetSectionId: arch.id || "",
@@ -2131,6 +2568,7 @@ document.addEventListener("DOMContentLoaded", () => {
         scrollWheelZoom: false,
         tap: true
       }).setView([20, 0], 2);
+window.visitorWorldMap = etToiMap;
 
       L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
         attribution: "&copy; OpenStreetMap",
@@ -2804,7 +3242,8 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
   });
-   // Encadré saison : phrase + 12 mois + ligne de sous-continents
+
+  // Encadré saison : phrase + 12 mois + ligne de sous-continents
   const seasonMonthsRow = document.getElementById("season-compass-months");
   const seasonZonesRow = document.getElementById("season-compass-zones");
 
@@ -2885,9 +3324,8 @@ document.addEventListener("DOMContentLoaded", () => {
     renderSeasonSubcontinents(currentMonth);
   }
 
-
   // --- 9. Notation 5 étoiles & note communautaire dans le résumé de la destination ---
-  const COMMUNITY_API_URL = ""; // Ex. "https://mon-api.exemple.com/api/ratings" quand le serveur est en ligne
+  const COMMUNITY_API_URL = "";
 
   const initCommunityFiveStarRatings = ({ onLocalUpdate }) => {
     const MAX_STARS = 5;
@@ -3188,33 +3626,39 @@ document.addEventListener("DOMContentLoaded", () => {
             </div>
             <div class="poi-row-2">
               <label class="poi-field">
-                <span>Thème</span>
+                <span>Thème principal</span>
                 <select id="poi-theme-select">
-                  <option value="activite">🚤 Activités & Excursions</option>
-                  <option value="rando">🥾 Randonnées</option>
-                  <option value="parc">🌿 Parcs & Nature</option>
-                  <option value="point-de-vue">🌄 Points de vue</option>
-                  <option value="monument">🏛️ Monuments</option>
-                  <option value="culture">🗿 Culture & Traditions</option>
-                  <option value="marche">🧺 Marchés & Gastronomie</option>
-                  <option value="lagon">🏝️ Lagons & Motu</option>
-                  <option value="plongee">🤿 Plongée & Faune marine</option>
-                  <option value="hebergement">🛶 Logistique & Hébergement</option>
+                  ${Object.entries(TAXONOMY)
+                    .map(
+                      ([tKey, tCfg]) =>
+                        `<option value="${escapeAttr(tKey)}">${escapeAttr(tCfg.label)}</option>`
+                    )
+                    .join("")}
                 </select>
               </label>
               <label class="poi-field">
-                <span>Budget estimé (€ / pers)</span>
-                <input type="number" id="poi-price-input" min="0" step="1" value="0" placeholder="0 = Gratuit">
+                <span>Sous-thème</span>
+                <select id="poi-subtheme-select"></select>
               </label>
             </div>
             <div class="poi-row-2">
               <label class="poi-field">
+                <span>Budget estimé (€ / pers)</span>
+                <input type="number" id="poi-price-input" min="0" step="1" value="0" placeholder="0 = Gratuit">
+              </label>
+              <label class="poi-field">
                 <span>Durée</span>
                 <input type="text" id="poi-duration-input" placeholder="Ex. 2h, Demi-journée">
               </label>
+            </div>
+            <div class="poi-row-2">
               <label class="poi-field">
                 <span>Accès / Départ</span>
                 <input type="text" id="poi-transport-input" placeholder="Ex. À pied, Bateau, Voiture">
+              </label>
+              <label class="poi-field">
+                <span>Tags supplémentaires</span>
+                <input type="text" id="poi-tags-input" placeholder="Ex. coucher-de-soleil, famille, baleines">
               </label>
             </div>
             <label class="poi-field">
@@ -3237,10 +3681,28 @@ document.addEventListener("DOMContentLoaded", () => {
     const poiStateSelect = document.getElementById("poi-state-select");
     const poiSubplaceSelect = document.getElementById("poi-subplace-select");
     const poiThemeSelect = document.getElementById("poi-theme-select");
+    const poiSubthemeSelect = document.getElementById("poi-subtheme-select");
     const poiPriceInput = document.getElementById("poi-price-input");
     const poiDurationInput = document.getElementById("poi-duration-input");
     const poiTransportInput = document.getElementById("poi-transport-input");
+    const poiTagsInput = document.getElementById("poi-tags-input");
     const poiSummaryInput = document.getElementById("poi-summary-input");
+
+    const populateSubthemeOptions = (themeKey, selectedSubKey = "") => {
+      if (!poiSubthemeSelect) return;
+      const subs = TAXONOMY[themeKey]?.subthemes || {};
+      const entries = Object.entries(subs);
+      poiSubthemeSelect.innerHTML = entries
+        .map(([sKey, sCfg]) => `<option value="${escapeAttr(sKey)}">${escapeAttr(sCfg.label)}</option>`)
+        .join("");
+      if (selectedSubKey && subs[selectedSubKey]) {
+        poiSubthemeSelect.value = selectedSubKey;
+      }
+    };
+
+    poiThemeSelect?.addEventListener("change", () => {
+      populateSubthemeOptions(poiThemeSelect.value);
+    });
 
     const shortcutsGroup = document.querySelector(".panel-shortcuts-group");
     let addModeBtn = document.getElementById("toggle-add-poi-mode");
@@ -3312,7 +3774,16 @@ document.addEventListener("DOMContentLoaded", () => {
       if (poiPriceInput) poiPriceInput.value = "0";
       if (poiDurationInput) poiDurationInput.value = "";
       if (poiTransportInput) poiTransportInput.value = "";
+      if (poiTagsInput) poiTagsInput.value = "";
       if (poiSummaryInput) poiSummaryInput.value = "";
+
+      const firstSelectedTheme = Array.from(selectedThemes)[0];
+      const defaultTheme = firstSelectedTheme && TAXONOMY[firstSelectedTheme] ? firstSelectedTheme : "aventure";
+      if (poiThemeSelect) poiThemeSelect.value = defaultTheme;
+      populateSubthemeOptions(
+        defaultTheme,
+        Array.from(selectedSubthemes)[0] || ""
+      );
 
       if (poiStateSelect) {
         poiStateSelect.innerHTML = destinationSections
@@ -3364,6 +3835,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (targetSection.querySelector(`.activity-item[data-custom-id="${act.id}"]`)) return;
 
+      const tax = resolveActivityTaxonomy(act);
+
       let container = targetSection;
       if (act.subplaceId) {
         const subEl = targetSection.querySelector(
@@ -3372,15 +3845,49 @@ document.addEventListener("DOMContentLoaded", () => {
         if (subEl) container = subEl;
       }
 
-      let themeGroup = container.querySelector(`.theme-group[data-theme="${act.theme}"]`);
+      let themeGroup = container.querySelector(`.theme-group[data-theme="${tax.theme}"]`);
       if (!themeGroup) {
         themeGroup = document.createElement("div");
-        themeGroup.className = "theme-group";
-        themeGroup.setAttribute("data-theme", act.theme);
-        themeGroup.innerHTML = `<h5 class="theme-title">${themeLabels[act.theme] || act.theme}</h5>`;
+        themeGroup.className = "theme-group is-expanded";
+        themeGroup.setAttribute("data-theme", tax.theme);
+        themeGroup.innerHTML = `
+          <button type="button" class="theme-group-toggle" data-theme-toggle="${escapeAttr(tax.theme)}" aria-expanded="true">
+            <span class="theme-title">${escapeAttr(themeLabels[tax.theme] || tax.theme)}</span>
+            <span class="theme-group-meta">
+              <span class="theme-count-badge">0</span>
+              <span class="theme-chevron" aria-hidden="true">▾</span>
+            </span>
+          </button>
+          <div class="theme-group-body"></div>
+        `;
+        themeGroup.querySelector("[data-theme-toggle]")?.addEventListener("click", () => {
+          const expanded = !themeGroup.classList.contains("is-expanded");
+          themeGroup.classList.toggle("is-expanded", expanded);
+          themeGroup.querySelector("[data-theme-toggle]")?.setAttribute("aria-expanded", String(expanded));
+        });
         container.appendChild(themeGroup);
       }
 
+      const themeBody = themeGroup.querySelector(".theme-group-body") || themeGroup;
+      let subthemeGroup = themeBody.querySelector(
+        `.subtheme-group[data-theme="${tax.theme}"][data-subtheme="${tax.subtheme}"]`
+      );
+      if (!subthemeGroup) {
+        subthemeGroup = document.createElement("div");
+        subthemeGroup.className = "subtheme-group";
+        subthemeGroup.setAttribute("data-theme", tax.theme);
+        subthemeGroup.setAttribute("data-subtheme", tax.subtheme);
+        subthemeGroup.innerHTML = `
+          <div class="subtheme-header">
+            <span class="subtheme-title">${escapeAttr(tax.subthemeLabel)}</span>
+            <span class="subtheme-count">0</span>
+          </div>
+          <div class="subtheme-items"></div>
+        `;
+        themeBody.appendChild(subthemeGroup);
+      }
+
+      const subthemeItemsBox = subthemeGroup.querySelector(".subtheme-items") || subthemeGroup;
       const meta = getVerificationMeta(act);
       const alreadyConfirmed = confirmedByMe.includes(act.id);
       const priceText = act.price === 0 ? "Gratuit" : `~${act.price} €/p`;
@@ -3402,11 +3909,15 @@ document.addEventListener("DOMContentLoaded", () => {
         targetCountryLabel
       );
 
+      const extraTags = tax.tags.filter((t) => t !== tax.theme && t !== tax.subtheme);
+
       const labelEl = document.createElement("label");
       labelEl.className = `check-item activity-item is-user-added ${meta.isVerified ? "is-verified-poi" : "is-unverified-poi"}`;
       labelEl.setAttribute("data-custom-id", act.id);
       labelEl.setAttribute("data-subplace", act.subplaceId || "");
-      labelEl.setAttribute("data-theme", act.theme);
+      labelEl.setAttribute("data-theme", tax.theme);
+      labelEl.setAttribute("data-subtheme", tax.subtheme);
+      labelEl.setAttribute("data-tags", tax.tags.join(","));
       labelEl.setAttribute("data-lat", String(act.lat));
       labelEl.setAttribute("data-lng", String(act.lng));
       labelEl.setAttribute("data-price", String(act.price));
@@ -3461,6 +3972,8 @@ document.addEventListener("DOMContentLoaded", () => {
           </div>
           <div class="activity-meta">
             <span class="activity-tag price-tag">${escapeAttr(priceText)}</span>
+            <span class="activity-tag subtheme-tag">${escapeAttr(tax.subthemeLabel)}</span>
+            ${extraTags.slice(0, 3).map((tg) => `<span class="activity-tag extra-tag">#${escapeAttr(tg)}</span>`).join("")}
             <span class="activity-tag verify-status-tag ${meta.isVerified ? "is-verified" : "is-unverified"}">${escapeAttr(meta.label)}</span>
             ${act.duration ? `<span class="activity-tag duration-tag">⏱️ ${escapeAttr(act.duration)}</span>` : ""}
             ${act.transport ? `<span class="activity-tag transport-tag">${escapeAttr(act.transport)}</span>` : ""}
@@ -3579,7 +4092,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (communityRatings?.attachFiveStars) {
         communityRatings.attachFiveStars(labelEl, customActivities.length);
       }
-      themeGroup.appendChild(labelEl);
+      subthemeItemsBox.appendChild(labelEl);
     };
 
     customActivities.forEach(renderCustomActivityItem);
@@ -3591,12 +4104,19 @@ document.addEventListener("DOMContentLoaded", () => {
       const title = poiTitleInput?.value?.trim();
       if (!title) return;
 
+      const parsedTags = (poiTagsInput?.value || "")
+        .split(",")
+        .map((t) => normalizeText(t).replace(/\s+/g, "-"))
+        .filter(Boolean);
+
       const newAct = {
         id: "poi_" + Date.now(),
         title,
         stateId: poiStateSelect?.value || destinationSections[0]?.id || "",
         subplaceId: poiSubplaceSelect?.value || "",
-        theme: poiThemeSelect?.value || "activite",
+        theme: poiThemeSelect?.value || "aventure",
+        subtheme: poiSubthemeSelect?.value || "",
+        tags: parsedTags,
         price: Math.max(0, Number(poiPriceInput?.value) || 0),
         duration: poiDurationInput?.value?.trim() || "",
         transport: poiTransportInput?.value?.trim() || "",
@@ -3623,9 +4143,11 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  hideEmptySubthemes();
   updateCountrySummaryPercentage();
   updateFilterStatus();
 });
+
 /* --- MODALE GUIDE TRANSPORTS & CORRESPONDANCES --- */
 (function initTransportGuideModal() {
   function ensureTransportModal() {
@@ -3709,3 +4231,264 @@ document.addEventListener("DOMContentLoaded", () => {
     document.body.classList.add("modal-open");
   });
 })();
+  // --- TÉLÉCHARGEMENT HORS LIGNE (PAGE + TUILES CARTE) ---
+function lon2tile(lon, zoom) {
+  return Math.floor(((lon + 180) / 360) * Math.pow(2, zoom));
+}
+
+function lat2tile(lat, zoom) {
+  const rad = (lat * Math.PI) / 180;
+  return Math.floor(
+    ((1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2) *
+      Math.pow(2, zoom)
+  );
+}
+function buildTransportGuideFromData(data) {
+  if (!data || !Array.isArray(data.regions)) return null;
+  return {
+    countryTitle: `Transports — ${data.country || "Destination"}`,
+    subtitle: data.currency ? `Devise de référence : ${data.currency} (${data.symbol || ""})` : "",
+    archipelagos: [
+      {
+        name: data.country || "Régions",
+        islands: data.regions.map((reg) => ({
+          name: reg.label || reg.id,
+          interIsland:
+            (reg.routes || [])
+              .map((r) => `${r.from} → ${r.to} (${r.mode}, ${r.duration})`)
+              .join(" • ") || "—",
+          local: reg.summary || "",
+          tips: (reg.routes || [])
+            .map((r) => {
+              const prix = typeof r.priceEur === "number" ? `~${r.priceEur} €` : "";
+              return [r.to, prix, r.notes].filter(Boolean).join(" : ");
+            })
+            .join(" | ")
+        }))
+      }
+    ]
+  };
+}
+
+// Récupère l'URL du fond de carte utilisé sur la page
+function getTileUrlTemplate(mapInstance) {
+  let template = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
+  mapInstance.eachLayer((layer) => {
+    if (layer && typeof layer.getTileUrl === 'function' && layer._url) {
+      template = layer._url;
+    }
+  });
+  return template;
+}
+
+async function downloadDestinationOffline(btn, mapInstance) {
+  if (!('caches' in window)) {
+    alert('Ton navigateur ne supporte pas le mode hors ligne.');
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = '⏳ Préparation...';
+
+  try {
+    // 1. Mise en cache de la page actuelle et de ses scripts/styles
+    const siteCache = await caches.open('carnet-voyage-v1');
+    const pageAssets = [window.location.href];
+
+    document.querySelectorAll('link[rel="stylesheet"], script[src]').forEach((el) => {
+      const url = el.href || el.src;
+      if (url) pageAssets.push(url);
+    });
+
+    await Promise.allSettled(
+      pageAssets.map(async (url) => {
+        const res = await fetch(url);
+        if (res.ok) await siteCache.put(url, res);
+      })
+    );
+
+    // 2. Calcul des tuiles de la carte à télécharger (autour de la vue actuelle)
+    if (mapInstance) {
+      const bounds = mapInstance.getBounds();
+      const north = bounds.getNorth();
+      const south = bounds.getSouth();
+      const east = bounds.getEast();
+      const west = bounds.getWest();
+
+      const minZoom = Math.max(5, Math.floor(mapInstance.getZoom()));
+      const maxZoom = Math.min(14, minZoom + 5); // +5 niveaux de détail (max 14 pour rester léger)
+      const urlTemplate = getTileUrlTemplate(mapInstance);
+      const subdomains = ['a', 'b', 'c'];
+      const tileUrls = [];
+
+      for (let z = minZoom; z <= maxZoom; z++) {
+        const xMin = lon2tile(west, z);
+        const xMax = lon2tile(east, z);
+        const yMin = lat2tile(north, z);
+        const yMax = lat2tile(south, z);
+
+        for (let x = xMin; x <= xMax; x++) {
+          for (let y = yMin; y <= yMax; y++) {
+            const s = subdomains[(x + y) % subdomains.length];
+            const tileUrl = urlTemplate
+              .replace('{s}', s)
+              .replace('{z}', z)
+              .replace('{x}', x)
+              .replace('{y}', y)
+              .replace('{r}', '');
+            tileUrls.push(tileUrl);
+          }
+        }
+      }
+
+      // Sécurité anti-saturation (max ~800 tuiles par téléchargement)
+      const limitedTiles = tileUrls.slice(0, 800);
+      const tileCache = await caches.open('carnet-carte-tuiles-v1');
+      let done = 0;
+
+      // Téléchargement par lots de 10 pour ne pas bloquer le téléphone
+      const batchSize = 10;
+      for (let i = 0; i < limitedTiles.length; i += batchSize) {
+        const batch = limitedTiles.slice(i, i + batchSize);
+        await Promise.allSettled(
+          batch.map(async (tileUrl) => {
+            const alreadyCached = await tileCache.match(tileUrl);
+            if (!alreadyCached) {
+              const res = await fetch(tileUrl);
+              if (res.ok) await tileCache.put(tileUrl, res);
+            }
+            done++;
+          })
+        );
+        const pct = Math.round((done / limitedTiles.length) * 100);
+        btn.textContent = `📥 Carte : ${pct}%`;
+      }
+    }
+
+    // Sauvegarde l'état "téléchargé" pour cette page
+    localStorage.setItem(`offline_ready_${window.location.pathname}`, 'true');
+    btn.textContent = '✅ Disponible hors ligne';
+    btn.classList.add('is-active');
+  } catch (err) {
+    console.error('Erreur téléchargement hors ligne :', err);
+    btn.textContent = '❌ Réessayer';
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+// Initialisation du bouton au chargement
+document.addEventListener('DOMContentLoaded', () => {
+  const offlineBtn = document.getElementById('btn-download-offline');
+  if (!offlineBtn) return;
+
+  if (localStorage.getItem(`offline_ready_${window.location.pathname}`) === 'true') {
+    offlineBtn.textContent = '✅ Disponible hors ligne';
+    offlineBtn.classList.add('is-active');
+  }
+
+  offlineBtn.addEventListener('click', () => {
+    // Remplace `map` par le nom exact de ta variable Leaflet dans app.js si différent
+    const activeMap = window.destinationMap || window.map || null;
+    downloadDestinationOffline(offlineBtn, activeMap);
+  });
+});
+async function downloadHomeOffline(btn, worldMapInstance) {
+  if (!('caches' in window)) {
+    alert('Ton navigateur ne supporte pas le mode hors ligne.');
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = '⏳ Préparation...';
+
+  try {
+    // 1. Mise en cache de la page d'accueil et de ses ressources liées
+    const siteCache = await caches.open('carnet-voyage-v1');
+    const homeAssets = [
+      window.location.href,
+      './',
+      './index.html'
+    ];
+
+    document.querySelectorAll('link[rel="stylesheet"], script[src]').forEach((el) => {
+      const url = el.href || el.src;
+      if (url) homeAssets.push(url);
+    });
+
+    await Promise.allSettled(
+      homeAssets.map(async (url) => {
+        const res = await fetch(url);
+        if (res.ok) await siteCache.put(url, res);
+      })
+    );
+
+    // 2. Téléchargement d'une couche globale de carte (zooms 2 à 5 pour rester léger)
+    const urlTemplate = worldMapInstance
+      ? getTileUrlTemplate(worldMapInstance)
+      : 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
+    const subdomains = ['a', 'b', 'c'];
+    const tileUrls = [];
+
+    for (let z = 2; z <= 5; z++) {
+      const maxIndex = Math.pow(2, z) - 1;
+      for (let x = 0; x <= maxIndex; x++) {
+        for (let y = 0; y <= maxIndex; y++) {
+          const s = subdomains[(x + y) % subdomains.length];
+          const tileUrl = urlTemplate
+            .replace('{s}', s)
+            .replace('{z}', z)
+            .replace('{x}', x)
+            .replace('{y}', y)
+            .replace('{r}', '');
+          tileUrls.push(tileUrl);
+        }
+      }
+    }
+
+    const tileCache = await caches.open('carnet-carte-tuiles-v1');
+    let done = 0;
+    const batchSize = 12;
+
+    for (let i = 0; i < tileUrls.length; i += batchSize) {
+      const batch = tileUrls.slice(i, i + batchSize);
+      await Promise.allSettled(
+        batch.map(async (tileUrl) => {
+          const alreadyCached = await tileCache.match(tileUrl);
+          if (!alreadyCached) {
+            const res = await fetch(tileUrl);
+            if (res.ok) await tileCache.put(tileUrl, res);
+          }
+          done++;
+        })
+      );
+      const pct = Math.round((done / tileUrls.length) * 100);
+      btn.textContent = `📥 Carte : ${pct}%`;
+    }
+
+    localStorage.setItem('offline_ready_home', 'true');
+    btn.textContent = '✅ Accueil disponible hors ligne';
+    btn.classList.add('is-active');
+  } catch (err) {
+    console.error('Erreur téléchargement accueil hors ligne :', err);
+    btn.textContent = '❌ Réessayer';
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const homeOfflineBtn = document.getElementById('btn-download-home-offline');
+  if (!homeOfflineBtn) return;
+
+  if (localStorage.getItem('offline_ready_home') === 'true') {
+    homeOfflineBtn.textContent = '✅ Accueil disponible hors ligne';
+    homeOfflineBtn.classList.add('is-active');
+  }
+
+  homeOfflineBtn.addEventListener('click', () => {
+    const worldMap = window.visitorWorldMap || window.worldMap || window.map || null;
+    downloadHomeOffline(homeOfflineBtn, worldMap);
+  });
+});
+
