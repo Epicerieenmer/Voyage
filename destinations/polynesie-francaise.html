@@ -9,8 +9,11 @@
 </head>
 <body data-visited="true" data-place-name="Polynésie française">
 
-  <header class="sticky-nav">
+  <header class="sticky-nav" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; margin-bottom: 10px;">
     <a href="../index.html" class="home-link">← Accueil</a>
+    <button type="button" id="btn-download-offline" class="filter-pill" style="margin-left: auto;">
+      📥 Mode hors ligne
+    </button>
   </header>
 
   <main class="container">
@@ -26,17 +29,14 @@
 
       <div class="practical-info-grid">
         <div class="practical-card">
-  <h4>✈️ Transports & liaisons inter-îles</h4>
-  <p>
-    Arrivée internationale à <span class="place-mention" data-lat="-17.5567" data-lng="-149.6114" data-zoom="11" data-label="Aéroport de Tahiti-Faa'a">Tahiti (Papeete)</span>, liaisons rapides en ferry vers <span class="place-mention" data-lat="-17.5333" data-lng="-149.8333" data-zoom="11" data-label="Moorea">Moorea</span>, vols domestiques (Air Tahiti / Pass multi-îles à réserver tôt) ou navigation en voilier. Sur place : bus autour de Tahiti, vélo/scooter sur les petites îles et 4x4 aux Marquises.
-  </p>
- <a href="js.transports/transports.html?pays=polynesie-francaise" class="transport-detail-btn">
-  Voir toutes les correspondances par île →
-</a>
-
-
-</div>
-
+          <h4>✈️ Transports & liaisons inter-îles</h4>
+          <p>
+            Arrivée internationale à <span class="place-mention" data-lat="-17.5567" data-lng="-149.6114" data-zoom="11" data-label="Aéroport de Tahiti-Faa'a">Tahiti (Papeete)</span>, liaisons rapides en ferry vers <span class="place-mention" data-lat="-17.5333" data-lng="-149.8333" data-zoom="11" data-label="Moorea">Moorea</span>, vols domestiques (Air Tahiti / Pass multi-îles à réserver tôt) ou navigation en voilier. Sur place : bus autour de Tahiti, vélo/scooter sur les petites îles et 4x4 aux Marquises.
+          </p>
+          <a href="js.transports/transports.html?pays=polynesie-francaise" class="transport-detail-btn">
+            Voir toutes les correspondances par île →
+          </a>
+        </div>
 
         <div class="practical-card">
           <h4>💶 Monnaie (XPF) & budget</h4>
@@ -96,28 +96,32 @@
 
         <div class="pill-row theme-pills" id="theme-filter-bar" aria-label="Filtrer par thème" hidden>
           <button type="button" class="filter-pill is-active" data-theme="all">Tous thèmes</button>
-          <button type="button" class="filter-pill" data-theme="rando">🥾 Rando</button>
-          <button type="button" class="filter-pill" data-theme="parc">🌿 Parc</button>
-          <button type="button" class="filter-pill" data-theme="point-de-vue">🌄 Point de vue</button>
-          <button type="button" class="filter-pill" data-theme="monument">🏛️ Monument</button>
+          <button type="button" class="filter-pill" data-theme="aventure">🥾 Aventure</button>
+          <button type="button" class="filter-pill" data-theme="nature">🌿 Nature</button>
+          <button type="button" class="filter-pill" data-theme="mer">🏝️ Mer & Lagon</button>
           <button type="button" class="filter-pill" data-theme="culture">🗿 Culture</button>
-          <button type="button" class="filter-pill" data-theme="marche">🧺 Marché</button>
-          <button type="button" class="filter-pill" data-theme="lagon">🏝️ Lagon</button>
-          <button type="button" class="filter-pill" data-theme="plongee">🤿 Plongée</button>
-          <button type="button" class="filter-pill" data-theme="activite">🚤 Activité</button>
-          <button type="button" class="filter-pill" data-theme="hebergement">🛶 Logistique</button>
+          <button type="button" class="filter-pill" data-theme="gastronomie">🧺 Terroir</button>
+          <button type="button" class="filter-pill" data-theme="pratique">🛶 Pratique</button>
         </div>
       </div>
     </div>
 
     <div id="destination-dynamic-sections"></div>
   </main>
+
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="../api-client.js"></script>
-  <script src="js.transports/transport-polynesie-francaise.data.js"></script>
+  <script src="js.transports/transports-polynesie-francaise.data.js"></script>
   <script src="js.destinations/polynesie-francaise.data.js"></script>
   <script src="../app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("../sw.js").catch((err) => {
+          console.warn("Service Worker non enregistré :", err);
+        });
+      });
+    }
+  </script>
 </body>
-
-
 </html>

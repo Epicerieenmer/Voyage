@@ -9,8 +9,11 @@
 </head>
 <body data-visited="true" data-place-name="Mexique">
 
-  <header class="sticky-nav">
+  <header class="sticky-nav" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; margin-bottom: 10px;">
     <a href="../index.html" class="home-link">← Accueil</a>
+    <button type="button" id="btn-download-offline" class="filter-pill" style="margin-left: auto;">
+      📥 Mode hors ligne
+    </button>
   </header>
 
   <main class="container">
@@ -34,9 +37,9 @@
           </a>
         </div>
         <div class="practical-card">
-          <h4>💶 Monnaie & budget</h4>
+          <h4>💶 Monnaie (MXN) & budget</h4>
           <p>
-            Peso mexicain (MXN). Les visites culturelles, musées et transports locaux restent abordables ; prévois davantage pour certaines excursions guidées ou réserves naturelles.
+            La monnaie locale est le <strong>peso mexicain (MXN)</strong> (1 € ≈ 20 MXN). Les visites culturelles, musées et transports locaux restent abordables ; prévois davantage pour certaines excursions guidées ou réserves naturelles.
           </p>
         </div>
         <div class="practical-card">
@@ -102,12 +105,12 @@
 
         <div class="pill-row theme-pills" id="theme-filter-bar" aria-label="Filtrer par thème" hidden>
           <button type="button" class="filter-pill is-active" data-theme="all">Tous thèmes</button>
-          <button type="button" class="filter-pill" data-theme="rando">🥾 Rando</button>
-          <button type="button" class="filter-pill" data-theme="parc">🌿 Parc</button>
-          <button type="button" class="filter-pill" data-theme="point-de-vue">🌄 Point de vue</button>
-          <button type="button" class="filter-pill" data-theme="monument">🏛️ Monument</button>
-          <button type="button" class="filter-pill" data-theme="marche">🧺 Marché</button>
-          <button type="button" class="filter-pill" data-theme="activite">🚤 Activité</button>
+          <button type="button" class="filter-pill" data-theme="aventure">🥾 Aventure</button>
+          <button type="button" class="filter-pill" data-theme="nature">🌿 Nature</button>
+          <button type="button" class="filter-pill" data-theme="mer">🏝️ Mer & Lagon</button>
+          <button type="button" class="filter-pill" data-theme="culture">🗿 Culture</button>
+          <button type="button" class="filter-pill" data-theme="gastronomie">🧺 Terroir</button>
+          <button type="button" class="filter-pill" data-theme="pratique">🛶 Pratique</button>
         </div>
       </div>
     </div>
@@ -119,6 +122,15 @@
   <script src="../api-client.js"></script>
   <script src="js.destinations/mexique.data.js"></script>
   <script src="../app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("../sw.js").catch((err) => {
+          console.warn("Service Worker non enregistré :", err);
+        });
+      });
+    }
+  </script>
 
 </body>
 </html>

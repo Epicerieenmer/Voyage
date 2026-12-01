@@ -9,8 +9,11 @@
 </head>
 <body data-visited="partial" data-place-name="Australie">
 
-  <header class="sticky-nav">
+  <header class="sticky-nav" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; margin-bottom: 10px;">
     <a href="../index.html" class="home-link">← Accueil</a>
+    <button type="button" id="btn-download-offline" class="filter-pill" style="margin-left: auto;">
+      📥 Mode hors ligne
+    </button>
   </header>
 
   <main class="container">
@@ -21,7 +24,7 @@
 
     <div class="country-overview-box">
       <p class="country-summary-text">
-        Grand continent aux distances importantes entre côte est tropicale, vergers, récifs coralliens, villes côtières et déserts rouges. Sélectionne un État ou territoire pour filtrer les activités par budget ou thème et les afficher sur la carte.
+        Grand continent aux distances importantes entre côte est tropicale, vergers, récifs coralliens, villes côtières, montagnes et déserts rouges. Sélectionne un État ou territoire pour filtrer les activités par budget ou thème et les afficher sur la carte.
       </p>
       <div class="practical-info-grid">
         <div class="practical-card">
@@ -34,9 +37,9 @@
           </a>
         </div>
         <div class="practical-card">
-          <h4>💶 Monnaie & budget</h4>
+          <h4>💶 Monnaie (AUD) & budget</h4>
           <p>
-            Dollar australien (AUD). Les activités en plein air, plages et sentiers sont souvent gratuits, tandis que les sorties bateau, récif et transports pèsent davantage.
+            La monnaie locale est le <strong>dollar australien (AUD / A$)</strong> (1 € ≈ 1,65 A$). Les activités en plein air, plages et sentiers sont souvent gratuits, tandis que les sorties bateau, récif et transports intérieurs pèsent davantage.
           </p>
         </div>
         <div class="practical-card">
@@ -56,6 +59,9 @@
         <button type="button" class="filter-pill" data-state="vic">Victoria</button>
         <button type="button" class="filter-pill" data-state="wa">Australie-Occidentale</button>
         <button type="button" class="filter-pill" data-state="nt">Territoire du Nord</button>
+        <button type="button" class="filter-pill" data-state="sa">Australie-Méridionale</button>
+        <button type="button" class="filter-pill" data-state="tas">Tasmanie</button>
+        <button type="button" class="filter-pill" data-state="act">Territoire de la capitale (ACT)</button>
       </div>
 
       <div class="pill-row subplace-pills" id="subplace-filter-bar" data-all-label="Tous les lieux" aria-label="Filtrer par lieu" hidden></div>
@@ -75,12 +81,12 @@
 
         <div class="pill-row theme-pills" id="theme-filter-bar" aria-label="Filtrer par thème" hidden>
           <button type="button" class="filter-pill is-active" data-theme="all">Tous thèmes</button>
-          <button type="button" class="filter-pill" data-theme="rando">🥾 Rando</button>
-          <button type="button" class="filter-pill" data-theme="parc">🌿 Parc</button>
-          <button type="button" class="filter-pill" data-theme="point-de-vue">🌄 Point de vue</button>
-          <button type="button" class="filter-pill" data-theme="monument">🏛️ Monument</button>
-          <button type="button" class="filter-pill" data-theme="marche">🧺 Marché</button>
-          <button type="button" class="filter-pill" data-theme="activite">🚤 Activité</button>
+          <button type="button" class="filter-pill" data-theme="aventure">🥾 Aventure</button>
+          <button type="button" class="filter-pill" data-theme="nature">🌿 Nature</button>
+          <button type="button" class="filter-pill" data-theme="mer">🏝️ Mer & Lagon</button>
+          <button type="button" class="filter-pill" data-theme="culture">🗿 Culture</button>
+          <button type="button" class="filter-pill" data-theme="gastronomie">🧺 Terroir</button>
+          <button type="button" class="filter-pill" data-theme="pratique">🛶 Pratique</button>
         </div>
       </div>
     </div>
@@ -93,6 +99,15 @@
   <script src="js.transports/transports-australie.data.js"></script>
   <script src="js.destinations/australie.data.js"></script>
   <script src="../app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("../sw.js").catch((err) => {
+          console.warn("Service Worker non enregistré :", err);
+        });
+      });
+    }
+  </script>
 
 </body>
 </html>

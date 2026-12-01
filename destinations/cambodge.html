@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cambodge — Toutes les Régions & Conseils</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body data-visited="no" data-place-name="Cambodge">
+
+  <header class="sticky-nav" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; margin-bottom: 10px;">
+    <a href="../index.html" class="home-link">← Accueil</a>
+    <button type="button" id="btn-download-offline" class="filter-pill" style="margin-left: auto;">
+      📥 Mode hors ligne
+    </button>
+  </header>
+
+  <main class="container">
+    <div class="destination-header-block">
+      <span class="destination-eyebrow">Guide de voyage</span>
+      <h1 class="destination-hero-title">Cambo<span>dge</span></h1>
+    </div>
+
+    <div class="country-overview-box">
+      <p class="country-summary-text">
+        Des temples d'Angkor et du lac Tonlé Sap à la capitale Phnom Penh, au littoral de Kampot/Kep, aux îles du sud et aux collines du Nord-Est. Sélectionne une région pour filtrer les activités par budget ou thème et les afficher sur la carte.
+      </p>
+      <div class="practical-info-grid">
+        <div class="practical-card">
+          <h4>🛺 Transports & distances</h4>
+          <p>
+            Bus/minivans interurbains, tuk-tuks en ville et sur <span class="place-mention" data-lat="13.4125" data-lng="103.867" data-zoom="12" data-label="Angkor">les circuits d'Angkor</span>, voitures privées et ferries rapides vers les îles.
+          </p>
+          <a href="js.transports/transports.html?pays=cambodge" class="transport-detail-btn">
+            Voir toutes les correspondances par région →
+          </a>
+        </div>
+        <div class="practical-card">
+          <h4>💶 Monnaie (USD / KHR) & budget</h4>
+          <p>
+            Le <strong>dollar américain (USD / $)</strong> et le <strong>riel cambodgien (KHR)</strong> sont utilisés couramment (1 € ≈ 1,08 $). Les marchés et déplacements locaux restent accessibles, tandis que les pass temples et îles pèsent davantage.
+          </p>
+        </div>
+        <div class="practical-card">
+          <h4>☀️ Météo & saisons</h4>
+          <p>
+            Climat tropical marqué par une saison sèche (environ novembre à avril) et une saison des pluies (environ mai à octobre) qui verdit les paysages et gonfle les rivières et lacs.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sticky-top-panel" id="sticky-map-controls">
+      <div class="pill-row state-pills" aria-label="Filtrer par région">
+        <button type="button" class="filter-pill is-active" data-state="all">Tous</button>
+        <button type="button" class="filter-pill" data-state="siem-reap-angkor">Siem Reap & Angkor</button>
+        <button type="button" class="filter-pill" data-state="phnom-penh-centre">Phnom Penh & Centre</button>
+        <button type="button" class="filter-pill" data-state="littoral-sud-cardamomes">Littoral Sud & Îles</button>
+        <button type="button" class="filter-pill" data-state="nord-est-mekong-mondulkiri">Nord-Est & Mékong</button>
+      </div>
+
+      <div class="pill-row subplace-pills" id="subplace-filter-bar" data-all-label="Tous les lieux" aria-label="Filtrer par lieu" hidden></div>
+
+      <div class="sticky-map-box" id="experience-map-box">
+        <div class="map-location-label" id="map-active-place">Lieu : Vue d'ensemble</div>
+        <div id="real-map" class="real-map-canvas" aria-label="Carte réelle des régions du Cambodge"></div>
+      </div>
+
+      <div class="destination-controls">
+        <div class="pill-row budget-pills" id="budget-filter-bar" aria-label="Filtrer par budget par personne" hidden>
+          <button type="button" class="filter-pill is-active" data-budget="all">Tout</button>
+          <button type="button" class="filter-pill" data-budget="free">Gratuit</button>
+          <button type="button" class="filter-pill" data-budget="50">-50€/p</button>
+          <button type="button" class="filter-pill" data-budget="100">-100€/p</button>
+        </div>
+
+        <div class="pill-row theme-pills" id="theme-filter-bar" aria-label="Filtrer par thème" hidden>
+          <button type="button" class="filter-pill is-active" data-theme="all">Tous thèmes</button>
+          <button type="button" class="filter-pill" data-theme="aventure">🥾 Aventure</button>
+          <button type="button" class="filter-pill" data-theme="nature">🌿 Nature</button>
+          <button type="button" class="filter-pill" data-theme="mer">🏝️ Mer & Lagon</button>
+          <button type="button" class="filter-pill" data-theme="culture">🗿 Culture</button>
+          <button type="button" class="filter-pill" data-theme="gastronomie">🧺 Terroir</button>
+          <button type="button" class="filter-pill" data-theme="pratique">🛶 Pratique</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="destination-dynamic-sections"></div>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="../api-client.js"></script>
+  <script src="js.transports/transports-cambodge.data.js"></script>
+  <script src="js.destinations/cambodge.data.js"></script>
+  <script src="../app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("../sw.js").catch((err) => {
+          console.warn("Service Worker non enregistré :", err);
+        });
+      });
+    }
+  </script>
+
+</body>
+</html>

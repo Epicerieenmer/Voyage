@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Indonésie — Toutes les Régions & Conseils</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body data-visited="no" data-place-name="Indonésie">
+
+  <header class="sticky-nav" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; margin-bottom: 10px;">
+    <a href="../index.html" class="home-link">← Accueil</a>
+    <button type="button" id="btn-download-offline" class="filter-pill" style="margin-left: auto;">
+      📥 Mode hors ligne
+    </button>
+  </header>
+
+  <main class="container">
+    <div class="destination-header-block">
+      <span class="destination-eyebrow">Guide de voyage</span>
+      <h1 class="destination-hero-title">Indo<span>nésie</span></h1>
+    </div>
+
+    <div class="country-overview-box">
+      <p class="country-summary-text">
+        Volcans et temples de Java, rizières en terrasses et traditions de Bali, falaises et lagons des îles Nusa, plages et Rinjani à Lombok et aux Gili, croisières et hauts plateaux de Flores et Komodo, jungle et lac volcanique de Sumatra, cultures et récifs de Sulawesi, archipel corallien de Raja Ampat en Papouasie, îles aux épices des Moluques et îles isolées de l'archipel. Sélectionne une région pour filtrer les activités par budget ou thème et les afficher sur la carte.
+      </p>
+      <div class="practical-info-grid">
+        <div class="practical-card">
+          <h4>✈️ Transports & liaisons</h4>
+          <p>
+            Vols intérieurs entre îles, trains interurbains à Java, fast-boats et ferries vers <span class="place-mention" data-lat="-8.4095" data-lng="115.1889" data-zoom="9" data-label="Bali">Bali</span>, les Nusa, Lombok, les Gili, Komodo, Raja Ampat et les Moluques, complétés par voitures avec chauffeur, Gojek/Grab et scooters.
+          </p>
+          <a href="js.transports/transports.html?pays=indonesie" class="transport-detail-btn">
+            Voir toutes les correspondances par région →
+          </a>
+        </div>
+        <div class="practical-card">
+          <h4>💶 Monnaie (IDR) & budget</h4>
+          <p>
+            La monnaie locale est la <strong>roupie indonésienne (IDR / Rp)</strong> (taux indicatif 1 € ≈ 17 200 Rp). Les warungs, temples et balades locales sont abordables ; prévois davantage pour les bateaux vers Komodo ou Raja Ampat, volcans encadrés et chauffeurs à la journée.
+          </p>
+        </div>
+        <div class="practical-card">
+          <h4>☀️ Météo & saisons</h4>
+          <p>
+            Climat tropical avec saison sèche marquée (généralement d'avril/mai à octobre selon les îles) et saison des pluies plus humide de novembre à mars, avec des fenêtres maritimes spécifiques selon les archipels.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sticky-top-panel" id="sticky-map-controls">
+      <div class="pill-row state-pills" aria-label="Filtrer par région">
+        <button type="button" class="filter-pill is-active" data-state="all">Tous</button>
+        <button type="button" class="filter-pill" data-state="java">Java & Karimunjawa</button>
+        <button type="button" class="filter-pill" data-state="bali-nusa">Bali & Îles Nusa</button>
+        <button type="button" class="filter-pill" data-state="lombok-gili">Lombok & Îles Gili</button>
+        <button type="button" class="filter-pill" data-state="flores-komodo-sumbawa-sumba">Komodo, Flores, Sumbawa & Sumba</button>
+        <button type="button" class="filter-pill" data-state="sumatra">Sumatra & Samosir</button>
+        <button type="button" class="filter-pill" data-state="sulawesi-borneo">Sulawesi & Bornéo</button>
+        <button type="button" class="filter-pill" data-state="papouasie-raja-ampat">Raja Ampat & Papouasie</button>
+        <button type="button" class="filter-pill" data-state="moluques">Moluques</button>
+        <button type="button" class="filter-pill" data-state="belitung-bangka-mentawai">Belitung, Bangka & Mentawai</button>
+        <button type="button" class="filter-pill" data-state="derawan-anambas-natuna">Derawan, Togian, Anambas & Natuna</button>
+        <button type="button" class="filter-pill" data-state="timor-moluques-suite">Timor & Moluques Est</button>
+      </div>
+
+      <div class="pill-row subplace-pills" id="subplace-filter-bar" data-all-label="Tous les lieux" aria-label="Filtrer par lieu" hidden></div>
+
+      <div class="sticky-map-box" id="experience-map-box">
+        <div class="map-location-label" id="map-active-place">Lieu : Vue d'ensemble</div>
+        <div id="real-map" class="real-map-canvas" aria-label="Carte réelle des régions d'Indonésie"></div>
+      </div>
+
+      <div class="destination-controls">
+        <div class="pill-row budget-pills" id="budget-filter-bar" aria-label="Filtrer par budget par personne" hidden>
+          <button type="button" class="filter-pill is-active" data-budget="all">Tout</button>
+          <button type="button" class="filter-pill" data-budget="free">Gratuit</button>
+          <button type="button" class="filter-pill" data-budget="50">-50€/p</button>
+          <button type="button" class="filter-pill" data-budget="100">-100€/p</button>
+        </div>
+
+        <div class="pill-row theme-pills" id="theme-filter-bar" aria-label="Filtrer par thème" hidden>
+          <button type="button" class="filter-pill is-active" data-theme="all">Tous thèmes</button>
+          <button type="button" class="filter-pill" data-theme="aventure">🥾 Aventure</button>
+          <button type="button" class="filter-pill" data-theme="nature">🌿 Nature</button>
+          <button type="button" class="filter-pill" data-theme="mer">🏝️ Mer & Lagon</button>
+          <button type="button" class="filter-pill" data-theme="culture">🗿 Culture</button>
+          <button type="button" class="filter-pill" data-theme="gastronomie">🧺 Terroir</button>
+          <button type="button" class="filter-pill" data-theme="pratique">🛶 Pratique</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="destination-dynamic-sections"></div>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="../api-client.js"></script>
+  <script src="js.transports/transports-indonesie.data.js"></script>
+  <script src="js.destinations/indonesie.data.js"></script>
+  <script src="../app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("../sw.js").catch((err) => {
+          console.warn("Service Worker non enregistré :", err);
+        });
+      });
+    }
+  </script>
+
+</body>
+</html>
