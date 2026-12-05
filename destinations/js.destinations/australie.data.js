@@ -19,6 +19,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "nature",
               subtheme: "parc",
+              importance: 2,
               tags: ["hinterland", "vergers", "nature"],
               title: "Vergers tropicaux & collines de Mooloolah Valley",
               summary: "Exploration des plantations fruitières, vergers tropicaux, vallées verdoyantes et pistes rurales de l'arrière-pays de la Sunshine Coast.",
@@ -37,6 +38,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "aventure",
               subtheme: "rando",
+              importance: 4,
               tags: ["montagne", "randonnée", "panorama"],
               title: "Mount Tibrogargan — Glass House Mountains",
               summary: "Dôme volcanique escarpé émergeant de la forêt d'eucalyptus dans le sud de la Sunshine Coast.",
@@ -55,6 +57,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "aventure",
               subtheme: "rando",
+              importance: 4,
               tags: ["montagne", "randonnée", "panorama"],
               title: "Mount Ngungun — Glass House Mountains",
               summary: "Ascension panoramique accessible vers un sommet volcanique offrant une vue dégagée sur les autres pics des Glass House Mountains.",
@@ -73,6 +76,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "nature",
               subtheme: "parc",
+              importance: 4,
               tags: ["cascade", "forêt", "randonnée"],
               title: "Cascades de Kondalilla Falls (Kondalilla National Park)",
               summary: "Sentier forestier menant au sommet de la cascade et aux bassins naturels rafraîchissants dans l'arrière-pays de Montville.",
@@ -91,6 +95,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "nature",
               subtheme: "parc",
+              importance: 3,
               tags: ["cascade", "forêt", "panorama"],
               title: "Cascades de Mapleton Falls (Mapleton Falls National Park)",
               summary: "Belvédère et sentier en forêt humide surplombant la chute d'eau et la vallée de l'Obi Obi.",
@@ -109,6 +114,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "nature",
               subtheme: "parc",
+              importance: 5,
               tags: ["littoral", "faune", "randonnée"],
               title: "Noosa National Park — Sentier côtier, Hell's Gates, Fairy Pools & koalas",
               summary: "Promenade le long des falaises côtières, criques sauvages, piscines naturelles rocheuses et observation de la faune.",
@@ -127,6 +133,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "mer",
               subtheme: "lagon",
+              importance: 4,
               tags: ["plage", "littoral"],
               title: "Plages de Noosa, Mooloolaba & Coolum (Sunshine Coast)",
               summary: "Grandes plages dorées, baies abritées, promenades en front de mer et ambiance balnéaire détendue.",
@@ -145,6 +152,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "nature",
               subtheme: "point-de-vue",
+              importance: 3,
               tags: ["panorama", "forêt", "hinterland"],
               title: "Mary Cairncross Scenic Reserve & belvédères de Maleny / Montville",
               summary: "Forêt subtropicale luxuriante, points de vue ouverts sur les dômes volcaniques et villages perchés de l'hinterland.",
@@ -163,6 +171,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "mer",
               subtheme: "bateau",
+              importance: 4,
               tags: ["kayak", "rivière", "nature"],
               title: "Kayak dans les Noosa Everglades & Noosa River",
               summary: "Navigation paisible sur les eaux sombres et miroirs des Everglades de Noosa entourées de végétation riveraine.",
@@ -181,6 +190,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "mer",
               subtheme: "surf",
+              importance: 3,
               tags: ["surf", "océan", "bateau"],
               title: "Sortie mer à Mooloolaba ou session surf à Coolum",
               summary: "Sortie côtière sur l'océan depuis le port de Mooloolaba ou vagues régulières sur les plages de Coolum.",
@@ -199,6 +209,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "gastronomie",
               subtheme: "marche",
+              importance: 4,
               tags: ["marché", "artisanat", "terroir"],
               title: "Eumundi Markets (mercredi & samedi)",
               summary: "Grand marché en plein air dédié à l'artisanat local, créateurs, musique, street food et produits frais.",
@@ -217,6 +228,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "gastronomie",
               subtheme: "marche",
+              importance: 3,
               tags: ["terroir", "hinterland", "fruits"],
               title: "Villages de Montville & Maleny et étals de fruits tropicaux",
               summary: "Boutiques indépendantes, cafés d'altitude, producteurs locaux et dégustation de fruits tropicaux de saison.",
@@ -244,6 +256,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "nature",
               subtheme: "parc",
+              importance: 4,
               tags: ["ville", "botanique", "rivière"],
               title: "Brisbane — South Bank Parklands (GOMA / QAG), CityCat & jardins botaniques",
               summary: "Lagon urbain, musées d'art contemporain, balades le long de la Brisbane River et traversée en ferry CityCat.",
@@ -262,6 +275,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "nature",
               subtheme: "point-de-vue",
+              importance: 3,
               tags: ["panorama", "ville"],
               title: "Mount Coot-tha Lookout (Brisbane)",
               summary: "Panorama dominant la ville de Brisbane, la vallée de la rivière et la baie de Moreton.",
@@ -280,6 +294,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "nature",
               subtheme: "point-de-vue",
+              importance: 3,
               tags: ["panorama", "ville", "rivière"],
               title: "Story Bridge, Kangaroo Point Cliffs & quartier de West End (Brisbane)",
               summary: "Falaises au bord de la rivière, vue sur le pont et ambiance vivante des cafés et ruelles de West End.",
@@ -298,6 +313,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "nature",
               subtheme: "faune",
+              importance: 4,
               tags: ["faune", "koalas"],
               title: "Lone Pine Koala Sanctuary (Brisbane)",
               summary: "Observation de koalas, kangourous et faune native australienne à proximité de Brisbane.",
@@ -316,6 +332,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "mer",
               subtheme: "plongee",
+              importance: 4,
               tags: ["île", "snorkeling", "plage"],
               title: "Moreton Island & épaves de Tangalooma",
               summary: "Traversée en ferry vers l'île de sable pour le snorkeling autour des épaves, les dunes et les plages sauvages.",
@@ -334,6 +351,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "aventure",
               subtheme: "rando",
+              importance: 4,
               tags: ["forêt", "cascade", "randonnée"],
               title: "Springbrook National Park — Best of All Lookout, cascades & Natural Bridge",
               summary: "Forêt pluviale d'altitude, chutes d'eau, arche naturelle creusée dans la roche et panoramas vers la côte.",
@@ -352,6 +370,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "aventure",
               subtheme: "rando",
+              importance: 4,
               tags: ["forêt", "cascade", "randonnée"],
               title: "Lamington National Park & Tamborine Mountain",
               summary: "Sentiers en forêt tropicale humide, cascades, belvédères et villages perchés de l'arrière-pays sud.",
@@ -370,6 +389,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "mer",
               subtheme: "surf",
+              importance: 4,
               tags: ["plage", "surf", "littoral"],
               title: "Gold Coast — Burleigh Heads, Tallebudgera Creek, Mermaid Beach, Surfers Paradise & Currumbin",
               summary: "Sentier côtier de Burleigh Heads, eaux calmes de Tallebudgera Creek, plages urbaines et spots de surf.",
@@ -397,6 +417,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "mer",
               subtheme: "plongee",
+              importance: 5,
               tags: ["récif", "snorkeling", "plongée"],
               title: "Grande Barrière de corail — Sortie bateau, snorkeling ou plongée",
               summary: "Exploration des récifs coralliens, jardins de coraux et vie marine tropicale au large du Queensland.",
@@ -415,6 +436,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "mer",
               subtheme: "bateau",
+              importance: 5,
               tags: ["îles", "voile", "plage"],
               title: "Îles Whitsundays — Whitehaven Beach, Hill Inlet Lookout & voile",
               summary: "Sable blanc siliceux de Whitehaven Beach, méandres turquoise vus de Hill Inlet et navigation entre les îles.",
@@ -433,6 +455,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "nature",
               subtheme: "parc",
+              importance: 5,
               tags: ["île", "dunes", "4x4"],
               title: "K'gari (île Fraser) — Lake McKenzie, 75 Mile Beach & forêts sur sable",
               summary: "Plus grande île de sable au monde aux lacs d'eau douce cristallins, pistes de sable et forêts poussant sur dunes.",
@@ -451,6 +474,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "mer",
               subtheme: "plongee",
+              importance: 4,
               tags: ["récif", "île", "snorkeling"],
               title: "Îles coralliennes du sud du récif — Lady Elliot Island ou Heron Island",
               summary: "Cayes coralliennes préservées réputées pour le snorkeling direct depuis la plage et la faune marine.",
@@ -469,6 +493,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "nature",
               subtheme: "faune",
+              importance: 4,
               tags: ["faune", "plage", "panorama"],
               title: "Cape Hillsborough — Kangourous & wallabies sur la plage au lever du soleil",
               summary: "Rencontre matinale avec la faune sur le sable face au cap boisé au nord de Mackay.",
@@ -487,6 +512,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "nature",
               subtheme: "parc",
+              importance: 3,
               tags: ["forêt", "île", "faune"],
               title: "Eungella National Park & Great Keppel Island",
               summary: "Forêt pluviale d'altitude d'Eungella à l'ouest de Mackay et île côtière aux eaux claires face à Yeppoon.",
@@ -505,6 +531,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "nature",
               subtheme: "parc",
+              importance: 4,
               tags: ["île", "randonnée", "plage"],
               title: "Magnetic Island (Fort Walk, Alma Bay & Radical Bay) au départ de Townsville",
               summary: "Île granitique couverte d'eucalyptus offrant sentiers côtiers, baies tranquilles et observation de faune.",
@@ -523,6 +550,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "aventure",
               subtheme: "rando",
+              importance: 3,
               tags: ["cascade", "randonnée", "gorge"],
               title: "Wallamann Falls (Girringun National Park) & Hinchinbrook",
               summary: "Haute cascade plongeant dans une gorge profonde près d'Ingham et paysages côtiers sauvages du nord.",
@@ -541,6 +569,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "aventure",
               subtheme: "rando",
+              importance: 4,
               tags: ["cascade", "lac", "randonnée"],
               title: "Atherton Tablelands — Cascades de Millaa Millaa, Zillie, Ellinjaa & Lake Barrine",
               summary: "Boucle des cascades, lacs de cratère et plateaux verdoyants à l'intérieur des terres au sud-ouest de Cairns.",
@@ -559,6 +588,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "nature",
               subtheme: "point-de-vue",
+              importance: 4,
               tags: ["forêt", "littoral", "panorama"],
               title: "Kuranda, Cairns & Port Douglas",
               summary: "Village de forêt tropicale de Kuranda, front de mer de Cairns et littoral tropical élégant de Port Douglas.",
@@ -577,6 +607,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "nature",
               subtheme: "parc",
+              importance: 5,
               tags: ["forêt", "rivière", "plage"],
               title: "Daintree Rainforest, Cape Tribulation & Mossman Gorge",
               summary: "Forêt tropicale humide millénaire, rivières limpides de Mossman Gorge et plages bordées de jungle au nord de Port Douglas.",
@@ -604,6 +635,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "aventure",
               subtheme: "rando",
+              importance: 4,
               tags: ["gorge", "outback", "randonnée"],
               title: "Carnarvon Gorge National Park — Falaises de grès, art rupestre & bassins ombragés",
               summary: "Gorge encaissée et fraîche au cœur des terres semi-arides du Queensland, idéale pour la marche et le calme.",
@@ -622,6 +654,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "culture",
               subtheme: "musee",
+              importance: 3,
               tags: ["outback", "musée", "patrimoine"],
               title: "Longreach — Stockman's Hall of Fame & Qantas Founders Museum",
               summary: "Plongée dans l'histoire de l'outback, du pastoralisme et de l'aviation australienne au centre-ouest du Queensland.",
@@ -640,6 +673,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "nature",
               subtheme: "point-de-vue",
+              importance: 3,
               tags: ["outback", "panorama"],
               title: "Winton & grands espaces de l'outback de l'ouest du Queensland",
               summary: "Paysages tabulaires, horizons immenses et sites paléontologiques emblématiques autour de Winton.",
@@ -678,6 +712,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "culture",
               subtheme: "monument",
+              importance: 5,
               tags: ["ville", "architecture", "baie"],
               title: "Baie de Sydney — Circular Quay, Opéra de Sydney, Harbour Bridge & ferry vers Manly",
               summary: "Traversée emblématique en ferry face à l'Opéra et au Harbour Bridge jusqu'à la presqu'île et la plage de Manly.",
@@ -696,6 +731,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "aventure",
               subtheme: "rando",
+              importance: 5,
               tags: ["littoral", "randonnée", "plage"],
               title: "Marche côtière de Bondi à Coogee & piscines océaniques",
               summary: "Sentier panoramique le long des falaises et des plages reliant Bondi, Tamarama, Bronte, Clovelly et Coogee.",
@@ -714,6 +750,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "aventure",
               subtheme: "rando",
+              importance: 3,
               tags: ["littoral", "randonnée", "baie"],
               title: "Spit Bridge to Manly Walk (Sydney)",
               summary: "Randonnée côtière et forestière plus sauvage surplombant Middle Harbour et les criques de la baie.",
@@ -732,6 +769,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "gastronomie",
               subtheme: "marche",
+              importance: 4,
               tags: ["marché", "ville", "quartiers"],
               title: "The Rocks, marchés du week-end, Barangaroo & quartiers de Newtown / Surry Hills",
               summary: "Ruelles historiques, berges piétonnes de Barangaroo, galeries, cafés et ambiances de quartier à Sydney.",
@@ -750,6 +788,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "nature",
               subtheme: "parc",
+              importance: 4,
               tags: ["botanique", "baie", "panorama"],
               title: "Royal Botanic Garden, Observatory Hill & Watsons Bay / South Head",
               summary: "Jardins face à la baie, panoramas sur le port et falaises maritimes à l'entrée de Sydney Harbour.",
@@ -777,6 +816,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "aventure",
               subtheme: "rando",
+              importance: 5,
               tags: ["montagne", "falaises", "randonnée"],
               title: "Blue Mountains — Katoomba, Echo Point / Three Sisters, Cahill's Lookout & Katoomba Falls",
               summary: "Falaises de grès, reflets bleutés de l'eucalyptus, cascades et sentiers de vallée à l'ouest de Sydney.",
@@ -795,6 +835,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "nature",
               subtheme: "parc",
+              importance: 4,
               tags: ["littoral", "forêt", "plage"],
               title: "Royal National Park (côte sud de Sydney)",
               summary: "Falaises côtières, lagunes, plages isolées et sentiers de randonnée dans l'un des plus anciens parcs nationaux au monde.",
@@ -813,6 +854,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "nature",
               subtheme: "point-de-vue",
+              importance: 3,
               tags: ["littoral", "falaises", "panorama"],
               title: "Kiama — Blowhole, Cathedral Rocks & Bombo Headland",
               summary: "Geyser marin naturel, orgues basaltiques et côtes volcaniques de la South Coast.",
@@ -831,6 +873,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "mer",
               subtheme: "lagon",
+              importance: 4,
               tags: ["plage", "baie", "littoral"],
               title: "Jervis Bay — Hyams Beach & Booderee National Park",
               summary: "Sables blancs éclatants, eaux limpides, plages abritées et sentiers côtiers au sud de Sydney.",
@@ -849,6 +892,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "gastronomie",
               subtheme: "vignoble",
+              importance: 4,
               tags: ["vignoble", "dunes", "littoral"],
               title: "Hunter Valley & Port Stephens (côte nord NSW)",
               summary: "Domaines viticoles de la Hunter Valley, grandes dunes et baies marines autour de Nelson Bay et Port Stephens.",
@@ -867,6 +911,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "mer",
               subtheme: "surf",
+              importance: 5,
               tags: ["surf", "phare", "littoral"],
               title: "Coffs Harbour & Byron Bay (Cape Byron Lighthouse Walk)",
               summary: "Côte de surf, plages animées et marche jusqu'au phare du cap Byron, point le plus à l'est du continent.",
@@ -885,6 +930,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "aventure",
               subtheme: "rando",
+              importance: 3,
               tags: ["montagne", "randonnée", "vallée"],
               title: "Kangaroo Valley & Snowy Mountains / Mount Kosciuszko",
               summary: "Vallée verdoyante entre côte et plateau, puis grands espaces alpins autour du mont Kosciuszko dans le sud-est.",
@@ -912,6 +958,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "nature",
               subtheme: "parc",
+              importance: 2,
               tags: ["plaines", "rivière", "outback"],
               title: "Traversée des plaines agricoles & rivières de la Riverina",
               summary: "Vastes horizons intérieurs, terres agricoles, cours d'eau bordés d'eucalyptus et routes rurales du sud-ouest NSW.",
@@ -930,6 +977,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "nature",
               subtheme: "point-de-vue",
+              importance: 4,
               tags: ["désert", "outback", "panorama"],
               title: "Mungo National Park — Walls of China",
               summary: "Lunettes de sable et formations d'argile sculptées par le vent dans un décor semi-aride emblématique.",
@@ -948,6 +996,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "nature",
               subtheme: "point-de-vue",
+              importance: 3,
               tags: ["désert", "outback", "sculptures"],
               title: "Broken Hill & Living Desert State Park",
               summary: "Sculptures en grès sur crête désertique, panoramas arides et histoire minière de l'outback NSW.",
@@ -986,6 +1035,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "gastronomie",
               subtheme: "marche",
+              importance: 4,
               tags: ["ville", "marché", "street-art"],
               title: "Melbourne — Ruelles (laneways / Hosier Lane), street art, Queen Victoria Market & rives de la Yarra",
               summary: "Passages peints, cafés indépendants, grand marché couvert et promenades urbaines le long de la rivière Yarra.",
@@ -1004,6 +1054,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "nature",
               subtheme: "parc",
+              importance: 4,
               tags: ["botanique", "ville", "littoral"],
               title: "Royal Botanic Gardens, Fitzroy / Brunswick & promenade / jetée de St Kilda",
               summary: "Grands jardins botaniques, quartiers alternatifs animés et front de mer historique de St Kilda.",
@@ -1022,6 +1073,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "gastronomie",
               subtheme: "vignoble",
+              importance: 4,
               tags: ["vignoble", "littoral", "péninsule"],
               title: "Péninsule de Mornington & Yarra Valley",
               summary: "Côtes, falaises et plages de la péninsule au sud ou collines et vignobles de la Yarra Valley à l'est.",
@@ -1040,6 +1092,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "nature",
               subtheme: "faune",
+              importance: 4,
               tags: ["île", "littoral", "faune"],
               title: "Escapade côtière & insulaire sur Phillip Island",
               summary: "Plages, falaises maritimes et observation côtière au sud-est de Melbourne.",
@@ -1067,6 +1120,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "nature",
               subtheme: "point-de-vue",
+              importance: 5,
               tags: ["littoral", "falaises", "panorama"],
               title: "Great Ocean Road — Bells Beach, forêts d'Otway, Loch Ard Gorge & Douze Apôtres",
               summary: "Route côtière spectaculaire mêlant falaises calcaires, criques encaissées, forêts humides et formations rocheuses.",
@@ -1085,6 +1139,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "aventure",
               subtheme: "rando",
+              importance: 4,
               tags: ["montagne", "cascade", "randonnée"],
               title: "Parc national des Grampians — Halls Gap & MacKenzie Falls",
               summary: "Crêtes rocheuses, cascades et belvédères panoramiques au cœur des montagnes du Victoria.",
@@ -1103,6 +1158,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "nature",
               subtheme: "parc",
+              importance: 4,
               tags: ["littoral", "forêt", "randonnée"],
               title: "Wilsons Promontory National Park — Forêts, plages de sable blanc & sentiers côtiers",
               summary: "Pointe sud du continent offrant plages sauvages, forêts d'eucalyptus et panoramas maritimes.",
@@ -1141,6 +1197,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "nature",
               subtheme: "parc",
+              importance: 4,
               tags: ["ville", "plage", "rivière"],
               title: "Perth — Kings Park, Swan River, Elizabeth Quay & plages de Cottesloe / Scarborough",
               summary: "Grand parc dominant la rivière et la ville, promenade sur les quais puis plage face au coucher du soleil sur l'océan Indien.",
@@ -1159,6 +1216,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "aventure",
               subtheme: "velo",
+              importance: 5,
               tags: ["île", "vélo", "criques"],
               title: "Rottnest Island à vélo ou ferry",
               summary: "Criques limpides, pistes cyclables insulaires et paysages côtiers accessibles en traversée rapide.",
@@ -1177,6 +1235,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "culture",
               subtheme: "culture",
+              importance: 4,
               tags: ["port", "patrimoine", "littoral"],
               title: "Fremantle & côte de Jurien Bay",
               summary: "Patrimoine portuaire, rues animées et plages de l'océan Indien au nord de Perth.",
@@ -1195,6 +1254,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "nature",
               subtheme: "point-de-vue",
+              importance: 4,
               tags: ["désert", "dunes", "panorama"],
               title: "Désert des Pinnacles (Nambung National Park)",
               summary: "Milliers de colonnes calcaires émergeant des dunes de sable blanc près de Cervantes.",
@@ -1213,6 +1273,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "nature",
               subtheme: "point-de-vue",
+              importance: 4,
               tags: ["gorge", "falaises", "panorama"],
               title: "Kalbarri National Park — Gorges de la Murchison & falaises côtières",
               summary: "Falaises rouges plongeant dans l'océan Indien et gorges creusées dans le grès à l'intérieur.",
@@ -1231,6 +1292,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "nature",
               subtheme: "parc",
+              importance: 4,
               tags: ["baie", "plage", "faune-marine"],
               title: "Shark Bay & Monkey Mia",
               summary: "Baies aux eaux claires, plages sauvages et littoral aride de la côte ouest.",
@@ -1258,6 +1320,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "gastronomie",
               subtheme: "vignoble",
+              importance: 4,
               tags: ["vignoble", "phare", "littoral"],
               title: "Margaret River & Cap Leeuwin",
               summary: "Côte sauvage, vignobles, forêts et phare à la rencontre des océans Indien et Austral.",
@@ -1276,6 +1339,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "mer",
               subtheme: "lagon",
+              importance: 4,
               tags: ["criques", "plage", "randonnée"],
               title: "Greens Pool, Elephant Rocks (Denmark) & Bald Head Trail (Torndirrup)",
               summary: "Criques turquoise abritées par des blocs granitiques et sentier panoramique sur les falaises près d'Albany.",
@@ -1294,6 +1358,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "aventure",
               subtheme: "rando",
+              importance: 3,
               tags: ["montagne", "randonnée", "panorama"],
               title: "Stirling Range National Park, Granite Skywalk (Porongurup) & Fitzgerald River",
               summary: "Chaînes montagneuses balayées par les vents, passerelle suspendue et réserves naturelles du sud-ouest.",
@@ -1312,6 +1377,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "mer",
               subtheme: "lagon",
+              importance: 4,
               tags: ["plage", "faune", "littoral"],
               title: "Esperance — Lucky Bay & Cape Le Grand National Park",
               summary: "Plages de sable blanc éclatant, eaux limpides et côtes granitiques spectaculaires du sud-est WA.",
@@ -1339,6 +1405,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "mer",
               subtheme: "plongee",
+              importance: 5,
               tags: ["récif", "snorkeling", "faune-marine"],
               title: "Snorkeling ou sortie mer sur Ningaloo Reef (Exmouth / Coral Bay)",
               summary: "Récif corallien proche du rivage, eaux transparentes et sorties maritimes depuis Exmouth ou Coral Bay.",
@@ -1357,6 +1424,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "mer",
               subtheme: "lagon",
+              importance: 4,
               tags: ["plage", "gorge", "snorkeling"],
               title: "Cape Range National Park — Turquoise Bay & Yardie Creek Gorge",
               summary: "Plage corallienne aux eaux claires et gorge bordée de falaises à l'ouest d'Exmouth.",
@@ -1375,6 +1443,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "aventure",
               subtheme: "rando",
+              importance: 5,
               tags: ["gorge", "canyon", "randonnée"],
               title: "Gorges de Karijini National Park",
               summary: "Canyons rouges profonds, parois stratifiées et piscines naturelles fraîches au cœur du Pilbara.",
@@ -1393,6 +1462,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "aventure",
               subtheme: "excursion",
+              importance: 4,
               tags: ["outback", "4x4", "panorama"],
               title: "Kennedy Range & grands espaces du Kimberley (Broome / Bungle Bungles - Purnululu)",
               summary: "Plateaux désertiques, dômes rayés de Purnululu et paysages vastes et isolés du nord-ouest australien.",
@@ -1431,6 +1501,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "culture",
               subtheme: "culture",
+              importance: 5,
               tags: ["outback", "patrimoine", "monolithe"],
               title: "Uluru & Kata Tjuta (Valley of the Winds / Walpa Gorge) + Cultural Centre",
               summary: "Monolithe emblématique du Centre rouge, dômes de Kata Tjuta, gorges et découverte de la culture Anangu.",
@@ -1449,6 +1520,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "culture",
               subtheme: "culture",
+              importance: 4,
               tags: ["outback", "art", "nocturne"],
               title: "Field of Light à Uluru au crépuscule",
               summary: "Installation lumineuse illuminant les dunes face à Uluru à la tombée de la nuit.",
@@ -1467,6 +1539,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "nature",
               subtheme: "point-de-vue",
+              importance: 3,
               tags: ["outback", "rochers", "panorama"],
               title: "Karlu Karlu (Devil's Marbles) sur la Stuart Highway",
               summary: "Blocs de granit arrondis posés en équilibre dans la savane aride entre Alice Springs et Tennant Creek.",
@@ -1485,6 +1558,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "aventure",
               subtheme: "rando",
+              importance: 5,
               tags: ["canyon", "outback", "randonnée"],
               title: "Kings Canyon (Watarrka Rim Walk / Kings Creek Walk)",
               summary: "Falaises rouges dominant un canyon profond et sentier ombragé au fond des gorges de Watarrka.",
@@ -1503,6 +1577,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "aventure",
               subtheme: "rando",
+              importance: 3,
               tags: ["gorge", "outback", "randonnée"],
               title: "Alice Springs & West MacDonnell Ranges (Simpsons Gap / Ormiston Gorge)",
               summary: "Gorges sculptées dans la chaîne montagneuse, falaises et trous d'eau de l'outback central.",
@@ -1530,6 +1605,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "nature",
               subtheme: "parc",
+              importance: 4,
               tags: ["cascade", "baignade", "tropiques"],
               title: "Parc national de Litchfield — Florence Falls, Wangi Falls, Buley Rockholes & termitières",
               summary: "Cascades accessibles, piscines naturelles et termitières magnétiques au sud de Darwin.",
@@ -1548,6 +1624,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "culture",
               subtheme: "culture",
+              importance: 4,
               tags: ["art-rupestre", "patrimoine", "panorama"],
               title: "Kakadu — Art rupestre d'Ubirr, Nourlangie & belvédère de Nawurlandja",
               summary: "Peintures rupestres millénaires, abris rocheux et panoramas sur les plaines inondables de Kakadu.",
@@ -1566,6 +1643,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "mer",
               subtheme: "bateau",
+              importance: 4,
               tags: ["croisière", "faune", "cascade"],
               title: "Kakadu — Jim Jim / Twin Falls & croisière à Yellow Water / Corroboree Billabong",
               summary: "Cascades monumentales de la saison sèche et balade en bateau sur les zones humides riches en faune.",
@@ -1584,6 +1662,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "aventure",
               subtheme: "rando",
+              importance: 4,
               tags: ["gorge", "sources", "bateau"],
               title: "Nitmiluk National Park (Katherine Gorge / Edith Falls) & sources de Mataranka",
               summary: "Gorges de grès, cascades et bassins thermaux entourés de palmiers dans le sud du Top End.",
@@ -1602,6 +1681,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "gastronomie",
               subtheme: "marche",
+              importance: 3,
               tags: ["marché", "plage", "ville"],
               title: "Darwin — Mindil Beach Sunset Market, Waterfront Precinct, jardins botaniques & musée",
               summary: "Marché en plein air au coucher du soleil, front de mer, jardins tropicaux et culture locale à Darwin.",
@@ -1640,6 +1720,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "gastronomie",
               subtheme: "marche",
+              importance: 3,
               tags: ["marché", "ville", "plage"],
               title: "Adélaïde — Central Market, ceinture de parcs & plages de Glenelg / Henley",
               summary: "Marché couvert vivant, grands parcs urbains et littoral accessible en tram ou à pied depuis le centre.",
@@ -1658,6 +1739,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "gastronomie",
               subtheme: "vignoble",
+              importance: 4,
               tags: ["vignoble", "terroir", "vallée"],
               title: "Barossa Valley ou McLaren Vale",
               summary: "Collines viticoles, domaines, routes panoramiques et escapades gourmandes au nord ou au sud d'Adélaïde.",
@@ -1676,6 +1758,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "nature",
               subtheme: "point-de-vue",
+              importance: 3,
               tags: ["littoral", "falaises", "péninsule"],
               title: "Péninsule de Fleurieu — Victor Harbor, Second Valley & falaises côtières",
               summary: "Baies abritées, criques, collines littorales et points de vue océaniques au sud d'Adélaïde.",
@@ -1703,6 +1786,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "nature",
               subtheme: "faune",
+              importance: 5,
               tags: ["île", "faune", "littoral"],
               title: "Kangaroo Island — Remarkable Rocks, Admirals Arch, Seal Bay & Flinders Chase",
               summary: "Rochers granitiques sculptés, arche côtière, plages sauvages et faune insulaire de l'Australie-Méridionale.",
@@ -1721,6 +1805,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "nature",
               subtheme: "parc",
+              importance: 3,
               tags: ["lac", "cratère", "littoral"],
               title: "Mount Gambier — Blue Lake, Umpherston Sinkhole & Limestone Coast",
               summary: "Lac de cratère bleu profond, doline aménagée en jardin et côtes calcaires du sud-est de l'État.",
@@ -1739,6 +1824,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "aventure",
               subtheme: "rando",
+              importance: 4,
               tags: ["montagne", "outback", "randonnée"],
               title: "Flinders Ranges (Wilpena Pound) & sentiers de l'outback aride",
               summary: "Cirque montagneux spectaculaire, gorges et vastes paysages semi-arides au nord d'Adélaïde.",
@@ -1757,6 +1843,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "culture",
               subtheme: "culture",
+              importance: 4,
               tags: ["outback", "désert", "patrimoine"],
               title: "Coober Pedy & Breakaways dans le désert d'Australie-Méridionale",
               summary: "Capitale de l'opale aux habitations souterraines et collines multicolores au cœur de l'outback.",
@@ -1795,6 +1882,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "nature",
               subtheme: "point-de-vue",
+              importance: 4,
               tags: ["montagne", "ville", "panorama"],
               title: "Mont Wellington (kunanyi), Salamanca Place & port de Hobart",
               summary: "Vue panoramique depuis le sommet surplombant Hobart, marchés de Salamanca et front de mer historique.",
@@ -1813,6 +1901,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "aventure",
               subtheme: "rando",
+              importance: 5,
               tags: ["baie", "randonnée", "panorama"],
               title: "Parc national de Freycinet — Belvédère de Wineglass Bay",
               summary: "Sentier panoramique dominant la courbe parfaite de Wineglass Bay et les pics granitiques de Freycinet.",
@@ -1831,6 +1920,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "nature",
               subtheme: "point-de-vue",
+              importance: 3,
               tags: ["falaises", "littoral", "panorama"],
               title: "Falaises de la péninsule de Tasman",
               summary: "Hautes falaises maritimes balayées par l'océan au sud-est de la Tasmanie.",
@@ -1849,6 +1939,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "nature",
               subtheme: "parc",
+              importance: 4,
               tags: ["cascade", "forêt", "randonnée"],
               title: "Mount Field National Park — Cascades Russell Falls & forêts d'arbres géants",
               summary: "Cascade entourée de fougères arborescentes et forêts tempérées humides à l'ouest de Hobart.",
@@ -1876,6 +1967,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "aventure",
               subtheme: "rando",
+              importance: 5,
               tags: ["montagne", "lac", "randonnée"],
               title: "Cradle Mountain (Dove Lake circuit) & forêts tempérées de l'ouest tasmanien",
               summary: "Paysages alpins, lacs glaciaires et landes d'altitude dans la région de Cradle Mountain - Lake St Clair.",
@@ -1894,6 +1986,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "mer",
               subtheme: "lagon",
+              importance: 4,
               tags: ["plage", "littoral"],
               title: "Bay of Fires (côte est tasmanienne)",
               summary: "Plages de sable clair, eaux limpides et rochers couverts de lichen orangé sur le littoral nord-est.",
@@ -1912,6 +2005,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "nature",
               subtheme: "parc",
+              importance: 3,
               tags: ["gorge", "ville", "randonnée"],
               title: "Cataract Gorge à Launceston",
               summary: "Gorge naturelle, passerelle, sentiers et espaces verts accessibles à pied depuis le centre de Launceston.",
@@ -1950,6 +2044,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "nature",
               subtheme: "point-de-vue",
+              importance: 3,
               tags: ["panorama", "ville", "colline"],
               title: "Vue panoramique depuis Mount Ainslie",
               summary: "Perspective dégagée alignée sur les grands axes urbains de Canberra et les collines environnantes.",
@@ -1968,6 +2063,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "aventure",
               subtheme: "velo",
+              importance: 3,
               tags: ["lac", "vélo", "ville"],
               title: "Promenade à pied ou à vélo autour du lac Burley Griffin",
               summary: "Boucle au bord de l'eau reliant parcs, ponts et espaces ouverts au cœur de la capitale.",
@@ -1986,6 +2082,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "culture",
               subtheme: "musee",
+              importance: 4,
               tags: ["musée", "monument", "patrimoine"],
               title: "National Museum of Australia, Australian War Memorial & Parliament House",
               summary: "Découverte culturelle, historique et architecturale des institutions et musées nationaux de Canberra.",
@@ -2004,6 +2101,7 @@ const DESTINATION_PAGE_DATA = {
             {
               theme: "nature",
               subtheme: "parc",
+              importance: 3,
               tags: ["botanique", "panorama", "forêt"],
               title: "National Arboretum Canberra & réserves forestières autour de la ville",
               summary: "Collines plantées de collections d'arbres variées offrant vues sur Canberra et sentiers calmes.",

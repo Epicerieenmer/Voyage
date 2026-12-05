@@ -17,8 +17,10 @@ const POLYNESIE_FRANCAISE_DATA = {
           zoom: 10,
           activities: [
             {
-              theme: "rando",
-              title: "Vallée de la Papenoo & sentiers intérieurs de Tahiti",
+              theme: "aventure",
+              subtheme: "rando",
+              tags: ["île-haute", "cascade", "randonnée"],
+              title: "Vallée de la Papenoo",
               summary: "Immersion sauvage au cœur d'une grande caldeira volcanique entre rivières, végétation dense et cascades.",
               duration: "Demi-journée à Journée",
               departure: "Depuis Papeete / côte Est",
@@ -30,14 +32,17 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~85 € (~10 100 F CFP)/p",
               transport: "🚙 4x4 / Randonnée",
               lat: -17.5395,
-              lng: -149.4318
+              lng: -149.4318,
+              importance: 5
             },
             {
-              theme: "lagon",
-              title: "Spot de surf de Taapuna & plage de sable noir de Lafayette",
-              summary: "Deux ambiances complémentaires entre lagon et vague de récif à l'ouest et littoral volcanique au nord de Tahiti.",
+              theme: "mer",
+              subtheme: "surf",
+              tags: ["île-haute", "surf"],
+              title: "Spot de surf de Taapuna à Punaauia",
+              summary: "Spot de vague de récif sur la côte ouest de Tahiti.",
               duration: "1h30 à 2h",
-              departure: "Depuis Punaauia ou Arue",
+              departure: "Depuis Punaauia",
               price: 0,
               localCurrency: "XPF",
               localSymbol: "F CFP",
@@ -46,11 +51,33 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚗 Voiture / Bus",
               lat: -17.648,
-              lng: -149.608
+              lng: -149.608,
+              importance: 3
             },
             {
-              theme: "rando",
-              title: "Ascension du Mont Aorai (Tahiti)",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["île-haute"],
+              title: "Plage de sable noir de Lafayette à Arue",
+              summary: "Littoral de sable volcanique au nord de Tahiti.",
+              duration: "1h30 à 2h",
+              departure: "Depuis Arue / Papeete",
+              price: 0,
+              localCurrency: "XPF",
+              localSymbol: "F CFP",
+              localPrice: 0,
+              priceUnit: "",
+              priceLabel: "Gratuit (0 F CFP)",
+              transport: "🚗 Voiture / Bus",
+              lat: -17.5235,
+              lng: -149.5275,
+              importance: 3
+            },
+            {
+              theme: "aventure",
+              subtheme: "rando",
+              tags: ["île-haute", "panorama", "randonnée"],
+              title: "Ascension du Mont Aorai",
               summary: "Randonnée exigeante d'altitude offrant des panoramas saisissants sur les sommets de Tahiti et Moorea.",
               duration: "Journée (ou 2 jours avec refuge)",
               departure: "Depuis Pirae / Belvédère",
@@ -62,11 +89,14 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🥾 À pied / Refuge",
               lat: -17.6025,
-              lng: -149.4982
+              lng: -149.4982,
+              importance: 5
             },
             {
-              theme: "rando",
-              title: "Vallée de la Fautaua & Cascade (Tahiti)",
+              theme: "aventure",
+              subtheme: "rando",
+              tags: ["île-haute", "cascade", "randonnée"],
+              title: "Cascade de la vallée de la Fautaua",
               summary: "Marche en forêt tropicale menant à l'une des cascades les plus emblématiques et hautes de Tahiti.",
               duration: "3h à 4h",
               departure: "Depuis Papeete",
@@ -78,11 +108,14 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~10 € (~1 200 F CFP)/p",
               transport: "🥾 À pied",
               lat: -17.5792,
-              lng: -149.5326
+              lng: -149.5326,
+              importance: 5
             },
             {
-              theme: "rando",
-              title: "Cascades de Faarumai / Les 3 Cascades (Tiarei, Tahiti)",
+              theme: "aventure",
+              subtheme: "rando",
+              tags: ["île-haute", "cascade", "randonnée"],
+              title: "Cascades de Faarumai à Tiarei",
               summary: "Accès facile à plusieurs chutes d'eau entourées de fougères arborescentes sur la côte au vent.",
               duration: "1h30 à 2h",
               departure: "Depuis Tiarei / Papeete",
@@ -94,14 +127,17 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🥾 Voiture / À pied",
               lat: -17.5418,
-              lng: -149.4184
+              lng: -149.4184,
+              importance: 4
             },
             {
-              theme: "rando",
-              title: "Plateau de Taravao & randonnées de Tahiti Iti (Presqu'île)",
-              summary: "Pâturages verdoyants, sentiers sauvages et falaises du Pari sur la presqu'île plus authentique de Tahiti.",
-              duration: "2h à Journée",
-              departure: "Depuis Taravao / Teahupo'o",
+              theme: "aventure",
+              subtheme: "rando",
+              tags: ["île-haute", "randonnée"],
+              title: "Plateau de Taravao",
+              summary: "Pâturages verdoyants et sentiers sur les hauteurs reliant Tahiti Nui à la presqu'île.",
+              duration: "2h à Demi-journée",
+              departure: "Depuis Taravao",
               price: 0,
               localCurrency: "XPF",
               localSymbol: "F CFP",
@@ -110,11 +146,33 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚗 Voiture / À pied",
               lat: -17.7525,
-              lng: -149.2889
+              lng: -149.2889,
+              importance: 3
             },
             {
-              theme: "parc",
-              title: "Jardins d'Eau de Vaipahi (Teva I Uta, Tahiti)",
+              theme: "aventure",
+              subtheme: "rando",
+              tags: ["île-haute", "randonnée"],
+              title: "Sentiers côtiers et falaises de Tahiti Iti (Presqu'île)",
+              summary: "Randonnées sauvages sur la presqu'île plus authentique de Tahiti.",
+              duration: "Demi-journée à Journée",
+              departure: "Depuis Teahupo'o / Tautira",
+              price: 0,
+              localCurrency: "XPF",
+              localSymbol: "F CFP",
+              localPrice: 0,
+              priceUnit: "",
+              priceLabel: "Gratuit (0 F CFP)",
+              transport: "🚗 Voiture / À pied",
+              lat: -17.815,
+              lng: -149.215,
+              importance: 4
+            },
+            {
+              theme: "nature",
+              subtheme: "parc",
+              tags: ["île-haute", "cascade", "botanique"],
+              title: "Jardins d'Eau de Vaipahi à Teva I Uta",
               summary: "Promenade paisible le long de bassins, cascades et sentiers botaniques ombragés au sud de l'île.",
               duration: "1h à 1h30",
               departure: "Depuis Papeete (côte Sud)",
@@ -126,11 +184,14 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚗 Voiture / Bus",
               lat: -17.7628,
-              lng: -149.3865
+              lng: -149.3865,
+              importance: 4
             },
             {
-              theme: "parc",
-              title: "Grottes de Mara'a (Pā'ea, Tahiti)",
+              theme: "nature",
+              subtheme: "point-de-vue",
+              tags: ["île-haute"],
+              title: "Grottes de Mara'a à Pā'ea",
               summary: "Cavités creusées dans la roche volcanique bordées d'une végétation luxuriante le long de la route côtière.",
               duration: "45 min à 1h",
               departure: "Depuis Papeete (côte Ouest)",
@@ -142,12 +203,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚗 Voiture / Bus",
               lat: -17.7458,
-              lng: -149.5668
+              lng: -149.5668,
+              importance: 3
             },
             {
-              theme: "parc",
-              title: "Pointe Vénus, phare & plage de sable noir (Māhina, Tahiti)",
-              summary: "Site historique lié aux explorations maritimes avec phare, parc ombragé et étendue de sable volcanique.",
+              theme: "nature",
+              subtheme: "point-de-vue",
+              tags: ["île-haute"],
+              title: "Pointe Vénus à Māhina",
+              summary: "Site historique lié aux explorations maritimes avec phare, parc ombragé et plage de sable volcanique.",
               duration: "1h30 à 2h",
               departure: "Depuis Papeete / Māhina",
               price: 0,
@@ -158,12 +222,34 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚗 Voiture / Bus",
               lat: -17.4882,
-              lng: -149.4946
+              lng: -149.4946,
+              importance: 4
             },
             {
-              theme: "parc",
-              title: "Parc Bougainville, jardins de Paofai & front de mer de Papeete",
-              summary: "Espaces verts urbains et promenade maritime avec aire de jeux, pirogues va'a et vue sur Moorea.",
+              theme: "nature",
+              subtheme: "parc",
+              tags: ["île-haute"],
+              title: "Parc Bougainville à Papeete",
+              summary: "Espace vert urbain ombragé au cœur de Papeete.",
+              duration: "30 min à 45 min",
+              departure: "Depuis le centre de Papeete",
+              price: 0,
+              localCurrency: "XPF",
+              localSymbol: "F CFP",
+              localPrice: 0,
+              priceUnit: "",
+              priceLabel: "Gratuit (0 F CFP)",
+              transport: "🚶 À pied",
+              lat: -17.5398,
+              lng: -149.5702,
+              importance: 2
+            },
+            {
+              theme: "nature",
+              subtheme: "parc",
+              tags: ["île-haute"],
+              title: "Jardins de Paofai et front de mer de Papeete",
+              summary: "Promenade maritime aménagée avec espaces verts, pirogues va'a et vue sur Moorea.",
               duration: "1h à 1h30",
               departure: "Depuis le centre de Papeete",
               price: 0,
@@ -174,14 +260,17 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚶 À pied / Bus",
               lat: -17.5372,
-              lng: -149.5724
+              lng: -149.5724,
+              importance: 3
             },
             {
-              theme: "lagon",
-              title: "Plage de sable noir de Taharuu (Papara) & PK18 (Punaauia)",
-              summary: "Contraste entre la grande plage volcanique prisée des surfeurs à Papara et le lagon clair du PK18 idéal pour le PMT.",
-              duration: "2h à Demi-journée",
-              departure: "Depuis Papeete (côte Ouest)",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["île-haute"],
+              title: "Plage de sable noir de Taharuu à Papara",
+              summary: "Grande plage volcanique prisée des surfeurs sur la côte ouest de Tahiti.",
+              duration: "1h30 à 2h30",
+              departure: "Depuis Papeete / Papara",
               price: 0,
               localCurrency: "XPF",
               localSymbol: "F CFP",
@@ -190,11 +279,33 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚗 Voiture / Bus",
               lat: -17.7685,
-              lng: -149.4932
+              lng: -149.4932,
+              importance: 3
             },
             {
-              theme: "point-de-vue",
-              title: "Le trou du souffleur d'Arahoho (Hitia'a O Te Ra, Tahiti)",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["île-haute", "lagon"],
+              title: "Plage du PK18 à Punaauia",
+              summary: "Lagon clair sur la côte ouest de Tahiti adapté au snorkeling.",
+              duration: "1h30 à Demi-journée",
+              departure: "Depuis Papeete / Punaauia",
+              price: 0,
+              localCurrency: "XPF",
+              localSymbol: "F CFP",
+              localPrice: 0,
+              priceUnit: "",
+              priceLabel: "Gratuit (0 F CFP)",
+              transport: "🚗 Voiture / Bus",
+              lat: -17.6845,
+              lng: -149.5885,
+              importance: 3
+            },
+            {
+              theme: "nature",
+              subtheme: "point-de-vue",
+              tags: ["île-haute"],
+              title: "Trou du souffleur d'Arahoho à Hitia'a O Te Ra",
               summary: "Phénomène naturel où la houle s'engouffre sous la roche et jaillit en gerbe d'eau et d'embruns.",
               duration: "30 min à 45 min",
               departure: "Depuis Papeete / Hitia'a",
@@ -206,12 +317,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚗 Voiture",
               lat: -17.5236,
-              lng: -149.3911
+              lng: -149.3911,
+              importance: 3
             },
             {
-              theme: "point-de-vue",
-              title: "Belvédère du Tahara'a (vue sur Papeete & Moorea)",
-              summary: "Point de vue panoramique dominant la rade de Papeete, le lagon et l'île sœur de Moorea au coucher du soleil.",
+              theme: "nature",
+              subtheme: "point-de-vue",
+              tags: ["île-haute", "panorama"],
+              title: "Belvédère du Tahara'a",
+              summary: "Point de vue panoramique dominant la rade de Papeete, le lagon et Moorea au coucher du soleil.",
               duration: "30 min à 1h",
               departure: "Depuis Arue / Papeete",
               price: 0,
@@ -222,14 +336,17 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚗 Voiture",
               lat: -17.5152,
-              lng: -149.5058
+              lng: -149.5058,
+              importance: 4
             },
             {
-              theme: "monument",
-              title: "Marae Arahurahu (Pā'ea) & Marae Maha'iatea (Papara, Tahiti)",
-              summary: "Anciens lieux cérémoniels polynésiens restaurés témoignant de l'organisation traditionnelle de l'île.",
+              theme: "culture",
+              subtheme: "monument",
+              tags: ["île-haute", "patrimoine"],
+              title: "Marae Arahurahu à Pā'ea",
+              summary: "Ancien lieu cérémoniel polynésien restauré sur la côte ouest de Tahiti.",
               duration: "45 min à 1h",
-              departure: "Depuis Papeete / côte Ouest",
+              departure: "Depuis Papeete / Pā'ea",
               price: 0,
               localCurrency: "XPF",
               localSymbol: "F CFP",
@@ -238,13 +355,35 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚗 Voiture / Bus",
               lat: -17.7289,
-              lng: -149.5808
+              lng: -149.5808,
+              importance: 3
             },
             {
-              theme: "monument",
-              title: "Cathédrale Notre-Dame de Papeete & temple chinois Kanti",
-              summary: "Deux repères culturels et architecturaux contrastés au cœur de Papeete illustrant le métissage local.",
-              duration: "1h",
+              theme: "culture",
+              subtheme: "monument",
+              tags: ["île-haute", "patrimoine"],
+              title: "Marae Maha'iatea à Papara",
+              summary: "Site cérémoniel historique situé dans la commune de Papara à Tahiti.",
+              duration: "45 min à 1h",
+              departure: "Depuis Papeete / Papara",
+              price: 0,
+              localCurrency: "XPF",
+              localSymbol: "F CFP",
+              localPrice: 0,
+              priceUnit: "",
+              priceLabel: "Gratuit (0 F CFP)",
+              transport: "🚗 Voiture / Bus",
+              lat: -17.7635,
+              lng: -149.4755,
+              importance: 2
+            },
+            {
+              theme: "culture",
+              subtheme: "monument",
+              tags: ["île-haute", "architecture"],
+              title: "Cathédrale Notre-Dame de Papeete",
+              summary: "Cathédrale située au cœur du centre-ville de Papeete.",
+              duration: "30 min à 45 min",
               departure: "Depuis le centre de Papeete",
               price: 0,
               localCurrency: "XPF",
@@ -254,12 +393,34 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚶 À pied",
               lat: -17.5396,
-              lng: -149.5682
+              lng: -149.5682,
+              importance: 2
             },
             {
               theme: "culture",
-              title: "Musée de Tahiti et des Îles — Te Fare Iamanaha (Punaauia)",
-              summary: "Parcours complet sur l'histoire, la navigation, les arts et les cultures des archipels polynésiens face au lagon.",
+              subtheme: "monument",
+              tags: ["île-haute", "architecture"],
+              title: "Temple chinois Kanti à Papeete",
+              summary: "Temple situé dans le centre de Papeete illustrant le patrimoine sino-polynésien.",
+              duration: "30 min à 45 min",
+              departure: "Depuis le centre de Papeete",
+              price: 0,
+              localCurrency: "XPF",
+              localSymbol: "F CFP",
+              localPrice: 0,
+              priceUnit: "",
+              priceLabel: "Gratuit (0 F CFP)",
+              transport: "🚶 À pied",
+              lat: -17.5365,
+              lng: -149.5655,
+              importance: 2
+            },
+            {
+              theme: "culture",
+              subtheme: "musee",
+              tags: ["île-haute"],
+              title: "Musée de Tahiti et des Îles — Te Fare Iamanaha à Punaauia",
+              summary: "Parcours sur l'histoire, la navigation, les arts et les cultures des archipels polynésiens face au lagon.",
               duration: "2h à 2h30",
               departure: "Depuis Papeete / Punaauia",
               price: 15,
@@ -270,12 +431,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~15 € (~1 800 F CFP)/p",
               transport: "🚗 Voiture / Bus",
               lat: -17.6742,
-              lng: -149.5839
+              lng: -149.5839,
+              importance: 4
             },
             {
               theme: "culture",
-              title: "Parcours street-art & fresques murales du centre de Papeete",
-              summary: "Balade libre autour du marché et du front de mer pour admirer les fresques réalisées lors du festival Ono'u.",
+              subtheme: "musee",
+              tags: ["île-haute"],
+              title: "Fresques murales et street-art du centre de Papeete",
+              summary: "Balade à pied dans Papeete pour observer les fresques urbaines et œuvres murales.",
               duration: "1h à 1h30",
               departure: "Depuis le centre de Papeete",
               price: 0,
@@ -286,12 +450,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚶 À pied",
               lat: -17.5378,
-              lng: -149.5675
+              lng: -149.5675,
+              importance: 2
             },
             {
-              theme: "marche",
-              title: "Marché municipal de Papeete (Mapuru a Paraita) & petit-déj firifiri",
-              summary: "Lieu vivant incontournable dès l'aube pour découvrir fruits tropicaux, poissons, monoï, vanille et beignets firifiri.",
+              theme: "gastronomie",
+              subtheme: "marche",
+              tags: ["île-haute", "terroir", "marché"],
+              title: "Marché municipal de Papeete (Mapuru a Paraita)",
+              summary: "Marché couvert de Papeete proposant fruits tropicaux, poissons, monoï, vanille et firifiri.",
               duration: "1h30 à 2h",
               departure: "Depuis le centre de Papeete",
               price: 20,
@@ -302,12 +469,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~20 € (~2 400 F CFP)/p",
               transport: "🚶 À pied / Bus",
               lat: -17.5384,
-              lng: -149.5695
+              lng: -149.5695,
+              importance: 5
             },
             {
-              theme: "activite",
-              title: "Spot de surf de Teahupo'o & taxi-boat vers la passe (Tahiti Iti)",
-              summary: "Lieu mythique du surf mondial réputé pour sa vague puissante sur récif et l'ambiance authentique de la presqu'île.",
+              theme: "mer",
+              subtheme: "surf",
+              tags: ["île-haute", "surf"],
+              title: "Spot de surf et passe de Teahupo'o",
+              summary: "Vague récifale de Teahupo'o sur la côte sud-ouest de Tahiti Iti, accessible à pied ou en bateau.",
               duration: "1h30 à 3h",
               departure: "Depuis Teahupo'o / Papeete",
               price: 35,
@@ -318,12 +488,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit bord / ~35 € (~4 200 F CFP) bateau",
               transport: "🏄 Voiture / Bateau",
               lat: -17.845983,
-              lng: -149.264976
+              lng: -149.264976,
+              importance: 5
             },
             {
-              theme: "activite",
-              title: "Dîner aux roulottes de la place Vaiete (Papeete)",
-              summary: "Ambiance conviviale en soirée autour de food-trucks proposant poisson cru au lait de coco, grillades et chow mein.",
+              theme: "gastronomie",
+              subtheme: "gastronomie",
+              tags: ["île-haute", "terroir"],
+              title: "Roulottes de la place Vaiete à Papeete",
+              summary: "Repas en soirée aux roulottes de la place Vaiete sur le front de mer de Papeete.",
               duration: "1h30 à 2h",
               departure: "Depuis le front de mer de Papeete",
               price: 20,
@@ -334,12 +507,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~20 € (~2 400 F CFP)/p",
               transport: "🚶 À pied / Voiture",
               lat: -17.5415,
-              lng: -149.5755
+              lng: -149.5755,
+              importance: 4
             },
             {
-              theme: "hebergement",
-              title: "Astuce arrivée Tahiti : bus locaux, pension de famille & volontariat",
-              summary: "Utiliser les bus locaux économiques autour de Papeete, réserver pensions ou campings tôt et anticiper le Pass Air Tahiti.",
+              theme: "pratique",
+              subtheme: "transport",
+              tags: ["île-haute", "liaison"],
+              title: "Bus locaux et liaisons autour de Papeete",
+              summary: "Déplacements économiques en bus urbains et suburbains autour de Papeete et de la côte.",
               duration: "Logistique séjour",
               departure: "Aéroport Faa'a / Papeete",
               price: 45,
@@ -350,7 +526,8 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~45 € (~5 400 F CFP)/p/j",
               transport: "🚌 Bus / Ferry",
               lat: -17.5567,
-              lng: -149.6114
+              lng: -149.6114,
+              importance: 1
             }
           ]
         },
@@ -362,9 +539,11 @@ const POLYNESIE_FRANCAISE_DATA = {
           zoom: 11,
           activities: [
             {
-              theme: "rando",
-              title: "Crêtes du Mont Rōtui entre Cook et Opunohu (Moorea)",
-              summary: "Marche panoramique offrant des vues plongeantes sur les deux célèbres baies découpées de Moorea.",
+              theme: "aventure",
+              subtheme: "rando",
+              tags: ["île-haute", "randonnée"],
+              title: "Crêtes du Mont Rōtui à Moorea",
+              summary: "Marche panoramique offrant des vues sur les baies de Cook et d'Ōpūnohu à Moorea.",
               duration: "3h à 4h",
               departure: "Depuis Paopao / baies de Moorea",
               price: 0,
@@ -375,12 +554,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🥾 À pied",
               lat: -17.51139,
-              lng: -149.8375
+              lng: -149.8375,
+              importance: 5
             },
             {
-              theme: "rando",
-              title: "Mouaputa / Montagne Percée (Moorea)",
-              summary: "Randonnée sportive jusqu'à l'ouverture naturelle dans la roche et ses points de vue sur l'île.",
+              theme: "aventure",
+              subtheme: "rando",
+              tags: ["île-haute", "randonnée"],
+              title: "Mouaputa (Montagne Percée) à Moorea",
+              summary: "Randonnée jusqu'à l'arche rocheuse naturelle dominant l'est de Moorea.",
               duration: "2h30 à 3h30",
               departure: "Depuis Afareaitu / Paopao",
               price: 0,
@@ -391,12 +573,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🥾 À pied",
               lat: -17.52629,
-              lng: -149.80328
+              lng: -149.80328,
+              importance: 4
             },
             {
-              theme: "rando",
-              title: "Sentier & Col des Trois Pinus (Moorea)",
-              summary: "Sentier forestier et de crête alternant sous-bois de pins et échappées sur l'intérieur volcanique.",
+              theme: "aventure",
+              subtheme: "rando",
+              tags: ["île-haute", "randonnée"],
+              title: "Col des Trois Pinus à Moorea",
+              summary: "Sentier forestier et de crête alternant sous-bois de pins et vues sur l'intérieur volcanique.",
               duration: "2h30 à 3h",
               departure: "Depuis Opunohu / Paopao",
               price: 0,
@@ -407,14 +592,17 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🥾 À pied",
               lat: -17.53555,
-              lng: -149.82501
+              lng: -149.82501,
+              importance: 4
             },
             {
-              theme: "rando",
-              title: "Cascade d'Afareaitu & route des ananas (Moorea)",
-              summary: "Marche accessible dans la vallée d'Afareaitu et balade au milieu des plantations d'ananas du centre de l'île.",
+              theme: "aventure",
+              subtheme: "rando",
+              tags: ["île-haute", "cascade", "randonnée"],
+              title: "Cascade d'Afareaitu à Moorea",
+              summary: "Marche dans la vallée d'Afareaitu menant à la cascade sur la côte est de Moorea.",
               duration: "1h30 à 2h",
-              departure: "Depuis Afareaitu / Opunohu",
+              departure: "Depuis Afareaitu",
               price: 0,
               localCurrency: "XPF",
               localSymbol: "F CFP",
@@ -423,12 +611,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🥾 À pied / Vélo",
               lat: -17.54957,
-              lng: -149.79056
+              lng: -149.79056,
+              importance: 3
             },
             {
-              theme: "lagon",
-              title: "Plage publique de Temae & jardin de corail (Maharepa, Moorea)",
-              summary: "Grande plage de sable blanc face à Tahiti avec un superbe récif accessible à la palme près du motu Temae.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["atoll", "motu"],
+              title: "Plage publique de Temae à Maharepa",
+              summary: "Plage de sable blanc face à Tahiti avec zone récifale à proximité du motu Temae.",
               duration: "2h à Demi-journée",
               departure: "Depuis Maharepa / quai des ferries",
               price: 0,
@@ -439,12 +630,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "⛴️ Ferry / Vélo",
               lat: -17.49819,
-              lng: -149.76065
+              lng: -149.76065,
+              importance: 4
             },
             {
-              theme: "lagon",
-              title: "Plage des Tipaniers, kayak transparent & motu Fareone / Tiahura",
-              summary: "Location de kayak ou bateau pour rejoindre les motu de l'ouest et nager dans une eau cristalline avec les raies.",
+              theme: "mer",
+              subtheme: "bateau",
+              tags: ["atoll", "lagon", "motu"],
+              title: "Plage des Tipaniers et motu de Tiahura à Moorea",
+              summary: "Sortie en kayak ou bateau vers les motu de l'ouest et les eaux claires de Tiahura.",
               duration: "Demi-journée",
               departure: "Depuis Hauru / Tiahura",
               price: 35,
@@ -455,12 +649,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~35 € (~4 200 F CFP)/p",
               transport: "🛶 Kayak / Bateau",
               lat: -17.4888,
-              lng: -149.9082
+              lng: -149.9082,
+              importance: 4
             },
             {
-              theme: "parc",
-              title: "Jardin botanique & verger tropical de la vallée d'Ōpūnohu",
-              summary: "Découverte d'essences locales, vanilleraie, plantes médicinales et arbres fruitiers au cœur d'une vallée fertile.",
+              theme: "nature",
+              subtheme: "parc",
+              tags: ["île-haute", "botanique"],
+              title: "Jardin botanique et verger de la vallée d'Ōpūnohu",
+              summary: "Découverte d'essences locales, vanilleraie et arbres fruitiers dans la vallée d'Ōpūnohu.",
               duration: "1h à 1h30",
               departure: "Depuis la vallée d'Ōpūnohu",
               price: 0,
@@ -471,12 +668,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚗 Voiture / Vélo",
               lat: -17.5432,
-              lng: -149.8415
+              lng: -149.8415,
+              importance: 3
             },
             {
-              theme: "point-de-vue",
-              title: "Belvédère d'Opunohu & vues sur les baies (Moorea)",
-              summary: "Panorama classique encadré par le Mont Rotui entre les baies de Cook et d'Ōpūnohu.",
+              theme: "nature",
+              subtheme: "point-de-vue",
+              tags: ["île-haute", "panorama"],
+              title: "Belvédère d'Ōpūnohu à Moorea",
+              summary: "Point de vue sur le Mont Rōtui et les baies de Cook et d'Ōpūnohu.",
               duration: "45 min",
               departure: "Depuis Paopao / côte Nord",
               price: 0,
@@ -487,14 +687,17 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "⛴️ Ferry / Voiture",
               lat: -17.54038,
-              lng: -149.82682
+              lng: -149.82682,
+              importance: 5
             },
             {
-              theme: "point-de-vue",
-              title: "Baie d'Ōpūnohu & Baie de Cook (Moorea)",
-              summary: "Deux échancrures spectaculaires bordées de pics volcaniques verdoyants et d'eaux calmes.",
-              duration: "1h30 à 2h",
-              departure: "Depuis Paopao / Hauru",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["île-haute"],
+              title: "Baie d'Ōpūnohu à Moorea",
+              summary: "Baie bordée de versants volcaniques verdoyants sur la côte nord de Moorea.",
+              duration: "1h à 1h30",
+              departure: "Depuis Ōpūnohu / Hauru",
               price: 0,
               localCurrency: "XPF",
               localSymbol: "F CFP",
@@ -503,30 +706,55 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "⛴️ Ferry / Voiture",
               lat: -17.503889,
-              lng: -149.856111
+              lng: -149.856111,
+              importance: 5
             },
             {
-              theme: "culture",
-              title: "Complexe archéologique des marae d'Ōpūnohu & Tiki Village (Moorea)",
-              summary: "Structures en pierre restaurées en forêt illustrant l'histoire ancienne, complétées par l'artisanat et la danse traditionnelle.",
-              duration: "1h30 à 2h",
-              departure: "Depuis Ōpūnohu / Haapiti",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["île-haute"],
+              title: "Baie de Cook à Moorea",
+              summary: "Baie encadrée par les sommets de Moorea sur la côte nord de l'île.",
+              duration: "1h à 1h30",
+              departure: "Depuis Paopao",
               price: 0,
               localCurrency: "XPF",
               localSymbol: "F CFP",
               localPrice: 0,
               priceUnit: "",
-              priceLabel: "Gratuit (0 F CFP · marae)",
-              transport: "🚗 Voiture / Vélo",
-              lat: -17.5448,
-              lng: -149.8398
+              priceLabel: "Gratuit (0 F CFP)",
+              transport: "⛴️ Ferry / Voiture",
+              lat: -17.4925,
+              lng: -149.8185,
+              importance: 5
             },
             {
-              theme: "marche",
-              title: "Marché local de Paopao / Maharepa & roulottes de Moorea",
-              summary: "Parfait pour goûter les célèbres ananas de Moorea, confitures artisanales, jus frais et dîner en roulotte.",
+              theme: "culture",
+              subtheme: "monument",
+              tags: ["île-haute", "patrimoine"],
+              title: "Marae d'Ōpūnohu à Moorea",
+              summary: "Structures en pierre restaurées dans la vallée d'Ōpūnohu illustrant le patrimoine ancien.",
+              duration: "1h à 1h30",
+              departure: "Depuis Ōpūnohu",
+              price: 0,
+              localCurrency: "XPF",
+              localSymbol: "F CFP",
+              localPrice: 0,
+              priceUnit: "",
+              priceLabel: "Gratuit (0 F CFP)",
+              transport: "🚗 Voiture / Vélo",
+              lat: -17.5448,
+              lng: -149.8398,
+              importance: 3
+            },
+            {
+              theme: "gastronomie",
+              subtheme: "marche",
+              tags: ["île-haute", "terroir", "marché"],
+              title: "Marché local de Paopao à Moorea",
+              summary: "Étalages locaux d'ananas de Moorea, confitures, jus frais et produits du terroir.",
               duration: "1h",
-              departure: "Depuis Paopao ou Maharepa",
+              departure: "Depuis Paopao",
               price: 20,
               localCurrency: "XPF",
               localSymbol: "F CFP",
@@ -535,12 +763,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~20 € (~2 400 F CFP)/p",
               transport: "🚗 Voiture / Scooter",
               lat: -17.4936,
-              lng: -149.8185
+              lng: -149.8185,
+              importance: 3
             },
             {
-              theme: "plongee",
-              title: "Sortie lagon, raies, requins & baleines à bosse (juil.–nov.) à Moorea",
-              summary: "Excursion nautique dans le lagon pour observer raies pastenagues et requins pointes noires, et en saison nager près des baleines.",
+              theme: "mer",
+              subtheme: "faune-marine",
+              tags: ["île-haute", "lagon", "faune-marine"],
+              title: "Sortie lagon et observation marine à Moorea",
+              summary: "Excursion nautique dans le lagon de Moorea pour observer la faune marine et les baleines en saison.",
               duration: "3h à Demi-journée",
               departure: "Depuis les baies / côte Nord",
               price: 65,
@@ -551,12 +782,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~65 € (~7 800 F CFP)/p",
               transport: "🚤 Bateau / Plongée",
               lat: -17.4925,
-              lng: -149.8245
+              lng: -149.8245,
+              importance: 5
             },
             {
-              theme: "activite",
-              title: "Lycée agricole d'Opunohu (glaces, confitures & jus maison)",
-              summary: "Pause gourmande après le belvédère avec glaces, sorbets et jus préparés à partir des fruits cultivés sur place.",
+              theme: "gastronomie",
+              subtheme: "gastronomie",
+              tags: ["île-haute", "terroir"],
+              title: "Lycée agricole d'Ōpūnohu à Moorea",
+              summary: "Dégustation de glaces, sorbets et jus préparés avec les fruits de l'exploitation agricole.",
               duration: "45 min à 1h",
               departure: "Depuis Ōpūnohu / Paopao",
               price: 15,
@@ -567,13 +801,16 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~15 € (~1 800 F CFP)/p",
               transport: "🚗 Voiture / Scooter",
               lat: -17.5418,
-              lng: -149.8352
+              lng: -149.8352,
+              importance: 3
             },
             {
-              theme: "hebergement",
-              title: "Traversée express ferry depuis Papeete & tour de l'île à vélo/scooter",
-              summary: "Ferry de 30 min depuis Papeete ; Moorea (60 km de tour) se prête idéalement au vélo électrique ou scooter pour limiter le budget.",
-              duration: "30 min ferry + séjour",
+              theme: "pratique",
+              subtheme: "transport",
+              tags: ["île-haute", "liaison"],
+              title: "Traversée en ferry entre Papeete et Moorea",
+              summary: "Liaison maritime régulière de 30 minutes reliant Papeete à Vaiare sur Moorea.",
+              duration: "30 min ferry",
               departure: "Gare maritime de Papeete / Vaiare",
               price: 25,
               localCurrency: "XPF",
@@ -583,7 +820,8 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~25 € (~3 000 F CFP)/p (ferry A/R)",
               transport: "⛴️ Ferry / Vélo",
               lat: -17.5236,
-              lng: -149.7769
+              lng: -149.7769,
+              importance: 1
             }
           ]
         },
@@ -595,9 +833,11 @@ const POLYNESIE_FRANCAISE_DATA = {
           zoom: 12,
           activities: [
             {
-              theme: "parc",
-              title: "Motu aux oiseaux & sanctuaire naturel de Tetiaroa",
-              summary: "Atoll préservé abritant d'importantes colonies d'oiseaux marins et un écosystème corallien fragile.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["atoll", "motu"],
+              title: "Motu aux oiseaux de Tetiaroa",
+              summary: "Îlot corallien abritant des colonies d'oiseaux marins sur l'atoll de Tetiaroa.",
               duration: "1h30 à 2h",
               departure: "Depuis Tahiti / Moorea (excursion)",
               price: 0,
@@ -608,12 +848,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Inclus / Réglementé (0 F CFP)",
               transport: "🚤 Bateau / Excursion",
               lat: -17.0185,
-              lng: -149.564
+              lng: -149.564,
+              importance: 4
             },
             {
-              theme: "point-de-vue",
-              title: "Lagon turquoise & chapelet de motu de Tetiaroa",
-              summary: "Eaux limpides entourant une douzaine d'îlots coralliens au nord des Îles du Vent.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["atoll", "lagon", "motu"],
+              title: "Lagon et motu de l'atoll de Tetiaroa",
+              summary: "Eaux claires entourant les motu coralliens au nord des Îles du Vent.",
               duration: "1h à 2h",
               departure: "Depuis l'atoll de Tetiaroa",
               price: 0,
@@ -624,12 +867,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Inclus / Excursion (0 F CFP)",
               transport: "🚤 Bateau / Excursion",
               lat: -16.9965,
-              lng: -149.5545
+              lng: -149.5545,
+              importance: 4
             },
             {
-              theme: "lagon",
-              title: "Excursion catamaran, snorkeling & motu de l'atoll de Tetiaroa",
-              summary: "Journée d'évasion sur l'atoll entre baignade en eau claire, exploration des motu et déjeuner polynésien.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["atoll", "lagon", "motu"],
+              title: "Excursion à l'atoll de Tetiaroa",
+              summary: "Sortie à la journée sur l'atoll entre navigation, snorkeling et pause sur les motu.",
               duration: "Journée",
               departure: "Depuis Tahiti ou Moorea",
               price: 100,
@@ -640,7 +886,8 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~100 € (~11 900 F CFP)/p",
               transport: "⛵ Catamaran / Excursion",
               lat: -17.0045,
-              lng: -149.5625
+              lng: -149.5625,
+              importance: 5
             }
           ]
         },
@@ -652,9 +899,11 @@ const POLYNESIE_FRANCAISE_DATA = {
           zoom: 12,
           activities: [
             {
-              theme: "point-de-vue",
-              title: "Double lagon & côtes préservées de Maiao",
-              summary: "Petite île discrète à l'ouest de Moorea remarquable par ses lagons communicants et son atmosphère intacte.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["île-haute", "lagon"],
+              title: "Lagons de Maiao",
+              summary: "Lagons communicants entourant l'île de Maiao à l'ouest de Moorea.",
               duration: "1h30 à 2h",
               departure: "Depuis Moorea ou Tahiti",
               price: 0,
@@ -665,12 +914,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "⛵ Bateau / Avion",
               lat: -17.6556,
-              lng: -150.6292
+              lng: -150.6292,
+              importance: 3
             },
             {
               theme: "culture",
-              title: "Sites anciens & traditions insulaires de Maiao",
-              summary: "Découverte tranquille du mode de vie insulaire et des repères culturels locaux.",
+              subtheme: "culture",
+              tags: ["île-haute"],
+              title: "Village et sites traditionnels de Maiao",
+              summary: "Découverte du village et des repères culturels de l'île de Maiao.",
               duration: "1h à 1h30",
               departure: "Depuis le village de Maiao",
               price: 0,
@@ -681,12 +933,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚶 À pied",
               lat: -17.6535,
-              lng: -150.6265
+              lng: -150.6265,
+              importance: 2
             },
             {
-              theme: "activite",
-              title: "Pêche lagonaire & balade sur le motu de Maiao",
-              summary: "Sortie calme sur l'eau et moment de détente sur les rives coralliennes de l'île.",
+              theme: "mer",
+              subtheme: "bateau",
+              tags: ["île-haute", "lagon", "motu"],
+              title: "Sortie lagonaire et motu de Maiao",
+              summary: "Navigation sur le lagon et halte sur les rives coralliennes de Maiao.",
               duration: "2h à 3h",
               departure: "Depuis le rivage de Maiao",
               price: 45,
@@ -697,7 +952,8 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~45 € (~5 400 F CFP)/p",
               transport: "🚤 Pirogue / Bateau",
               lat: -17.658,
-              lng: -150.632
+              lng: -150.632,
+              importance: 3
             }
           ]
         },
@@ -709,9 +965,11 @@ const POLYNESIE_FRANCAISE_DATA = {
           zoom: 12,
           activities: [
             {
-              theme: "point-de-vue",
-              title: "Cône volcanique isolé de Mehetia au large des Îles du Vent",
-              summary: "Volcan jeune et très isolé à l'est de Tahiti, visible surtout lors de navigations hauturières.",
+              theme: "nature",
+              subtheme: "point-de-vue",
+              tags: ["île-haute", "panorama"],
+              title: "Cône volcanique de Mehetia",
+              summary: "Île volcanique isolée à l'est de Tahiti, visible lors des navigations au large.",
               duration: "1h (observation)",
               departure: "Depuis la côte Est de Tahiti",
               price: 0,
@@ -722,12 +980,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "⛵ Bateau",
               lat: -17.875,
-              lng: -148.0667
+              lng: -148.0667,
+              importance: 2
             },
             {
-              theme: "rando",
-              title: "Approche des flancs volcaniques & cratère de Mehetia",
-              summary: "Découverte très sauvage soumise aux conditions de mer et aux autorisations locales.",
+              theme: "aventure",
+              subtheme: "rando",
+              tags: ["île-haute", "randonnée"],
+              title: "Flancs volcaniques de Mehetia",
+              summary: "Approche sauvage des pentes de l'île selon les conditions de mer et d'accès.",
               duration: "2h à 3h",
               departure: "Depuis le mouillage de Mehetia",
               price: 0,
@@ -738,12 +999,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "⛵ Bateau / À pied",
               lat: -17.873,
-              lng: -148.065
+              lng: -148.065,
+              importance: 2
             },
             {
-              theme: "activite",
-              title: "Navigation hauturière & observation marine autour de Mehetia",
-              summary: "Traversée au large idéale pour l'observation des oiseaux pélagiques et de la faune du Pacifique.",
+              theme: "mer",
+              subtheme: "bateau",
+              tags: ["île-haute"],
+              title: "Navigation hauturière vers Mehetia",
+              summary: "Traversée en mer au large de Tahiti vers l'île de Mehetia.",
               duration: "Journée / Traversée",
               departure: "Depuis Tahiti",
               price: 95,
@@ -754,7 +1018,8 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~95 € (~11 300 F CFP)/p",
               transport: "⛵ Voilier / Bateau",
               lat: -17.878,
-              lng: -148.07
+              lng: -148.07,
+              importance: 2
             }
           ]
         }
@@ -777,9 +1042,11 @@ const POLYNESIE_FRANCAISE_DATA = {
           zoom: 12,
           activities: [
             {
-              theme: "rando",
-              title: "Sentier des canons de la Seconde Guerre mondiale & crêtes de Bora Bora",
-              summary: "Parcours sur les hauteurs mêlant vestiges militaires et vues dégagées sur le lagon.",
+              theme: "aventure",
+              subtheme: "rando",
+              tags: ["île-haute", "randonnée"],
+              title: "Sentier des canons à Bora Bora",
+              summary: "Parcours sur les hauteurs de Bora Bora passant par d'anciens canons et des points de vue sur le lagon.",
               duration: "2h30 à 3h30",
               departure: "Depuis Vaitape / hauteurs de Bora Bora",
               price: 45,
@@ -790,12 +1057,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~45 € (~5 400 F CFP)/p",
               transport: "🥾 4x4 / Randonnée",
               lat: -16.512,
-              lng: -151.735
+              lng: -151.735,
+              importance: 4
             },
             {
-              theme: "lagon",
-              title: "Plage publique de Matira & bord de lagon de Bora Bora",
-              summary: "L'une des rares plages publiques de l'île principale, propice au snorkeling en eau peu profonde et aux couchers de soleil.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["île-haute", "lagon"],
+              title: "Plage publique de Matira à Bora Bora",
+              summary: "Plage située à la pointe sud de Bora Bora face au lagon.",
               duration: "2h à Demi-journée",
               departure: "Depuis Matira / Vaitape",
               price: 0,
@@ -806,12 +1076,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚲 Vélo / Voiture",
               lat: -16.535,
-              lng: -151.742
+              lng: -151.742,
+              importance: 5
             },
             {
-              theme: "point-de-vue",
-              title: "Vue sur le Mont Otemanu et le lagon émeraude de Bora Bora",
-              summary: "Dégradés de bleu et de turquoise face au pic emblématique de Bora Bora.",
+              theme: "nature",
+              subtheme: "point-de-vue",
+              tags: ["île-haute", "panorama"],
+              title: "Mont Otemanu et lagon de Bora Bora",
+              summary: "Vue sur le sommet du Mont Otemanu et le lagon de Bora Bora.",
               duration: "1h à 2h",
               departure: "Depuis Vaitape ou le lagon",
               price: 0,
@@ -822,12 +1095,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚤 Bateau / Vélo",
               lat: -16.495,
-              lng: -151.745
+              lng: -151.745,
+              importance: 5
             },
             {
-              theme: "monument",
-              title: "Marae Fare Opu & vestiges côtiers de Bora Bora",
-              summary: "Site ancien orné de gravures rupestres évoquant la mémoire traditionnelle de l'île.",
+              theme: "culture",
+              subtheme: "monument",
+              tags: ["île-haute", "patrimoine"],
+              title: "Marae Fare Opu à Bora Bora",
+              summary: "Site ancien orné de gravures rupestres sur l'île de Bora Bora.",
               duration: "45 min",
               departure: "Depuis Vaitape / côte Ouest",
               price: 0,
@@ -838,12 +1114,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚗 Voiture / Vélo",
               lat: -16.485,
-              lng: -151.728
+              lng: -151.728,
+              importance: 3
             },
             {
-              theme: "marche",
-              title: "Étalages locaux & artisanat de Vaitape (Bora Bora)",
-              summary: "Flânerie dans le bourg principal pour découvrir paréos, sculptures, perles et saveurs locales.",
+              theme: "culture",
+              subtheme: "culture",
+              tags: ["île-haute", "artisanat"],
+              title: "Étalages et artisanat de Vaitape à Bora Bora",
+              summary: "Flânerie dans le bourg de Vaitape pour découvrir paréos, sculptures et artisanat local.",
               duration: "1h à 1h30",
               departure: "Depuis le quai de Vaitape",
               price: 25,
@@ -854,12 +1133,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~25 € (~3 000 F CFP)/p",
               transport: "🚶 À pied / Vélo",
               lat: -16.5062,
-              lng: -151.7478
+              lng: -151.7478,
+              importance: 3
             },
             {
-              theme: "plongee",
-              title: "Lagon, raies manta, requins citron & jardin de corail de Bora Bora",
-              summary: "Sortie phare sur le lagon pour nager près des raies, observer les jardins de corail et profiter d'un motu.",
+              theme: "mer",
+              subtheme: "plongee",
+              tags: ["île-haute", "lagon", "snorkeling", "motu"],
+              title: "Sortie lagon et motu de Bora Bora",
+              summary: "Excursion bateau sur le lagon de Bora Bora avec snorkeling et halte sur un motu.",
               duration: "Demi-journée",
               departure: "Depuis Vaitape / pontons du lagon",
               price: 90,
@@ -870,12 +1152,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~90 € (~10 700 F CFP)/p",
               transport: "🚤 Bateau / Pirogue",
               lat: -16.5055,
-              lng: -151.7525
+              lng: -151.7525,
+              importance: 5
             },
             {
-              theme: "hebergement",
-              title: "Astuce budget Bora Bora : loger sur l'île principale & navette aéroport",
-              summary: "Profiter de la navette bateau gratuite Air Tahiti vers Vaitape, loger en pension côté Matira et louer un vélo pour le tour de l'île.",
+              theme: "pratique",
+              subtheme: "transport",
+              tags: ["atoll", "liaison"],
+              title: "Navette bateau entre l'aéroport de Motu Mute et Vaitape",
+              summary: "Traversée entre le motu de l'aéroport et le quai de Vaitape à Bora Bora.",
               duration: "Logistique séjour",
               departure: "Motu Mute / Quai de Vaitape",
               price: 0,
@@ -886,7 +1171,8 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP · navette)",
               transport: "⛴️ Navette / Vélo",
               lat: -16.4444,
-              lng: -151.7514
+              lng: -151.7514,
+              importance: 1
             }
           ]
         },
@@ -898,9 +1184,11 @@ const POLYNESIE_FRANCAISE_DATA = {
           zoom: 11,
           activities: [
             {
-              theme: "rando",
-              title: "Randonnée du Mont Tapioi au-dessus d'Uturoa (Raiatea)",
-              summary: "Montée panoramique dominant Uturoa, le lagon et l'île voisine de Taha'a.",
+              theme: "aventure",
+              subtheme: "rando",
+              tags: ["île-haute", "randonnée"],
+              title: "Mont Tapioi à Uturoa (Raiatea)",
+              summary: "Montée dominant Uturoa, le lagon de Raiatea et l'île de Taha'a.",
               duration: "1h30 à 2h",
               departure: "Depuis Uturoa",
               price: 0,
@@ -911,12 +1199,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🥾 À pied",
               lat: -16.735,
-              lng: -151.445
+              lng: -151.445,
+              importance: 3
             },
             {
-              theme: "rando",
-              title: "Plateau du Temehani & découverte du Tiare Apetahi (Raiatea)",
-              summary: "Randonnée encadrée vers l'habitat unique au monde du Tiare Apetahi, fleur endémique emblématique de Raiatea.",
+              theme: "aventure",
+              subtheme: "rando",
+              tags: ["île-haute", "randonnée"],
+              title: "Plateau du Temehani à Raiatea",
+              summary: "Randonnée vers le plateau du Temehani, habitat naturel du Tiare Apetahi.",
               duration: "Demi-journée",
               departure: "Depuis Tevaitoa / Uturoa",
               price: 55,
@@ -927,12 +1218,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~55 € (~6 600 F CFP)/p",
               transport: "🥾 Guide / Randonnée",
               lat: -16.7833,
-              lng: -151.4667
+              lng: -151.4667,
+              importance: 4
             },
             {
-              theme: "parc",
-              title: "Jardin botanique & rives de la rivière Faaroa (Raiatea)",
-              summary: "Ambiance verdoyante et paisible entre flore polynésienne et berges fluviales.",
+              theme: "nature",
+              subtheme: "parc",
+              tags: ["île-haute", "botanique"],
+              title: "Jardin botanique de la rivière Faaroa à Raiatea",
+              summary: "Espace verdoyant en bordure de la rivière Faaroa sur Raiatea.",
               duration: "1h à 1h30",
               departure: "Depuis Uturoa / côte Est",
               price: 0,
@@ -943,12 +1237,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚗 Voiture",
               lat: -16.835,
-              lng: -151.425
+              lng: -151.425,
+              importance: 3
             },
             {
-              theme: "activite",
-              title: "Remontée en kayak de la rivière Faaroa — seule rivière navigable",
-              summary: "Glissade paisible en kayak sous les frondaisons et bambous au fil d'une rivière tropicale unique.",
+              theme: "mer",
+              subtheme: "bateau",
+              tags: ["île-haute"],
+              title: "Descente en kayak de la rivière Faaroa à Raiatea",
+              summary: "Balade en kayak sur la rivière Faaroa entourée de végétation tropicale.",
               duration: "1h30 à 2h",
               departure: "Depuis l'embouchure de la Faaroa",
               price: 40,
@@ -959,12 +1256,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~40 € (~4 800 F CFP)/p",
               transport: "🛶 Kayak / Bateau",
               lat: -16.84,
-              lng: -151.42
+              lng: -151.42,
+              importance: 4
             },
             {
               theme: "culture",
-              title: "Marae royal de Taputapuatea (UNESCO, Raiatea)",
-              summary: "Haut lieu spirituel et historique du triangle polynésien, inscrit au patrimoine mondial de l'UNESCO.",
+              subtheme: "monument",
+              tags: ["île-haute", "patrimoine"],
+              title: "Marae royal de Taputapuatea à Opoa (Raiatea)",
+              summary: "Site cérémoniel historique inscrit au patrimoine mondial de l'UNESCO sur Raiatea.",
               duration: "1h30 à 2h",
               departure: "Depuis Opoa / Uturoa",
               price: 0,
@@ -975,12 +1275,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚗 Voiture",
               lat: -16.8315,
-              lng: -151.3585
+              lng: -151.3585,
+              importance: 5
             },
             {
-              theme: "marche",
-              title: "Marché d'Uturoa (fruits locaux, poissons, artisanat — Raiatea)",
-              summary: "Marché animé au bord de l'eau pour s'approvisionner en produits frais et créations artisanales.",
+              theme: "gastronomie",
+              subtheme: "marche",
+              tags: ["île-haute", "terroir", "marché"],
+              title: "Marché d'Uturoa à Raiatea",
+              summary: "Marché situé au bord de l'eau à Uturoa proposant produits locaux et artisanat.",
               duration: "1h à 1h30",
               departure: "Depuis le centre d'Uturoa",
               price: 20,
@@ -991,12 +1294,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~20 € (~2 400 F CFP)/p",
               transport: "🚶 À pied / Voiture",
               lat: -16.7278,
-              lng: -151.4418
+              lng: -151.4418,
+              importance: 3
             },
             {
-              theme: "lagon",
-              title: "Navigation sur le lagon partagé Raiatea–Taha'a & motu",
-              summary: "Croisière ou sortie à la journée entre lagon abrité, motu et spots de snorkeling.",
+              theme: "mer",
+              subtheme: "bateau",
+              tags: ["île-haute", "lagon", "snorkeling"],
+              title: "Navigation sur le lagon entre Raiatea et Taha'a",
+              summary: "Sortie nautique sur le lagon entourant Raiatea et Taha'a avec spots de snorkeling.",
               duration: "Demi-journée à Journée",
               departure: "Depuis Uturoa / marinas de Raiatea",
               price: 75,
@@ -1007,7 +1313,8 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~75 € (~8 900 F CFP)/p",
               transport: "⛵ Voilier / Bateau",
               lat: -16.7295,
-              lng: -151.4435
+              lng: -151.4435,
+              importance: 4
             }
           ]
         },
@@ -1019,9 +1326,11 @@ const POLYNESIE_FRANCAISE_DATA = {
           zoom: 11,
           activities: [
             {
-              theme: "rando",
-              title: "Crêtes & sentiers panoramiques de l'île Vanille (Taha'a)",
-              summary: "Balades sur les reliefs de Taha'a offrant de belles échappées sur les baies et le lagon.",
+              theme: "aventure",
+              subtheme: "rando",
+              tags: ["île-haute", "randonnée"],
+              title: "Sentiers des hauteurs de Taha'a",
+              summary: "Marches sur les reliefs de Taha'a offrant des vues sur les baies et le lagon.",
               duration: "2h à 3h",
               departure: "Depuis Patio / baies de Taha'a",
               price: 0,
@@ -1032,14 +1341,17 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🥾 À pied / 4x4",
               lat: -16.615,
-              lng: -151.515
+              lng: -151.515,
+              importance: 3
             },
             {
-              theme: "point-de-vue",
-              title: "Baie d'Haamene & panorama sur Bora Bora depuis Taha'a",
-              summary: "Découpe côtière encadrée de collines verdoyantes et points de vue tournés vers Bora Bora.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["île-haute"],
+              title: "Baie d'Haamene à Taha'a",
+              summary: "Baie bordée de collines verdoyantes au nord de l'île de Taha'a.",
               duration: "1h à 1h30",
-              departure: "Depuis Haamene ou le tour de l'île",
+              departure: "Depuis Haamene",
               price: 0,
               localCurrency: "XPF",
               localSymbol: "F CFP",
@@ -1048,12 +1360,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚗 Voiture / Bateau",
               lat: -16.588,
-              lng: -151.505
+              lng: -151.505,
+              importance: 3
             },
             {
-              theme: "monument",
-              title: "Marae & sites traditionnels de Taha'a",
-              summary: "Découverte discrète du patrimoine ancien de l'île au fil des chemins côtiers.",
+              theme: "culture",
+              subtheme: "monument",
+              tags: ["île-haute", "patrimoine"],
+              title: "Marae de Taha'a",
+              summary: "Sites anciens en pierre disséminés le long du littoral de Taha'a.",
               duration: "1h",
               departure: "Depuis les villages de Taha'a",
               price: 0,
@@ -1064,13 +1379,16 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚗 Voiture",
               lat: -16.635,
-              lng: -151.48
+              lng: -151.48,
+              importance: 2
             },
             {
-              theme: "culture",
-              title: "Vanilleraies (Vallée de la Vanille), fermes perlières & rhumerie Pari Pari",
-              summary: "Rencontre avec les producteurs qui font la réputation de Taha'a : préparation de la vanille, perle noire et rhum agricole.",
-              duration: "2h à 3h",
+              theme: "gastronomie",
+              subtheme: "gastronomie",
+              tags: ["île-haute", "terroir"],
+              title: "Vanilleraies de Taha'a",
+              summary: "Visite des exploitations de vanille sur l'île de Taha'a.",
+              duration: "1h30 à 2h",
               departure: "Depuis Patio / le tour de l'île",
               price: 20,
               localCurrency: "XPF",
@@ -1080,12 +1398,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~20 € (~2 400 F CFP)/p",
               transport: "🚗 Voiture / Bateau",
               lat: -16.61,
-              lng: -151.535
+              lng: -151.535,
+              importance: 4
             },
             {
-              theme: "lagon",
-              title: "Jardin de corail dérivant du motu Tautau (Taha'a)",
-              summary: "Spot phare de snorkeling dérivant entre deux motu dans un aquarium naturel foisonnant de poissons et coraux.",
+              theme: "mer",
+              subtheme: "plongee",
+              tags: ["atoll", "snorkeling", "motu"],
+              title: "Jardin de corail du motu Tautau à Taha'a",
+              summary: "Spot de snorkeling dans le courant entre les motu à l'ouest de Taha'a.",
               duration: "2h à Demi-journée",
               departure: "Depuis Taha'a ou Raiatea",
               price: 45,
@@ -1096,7 +1417,8 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~45 € (~5 400 F CFP)/p",
               transport: "⛵ Bateau",
               lat: -16.6055,
-              lng: -151.5528
+              lng: -151.5528,
+              importance: 4
             }
           ]
         },
@@ -1108,10 +1430,12 @@ const POLYNESIE_FRANCAISE_DATA = {
           zoom: 11,
           activities: [
             {
-              theme: "rando",
-              title: "Tour de Huahine, baie de Maroe & plages (Huahine Nui & Huahine Iti)",
-              summary: "Découverte de l'île authentique aux deux presqu'îles reliées par un pont entre baies profondes et villages fleuris.",
-              duration: "Demi-journée à Journée",
+              theme: "aventure",
+              subtheme: "rando",
+              tags: ["île-haute", "randonnée"],
+              title: "Baie de Maroe à Huahine",
+              summary: "Découverte des rives de la baie de Maroe entre Huahine Nui et Huahine Iti.",
+              duration: "1h30 à 2h30",
               departure: "Depuis Fare",
               price: 0,
               localCurrency: "XPF",
@@ -1121,13 +1445,16 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🛵 Scooter / Vélo",
               lat: -16.7467,
-              lng: -151.005
+              lng: -151.005,
+              importance: 4
             },
             {
-              theme: "parc",
-              title: "Anguilles sacrées aux yeux bleus de Faie & plage d'Avea",
-              summary: "Observation célèbre des anguilles de rivière à Faie puis détente sur le sable clair de la baie d'Avea.",
-              duration: "1h30 à 2h",
+              theme: "nature",
+              subtheme: "faune",
+              tags: ["île-haute", "faune"],
+              title: "Anguilles de Faie à Huahine",
+              summary: "Site d'observation des anguilles de rivière à Faie sur Huahine.",
+              duration: "45 min à 1h",
               departure: "Depuis Fare ou le Sud de l'île",
               price: 0,
               localCurrency: "XPF",
@@ -1137,12 +1464,34 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚗 Voiture / Scooter",
               lat: -16.752,
-              lng: -151.018
+              lng: -151.018,
+              importance: 3
             },
             {
-              theme: "point-de-vue",
-              title: "Belvédère sur la baie de Maroe & le pont de Maeva (Huahine)",
-              summary: "Vue étendue sur la baie de Maroe et le passage reliant Huahine Nui à Huahine Iti.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["île-haute"],
+              title: "Plage d'Avea à Huahine",
+              summary: "Plage de sable clair dans la baie d'Avea au sud de Huahine.",
+              duration: "1h30 à 2h30",
+              departure: "Depuis Fare ou le Sud de l'île",
+              price: 0,
+              localCurrency: "XPF",
+              localSymbol: "F CFP",
+              localPrice: 0,
+              priceUnit: "",
+              priceLabel: "Gratuit (0 F CFP)",
+              transport: "🚗 Voiture / Scooter",
+              lat: -16.7825,
+              lng: -151.012,
+              importance: 4
+            },
+            {
+              theme: "nature",
+              subtheme: "point-de-vue",
+              tags: ["île-haute", "panorama"],
+              title: "Belvédère sur la baie de Maroe à Huahine",
+              summary: "Vue panoramique sur la baie de Maroe et le passage reliant les deux parties de Huahine.",
               duration: "45 min à 1h",
               departure: "Depuis Fare / côte Est",
               price: 0,
@@ -1153,12 +1502,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚗 Voiture / Scooter",
               lat: -16.732,
-              lng: -150.992
+              lng: -150.992,
+              importance: 4
             },
             {
               theme: "culture",
-              title: "Complexe des marae & pièges à poissons de Maeva (Huahine)",
-              summary: "Ensemble archéologique majeur au bord du lac Fauna Nui et anciens pièges à poissons en pierre toujours entretenus.",
+              subtheme: "monument",
+              tags: ["île-haute", "patrimoine"],
+              title: "Marae de Maeva à Huahine",
+              summary: "Ensemble archéologique au bord du lac Fauna Nui près du village de Maeva.",
               duration: "1h30 à 2h",
               departure: "Depuis Maeva / Fare",
               price: 0,
@@ -1169,12 +1521,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚗 Voiture / Vélo",
               lat: -16.712,
-              lng: -151.012
+              lng: -151.012,
+              importance: 4
             },
             {
-              theme: "marche",
-              title: "Petits marchés & étals de fruits / artisanat de Fare (Huahine)",
-              summary: "Ambiance décontractée dans le village principal pour goûter les fruits et découvrir l'artisanat.",
+              theme: "culture",
+              subtheme: "culture",
+              tags: ["île-haute", "artisanat"],
+              title: "Étalages de fruits et artisanat de Fare à Huahine",
+              summary: "Flânerie dans le bourg de Fare pour découvrir produits locaux et créations artisanales.",
               duration: "1h",
               departure: "Depuis le centre de Fare",
               price: 20,
@@ -1185,12 +1540,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~20 € (~2 400 F CFP)/p",
               transport: "🚶 À pied / Vélo",
               lat: -16.7248,
-              lng: -151.0245
+              lng: -151.0245,
+              importance: 3
             },
             {
-              theme: "lagon",
-              title: "Sortie lagon, ferme perlière sur pilotis & motu de Huahine",
-              summary: "Exploration des eaux claires de Huahine avec visite perlière en lagon et pause baignade sur motu.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["île-haute", "lagon", "motu"],
+              title: "Sortie lagon et motu de Huahine",
+              summary: "Excursion bateau dans le lagon de Huahine avec baignade et halte sur motu.",
               duration: "Demi-journée",
               departure: "Depuis Fare / côte Ouest",
               price: 65,
@@ -1201,7 +1559,8 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~65 € (~7 800 F CFP)/p",
               transport: "🚤 Bateau / Pirogue",
               lat: -16.7265,
-              lng: -151.0285
+              lng: -151.0285,
+              importance: 4
             }
           ]
         },
@@ -1213,9 +1572,11 @@ const POLYNESIE_FRANCAISE_DATA = {
           zoom: 12,
           activities: [
             {
-              theme: "rando",
-              title: "Ascension du Mont Teurafaatiu & crêtes de Maupiti",
-              summary: "Grimpée soutenue (cordes sur la fin) récompensée par l'une des plus belles vues de Polynésie sur le lagon fermé et les motu.",
+              theme: "aventure",
+              subtheme: "rando",
+              tags: ["île-haute", "randonnée"],
+              title: "Ascension du Mont Teurafaatiu à Maupiti",
+              summary: "Montée vers le sommet de Maupiti offrant une vue plongeante sur le lagon et les motu.",
               duration: "2h à 3h",
               departure: "Depuis le village de Vaiea (Maupiti)",
               price: 0,
@@ -1226,12 +1587,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🥾 À pied",
               lat: -16.448,
-              lng: -152.255
+              lng: -152.255,
+              importance: 4
             },
             {
-              theme: "lagon",
-              title: "Plage de Tereia & traversée à pied dans le lagon vers le motu Auira",
-              summary: "Sable blanc et eau translucide où l'on rejoint le motu d'en face à pied à marée basse (attention au courant selon marée).",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["île-haute", "lagon"],
+              title: "Plage de Tereia à Maupiti",
+              summary: "Plage de sable blanc face au lagon de Maupiti.",
               duration: "2h à Demi-journée",
               departure: "Depuis le village / bord de lagon",
               price: 0,
@@ -1242,12 +1606,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚲 Vélo / À pied",
               lat: -16.438,
-              lng: -152.248
+              lng: -152.248,
+              importance: 4
             },
             {
-              theme: "point-de-vue",
-              title: "Panorama sur le lagon fermé et les motu de Maupiti",
-              summary: "Contraste saisissant entre le relief volcanique central et la couronne de motu coralliens, souvent surnommée la petite Bora Bora.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["atoll", "lagon", "motu"],
+              title: "Lagon et couronne de motu de Maupiti",
+              summary: "Vue sur le relief central de Maupiti entouré de ses motu coralliens.",
               duration: "1h à 1h30",
               departure: "Depuis les hauteurs ou le lagon",
               price: 0,
@@ -1258,12 +1625,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🥾 À pied / Bateau",
               lat: -16.445,
-              lng: -152.26
+              lng: -152.26,
+              importance: 4
             },
             {
-              theme: "monument",
-              title: "Pétroglyphes de la vallée de Haranae & marae de Maupiti",
-              summary: "Témoignages discrets du passé polynésien disséminés autour de l'île principale.",
+              theme: "culture",
+              subtheme: "culture",
+              tags: ["île-haute", "patrimoine"],
+              title: "Pétroglyphes de la vallée de Haranae à Maupiti",
+              summary: "Gravures rupestres situées dans la vallée de Haranae sur l'île de Maupiti.",
               duration: "1h à 1h30",
               departure: "Depuis le tour de l'île (10 km)",
               price: 0,
@@ -1274,12 +1644,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚲 Vélo / À pied",
               lat: -16.441,
-              lng: -152.252
+              lng: -152.252,
+              importance: 3
             },
             {
-              theme: "plongee",
-              title: "Station de nettoyage des raies manta, corail & tour des motu à Maupiti",
-              summary: "Sortie nautique conviviale pour nager avec les raies manta géantes dans le lagon et déjeuner sur un motu.",
+              theme: "mer",
+              subtheme: "faune-marine",
+              tags: ["atoll", "lagon", "motu", "faune-marine"],
+              title: "Sortie raies manta et motu à Maupiti",
+              summary: "Sortie nautique dans le lagon de Maupiti pour observer les raies manta et faire halte sur un motu.",
               duration: "Demi-journée",
               departure: "Depuis le quai de Maupiti",
               price: 60,
@@ -1290,12 +1663,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~60 € (~7 200 F CFP)/p",
               transport: "🚤 Bateau / Pirogue",
               lat: -16.4495,
-              lng: -152.2585
+              lng: -152.2585,
+              importance: 4
             },
             {
-              theme: "hebergement",
-              title: "Conseil itinéraire Maupiti : finir le voyage ici & pensions familiales",
-              summary: "Île sans hôtel de luxe (uniquement pensions de famille) : souvent recommandée en fin de parcours pour son atmosphère préservée.",
+              theme: "pratique",
+              subtheme: "transport",
+              tags: ["atoll", "liaison"],
+              title: "Accès et hébergements en pension à Maupiti",
+              summary: "Organisation du séjour sur Maupiti avec liaisons locales et pensions familiales.",
               duration: "Logistique séjour",
               departure: "Motu Tuanai / Village Vaiea",
               price: 0,
@@ -1306,7 +1682,8 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP · conseil)",
               transport: "✈️ Avion / Bateau",
               lat: -16.4264,
-              lng: -152.2436
+              lng: -152.2436,
+              importance: 1
             }
           ]
         },
@@ -1318,9 +1695,11 @@ const POLYNESIE_FRANCAISE_DATA = {
           zoom: 12,
           activities: [
             {
-              theme: "point-de-vue",
-              title: "Atoll en forme de cœur de Tupai vu du ciel ou du lagon",
-              summary: "Silhouette emblématique en forme de cœur entourée d'un lagon paisible au nord de Bora Bora.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["atoll", "lagon"],
+              title: "Atoll de Tupai",
+              summary: "Atoll en forme de cœur entouré d'un lagon au nord de Bora Bora.",
               duration: "1h à 1h30",
               departure: "Depuis Bora Bora",
               price: 0,
@@ -1331,12 +1710,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP · vue)",
               transport: "🚤 Bateau / Avion",
               lat: -16.2461,
-              lng: -151.8167
+              lng: -151.8167,
+              importance: 4
             },
             {
-              theme: "parc",
-              title: "Cocoteraies & plages sauvages de l'atoll de Tupai",
-              summary: "Cadre naturel et peu fréquenté bordé de cocotiers et de plages tranquilles.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["atoll", "lagon"],
+              title: "Cocoteraies et plages de l'atoll de Tupai",
+              summary: "Rivages bordés de cocotiers sur l'atoll de Tupai.",
               duration: "1h30 à 2h",
               departure: "Depuis le lagon de Tupai",
               price: 0,
@@ -1347,12 +1729,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Inclus / Excursion (0 F CFP)",
               transport: "🚤 Bateau",
               lat: -16.25,
-              lng: -151.82
+              lng: -151.82,
+              importance: 2
             },
             {
-              theme: "lagon",
-              title: "Excursion journée à l'atoll de Tupai depuis Bora Bora",
-              summary: "Traversée à la journée combinant navigation, snorkeling et détente sur l'atoll.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["atoll", "lagon"],
+              title: "Excursion à l'atoll de Tupai depuis Bora Bora",
+              summary: "Sortie à la journée vers l'atoll de Tupai avec navigation et snorkeling.",
               duration: "Journée",
               departure: "Depuis Bora Bora",
               price: 95,
@@ -1363,7 +1748,8 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~95 € (~11 300 F CFP)/p",
               transport: "🚤 Bateau",
               lat: -16.244,
-              lng: -151.812
+              lng: -151.812,
+              importance: 4
             }
           ]
         },
@@ -1375,9 +1761,11 @@ const POLYNESIE_FRANCAISE_DATA = {
           zoom: 11,
           activities: [
             {
-              theme: "point-de-vue",
-              title: "Lagon isolé & motu de l'atoll de Maupihaa (Mopelia)",
-              summary: "Atoll reculé à l'ouest des Îles Sous-le-Vent offrant des paysages marins très sauvages.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["atoll", "lagon", "motu"],
+              title: "Lagon et motu de l'atoll de Maupihaa",
+              summary: "Atoll à l'ouest des Îles Sous-le-Vent offrant un lagon et des motu isolés.",
               duration: "1h30 à 2h",
               departure: "Depuis les Îles Sous-le-Vent (navigation)",
               price: 0,
@@ -1388,12 +1776,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "⛵ Voilier / Avion",
               lat: -16.8167,
-              lng: -153.95
+              lng: -153.95,
+              importance: 3
             },
             {
-              theme: "parc",
-              title: "Plages préservées & faune marine de Maupihaa",
-              summary: "Rivages calmes et eaux riches en faune marine loin des circuits habituels.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["atoll"],
+              title: "Plages de l'atoll de Maupihaa",
+              summary: "Rivages calmes le long de l'atoll de Maupihaa.",
               duration: "2h à 3h",
               departure: "Depuis le mouillage de Maupihaa",
               price: 0,
@@ -1404,12 +1795,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "⛵ Bateau / À pied",
               lat: -16.82,
-              lng: -153.945
+              lng: -153.945,
+              importance: 3
             },
             {
-              theme: "lagon",
-              title: "Snorkeling & navigation autour de l'atoll de Maupihaa",
-              summary: "Exploration aquatique et navigation dans un environnement océanique isolé.",
+              theme: "mer",
+              subtheme: "plongee",
+              tags: ["atoll", "snorkeling"],
+              title: "Snorkeling à l'atoll de Maupihaa",
+              summary: "Exploration aquatique dans les eaux de l'atoll de Maupihaa.",
               duration: "Demi-journée à Journée",
               departure: "Depuis Maupihaa",
               price: 80,
@@ -1420,7 +1814,8 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~80 € (~9 500 F CFP)/p",
               transport: "⛵ Voilier / Bateau",
               lat: -16.813,
-              lng: -153.955
+              lng: -153.955,
+              importance: 3
             }
           ]
         },
@@ -1432,9 +1827,11 @@ const POLYNESIE_FRANCAISE_DATA = {
           zoom: 11,
           activities: [
             {
-              theme: "point-de-vue",
-              title: "Double atoll & passes de Manuae (Scilly)",
-              summary: "Atoll composé de deux lagons reliés, très isolé à l'extrémité ouest de l'archipel.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["atoll", "lagon"],
+              title: "Atoll de Manuae",
+              summary: "Atoll composé de deux lagons reliés à l'extrémité ouest des Îles Sous-le-Vent.",
               duration: "1h30 à 2h",
               departure: "Depuis Maupihaa / Îles Sous-le-Vent",
               price: 0,
@@ -1445,12 +1842,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "⛵ Voilier / Avion",
               lat: -16.5167,
-              lng: -154.6833
+              lng: -154.6833,
+              importance: 3
             },
             {
-              theme: "parc",
-              title: "Motu coralliens & tortues marines de Manuae",
-              summary: "Site naturel recherché pour l'observation des tortues marines et la tranquillité des motu.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["atoll", "motu"],
+              title: "Motu coralliens de Manuae",
+              summary: "Îlots coralliens et plages sur l'atoll de Manuae.",
               duration: "2h",
               departure: "Depuis le lagon de Manuae",
               price: 0,
@@ -1461,12 +1861,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "⛵ Bateau",
               lat: -16.515,
-              lng: -154.68
+              lng: -154.68,
+              importance: 3
             },
             {
-              theme: "plongee",
-              title: "Exploration lagonaire & plongée à Manuae",
-              summary: "Sortie dédiée à la découverte des fonds coralliens et à la navigation en atoll isolé.",
+              theme: "mer",
+              subtheme: "plongee",
+              tags: ["atoll", "snorkeling"],
+              title: "Exploration lagonaire et plongée à Manuae",
+              summary: "Sortie nautique et plongée autour des récifs de l'atoll de Manuae.",
               duration: "Demi-journée à Journée",
               departure: "Depuis Manuae",
               price: 85,
@@ -1477,7 +1880,8 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~85 € (~10 100 F CFP)/p",
               transport: "⛵ Voilier / Bateau",
               lat: -16.519,
-              lng: -154.686
+              lng: -154.686,
+              importance: 3
             }
           ]
         },
@@ -1489,9 +1893,11 @@ const POLYNESIE_FRANCAISE_DATA = {
           zoom: 11,
           activities: [
             {
-              theme: "point-de-vue",
-              title: "Atoll septentrional de Motu One (Bellinghausen)",
-              summary: "Atoll le plus septentrional des Îles Sous-le-Vent, accessible surtout en navigation hauturière.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["atoll", "motu"],
+              title: "Atoll de Motu One",
+              summary: "Atoll septentrional des Îles Sous-le-Vent accessible lors des navigations au large.",
               duration: "1h (passage / mouillage)",
               departure: "Depuis les Îles Sous-le-Vent",
               price: 0,
@@ -1502,12 +1908,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "⛵ Voilier",
               lat: -15.8,
-              lng: -154.5333
+              lng: -154.5333,
+              importance: 2
             },
             {
-              theme: "parc",
-              title: "Îlots coralliens & oiseaux marins de Motu One",
-              summary: "Petits bancs de sable et végétation basse abritant une vie marine et aviaire sauvage.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["atoll", "motu"],
+              title: "Îlots coralliens de Motu One",
+              summary: "Bancs de sable et îlots fréquentés par les oiseaux marins sur Motu One.",
               duration: "1h30 à 2h",
               departure: "Depuis l'atoll de Motu One",
               price: 0,
@@ -1518,7 +1927,8 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "⛵ Bateau",
               lat: -15.802,
-              lng: -154.53
+              lng: -154.53,
+              importance: 2
             }
           ]
         }
@@ -1541,9 +1951,11 @@ const POLYNESIE_FRANCAISE_DATA = {
           zoom: 10,
           activities: [
             {
-              theme: "point-de-vue",
-              title: "Grand lagon & passes d'Apataki",
-              summary: "Vaste atoll des Tuamotu centrales offrant un lagon étendu et des eaux claires.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["atoll", "lagon"],
+              title: "Lagon d'Apataki",
+              summary: "Grand lagon de l'atoll d'Apataki dans les Tuamotu centrales.",
               duration: "1h30 à 2h",
               departure: "Depuis Niutao (Apataki)",
               price: 0,
@@ -1554,12 +1966,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚤 Bateau / Vélo",
               lat: -15.4667,
-              lng: -146.3
+              lng: -146.3,
+              importance: 3
             },
             {
-              theme: "plongee",
-              title: "Plongée dérivante & faune pélagique à Apataki",
-              summary: "Courants riches et belles rencontres sous-marines dans les passes de l'atoll.",
+              theme: "mer",
+              subtheme: "plongee",
+              tags: ["atoll", "snorkeling"],
+              title: "Plongée dérivante à Apataki",
+              summary: "Plongée dans les passes de l'atoll d'Apataki.",
               duration: "Demi-journée",
               departure: "Depuis Niutao",
               price: 85,
@@ -1570,7 +1985,8 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~85 € (~10 100 F CFP)/p",
               transport: "🤿 Bateau / Plongée",
               lat: -15.54,
-              lng: -146.4
+              lng: -146.4,
+              importance: 4
             }
           ]
         },
@@ -1583,8 +1999,10 @@ const POLYNESIE_FRANCAISE_DATA = {
           activities: [
             {
               theme: "culture",
-              title: "Fermes perlières familiales & lagon d'Ahe",
-              summary: "Atoll réputé pour sa perliculture à taille humaine et son lagon paisible au nord-ouest des Tuamotu.",
+              subtheme: "culture",
+              tags: ["atoll", "artisanat"],
+              title: "Fermes perlières d'Ahe",
+              summary: "Découverte des fermes perlières familiales sur l'atoll d'Ahe.",
               duration: "1h30 à 2h",
               departure: "Depuis Tenukupara (Ahe)",
               price: 25,
@@ -1595,12 +2013,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~25 € (~3 000 F CFP)/p",
               transport: "🚲 Vélo / Bateau",
               lat: -14.4833,
-              lng: -146.3
+              lng: -146.3,
+              importance: 3
             },
             {
-              theme: "lagon",
-              title: "Motu, coraux & baignade dans le lagon d'Ahe",
-              summary: "Sortie sur l'eau entre îlots coralliens, eaux limpides et calme absolu.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["atoll", "lagon", "motu"],
+              title: "Motu et lagon d'Ahe",
+              summary: "Sortie sur le lagon d'Ahe entre motu et eaux claires.",
               duration: "Demi-journée",
               departure: "Depuis Tenukupara",
               price: 65,
@@ -1611,7 +2032,8 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~65 € (~7 800 F CFP)/p",
               transport: "🚤 Bateau",
               lat: -14.49,
-              lng: -146.31
+              lng: -146.31,
+              importance: 3
             }
           ]
         },
@@ -1623,9 +2045,11 @@ const POLYNESIE_FRANCAISE_DATA = {
           zoom: 11,
           activities: [
             {
-              theme: "point-de-vue",
-              title: "Lagon & côtes préservées de l'atoll d'Aratika",
-              summary: "Atoll discret voisin de Kauehi offrant des paysages coralliens calmes et sauvages.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["atoll", "lagon"],
+              title: "Lagon de l'atoll d'Aratika",
+              summary: "Lagon et côtes coralliennes de l'atoll d'Aratika.",
               duration: "1h à 1h30",
               departure: "Depuis Paparara (Aratika)",
               price: 0,
@@ -1636,12 +2060,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚤 Bateau / Vélo",
               lat: -15.55,
-              lng: -145.5
+              lng: -145.5,
+              importance: 3
             },
             {
-              theme: "lagon",
-              title: "Snorkeling & détente sur les motu d'Aratika",
-              summary: "Balade aquatique et halte tranquille sur un motu de l'atoll.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["atoll", "motu"],
+              title: "Snorkeling sur les motu d'Aratika",
+              summary: "Baignade et halte sur un motu de l'atoll d'Aratika.",
               duration: "2h à Demi-journée",
               departure: "Depuis Paparara",
               price: 55,
@@ -1652,7 +2079,8 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~55 € (~6 600 F CFP)/p",
               transport: "🚤 Bateau",
               lat: -15.553,
-              lng: -145.495
+              lng: -145.495,
+              importance: 3
             }
           ]
         },
@@ -1664,9 +2092,11 @@ const POLYNESIE_FRANCAISE_DATA = {
           zoom: 12,
           activities: [
             {
-              theme: "parc",
-              title: "Lagon intérieur fermé & végétation luxuriante de Niau",
-              summary: "Atoll soulevé singulier entourant des lagons intérieurs et une végétation dense inhabituelle aux Tuamotu.",
+              theme: "nature",
+              subtheme: "parc",
+              tags: ["atoll"],
+              title: "Lagons intérieurs et végétation de Niau",
+              summary: "Découverte des lagons intérieurs et de la végétation de l'atoll soulevé de Niau.",
               duration: "1h30 à 2h",
               departure: "Depuis Tupana (Niau)",
               price: 0,
@@ -1677,12 +2107,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚲 Vélo / À pied",
               lat: -16.1667,
-              lng: -146.35
+              lng: -146.35,
+              importance: 3
             },
             {
               theme: "culture",
-              title: "Vie insulaire & savoir-faire local sur Niau",
-              summary: "Découverte d'un petit atoll isolé au rythme paisible et à l'identité marquée.",
+              subtheme: "culture",
+              tags: ["atoll"],
+              title: "Village de Tupana sur Niau",
+              summary: "Découverte du village principal et de la vie insulaire de Niau.",
               duration: "1h à 1h30",
               departure: "Depuis Tupana",
               price: 0,
@@ -1693,7 +2126,8 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚶 À pied / Vélo",
               lat: -16.17,
-              lng: -146.348
+              lng: -146.348,
+              importance: 2
             }
           ]
         },
@@ -1706,8 +2140,10 @@ const POLYNESIE_FRANCAISE_DATA = {
           activities: [
             {
               theme: "culture",
-              title: "Histoire du Kon-Tiki & motu de l'atoll de Raroia",
-              summary: "Réserve de biosphère marquée par l'arrivée du radeau Kon-Tiki en 1947 et un grand lagon entouré de motu.",
+              subtheme: "culture",
+              tags: ["atoll"],
+              title: "Site du Kon-Tiki et motu de Raroia",
+              summary: "Atoll de Raroia connu pour l'arrivée du Kon-Tiki et son lagon bordé de motu.",
               duration: "1h30 à 2h30",
               departure: "Depuis Garumaoa (Raroia)",
               price: 0,
@@ -1718,12 +2154,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚤 Bateau / Vélo",
               lat: -16.0167,
-              lng: -142.4333
+              lng: -142.4333,
+              importance: 4
             },
             {
-              theme: "lagon",
-              title: "Navigation & snorkeling dans le lagon de Raroia",
-              summary: "Exploration des eaux claires et des îlots coralliens sur un atoll emblématique.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["atoll", "lagon"],
+              title: "Snorkeling dans le lagon de Raroia",
+              summary: "Sortie bateau et snorkeling dans le lagon de Raroia.",
               duration: "Demi-journée",
               departure: "Depuis Garumaoa",
               price: 65,
@@ -1734,7 +2173,8 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~65 € (~7 800 F CFP)/p",
               transport: "🚤 Bateau",
               lat: -16.02,
-              lng: -142.44
+              lng: -142.44,
+              importance: 3
             }
           ]
         },
@@ -1746,10 +2186,12 @@ const POLYNESIE_FRANCAISE_DATA = {
           zoom: 10,
           activities: [
             {
-              theme: "lagon",
-              title: "Les Sables Roses & Île aux Récifs du lagon de Rangiroa",
-              summary: "Bancs de sable aux reflets rosés et formations coralliennes sculptées (feo) au milieu d'une mer intérieure immense.",
-              duration: "Demi-journée à Journée",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["atoll", "lagon"],
+              title: "Les Sables Roses du lagon de Rangiroa",
+              summary: "Bancs de sable aux reflets rosés situés dans le lagon de Rangiroa.",
+              duration: "Demi-journée",
               departure: "Depuis Avatoru ou Tiputa",
               price: 85,
               localCurrency: "XPF",
@@ -1759,12 +2201,34 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~85 € (~10 100 F CFP)/p",
               transport: "🚤 Bateau",
               lat: -15.05,
-              lng: -147.72
+              lng: -147.72,
+              importance: 5
             },
             {
-              theme: "point-de-vue",
-              title: "Courant et grands dauphins à la passe de Tiputa (Rangiroa)",
-              summary: "Spectacle fréquent en fin d'après-midi des grands dauphins jouant dans les vagues et courants de la passe.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["atoll", "lagon"],
+              title: "Île aux Récifs dans le lagon de Rangiroa",
+              summary: "Formations coralliennes émergées au milieu du lagon de Rangiroa.",
+              duration: "Demi-journée",
+              departure: "Depuis Avatoru ou Tiputa",
+              price: 85,
+              localCurrency: "XPF",
+              localSymbol: "F CFP",
+              localPrice: 10100,
+              priceUnit: "/p",
+              priceLabel: "~85 € (~10 100 F CFP)/p",
+              transport: "🚤 Bateau",
+              lat: -15.012,
+              lng: -147.668,
+              importance: 4
+            },
+            {
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["atoll"],
+              title: "Passe de Tiputa à Rangiroa",
+              summary: "Passe de Rangiroa où l'on observe fréquemment les dauphins dans le courant.",
               duration: "1h à 1h30",
               departure: "Depuis Avatoru ou Tiputa",
               price: 0,
@@ -1775,13 +2239,16 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP · bord)",
               transport: "🚶 À pied / Vélo",
               lat: -14.9625,
-              lng: -147.7215
+              lng: -147.7215,
+              importance: 5
             },
             {
               theme: "culture",
-              title: "Fermes perlières & vignoble corallien unique de Rangiroa",
-              summary: "Découverte de la culture de la perle noire et des vignes singulières poussant sur sol corallien au bord du lagon.",
-              duration: "1h30 à 2h",
+              subtheme: "culture",
+              tags: ["atoll", "artisanat"],
+              title: "Fermes perlières de Rangiroa",
+              summary: "Découverte de la perliculture dans le lagon de Rangiroa.",
+              duration: "1h à 1h30",
               departure: "Depuis Avatoru / Tiputa",
               price: 25,
               localCurrency: "XPF",
@@ -1791,13 +2258,35 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~25 € (~3 000 F CFP)/p",
               transport: "🚲 Vélo / Voiture",
               lat: -14.9655,
-              lng: -147.6945
+              lng: -147.6945,
+              importance: 3
             },
             {
-              theme: "plongee",
-              title: "Plongée dérivante à la passe de Tiputa, Aquarium & Lagon Bleu",
-              summary: "Plongée mythique (requins gris, raies manta, dauphins) ou snorkeling à l'Aquarium et excursion au Lagon Bleu.",
-              duration: "Demi-journée à Journée",
+              theme: "gastronomie",
+              subtheme: "vignoble",
+              tags: ["atoll", "terroir", "vin"],
+              title: "Vignoble de Rangiroa",
+              summary: "Visite du domaine viticole établi sur sol corallien à Rangiroa.",
+              duration: "1h",
+              departure: "Depuis Avatoru",
+              price: 25,
+              localCurrency: "XPF",
+              localSymbol: "F CFP",
+              localPrice: 3000,
+              priceUnit: "/p",
+              priceLabel: "~25 € (~3 000 F CFP)/p",
+              transport: "🚲 Vélo / Voiture",
+              lat: -14.9685,
+              lng: -147.6885,
+              importance: 4
+            },
+            {
+              theme: "mer",
+              subtheme: "plongee",
+              tags: ["atoll", "snorkeling"],
+              title: "Plongée dérivante à la passe de Tiputa (Rangiroa)",
+              summary: "Plongée dans la passe de Tiputa à Rangiroa.",
+              duration: "Demi-journée",
               departure: "Depuis Tiputa / Avatoru",
               price: 95,
               localCurrency: "XPF",
@@ -1807,7 +2296,46 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~95 € (~11 300 F CFP)/p",
               transport: "🤿 Bateau / Plongée",
               lat: -14.9642,
-              lng: -147.7248
+              lng: -147.7248,
+              importance: 5
+            },
+            {
+              theme: "mer",
+              subtheme: "plongee",
+              tags: ["atoll", "lagon", "snorkeling"],
+              title: "L'Aquarium de Rangiroa",
+              summary: "Spot de snorkeling dans le lagon intérieur de Rangiroa.",
+              duration: "Demi-journée",
+              departure: "Depuis Tiputa / Avatoru",
+              price: 75,
+              localCurrency: "XPF",
+              localSymbol: "F CFP",
+              localPrice: 8900,
+              priceUnit: "/p",
+              priceLabel: "~75 € (~8 900 F CFP)/p",
+              transport: "🚤 Bateau",
+              lat: -14.982,
+              lng: -147.715,
+              importance: 4
+            },
+            {
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["atoll", "lagon"],
+              title: "Excursion au Lagon Bleu de Rangiroa",
+              summary: "Sortie bateau vers le Lagon Bleu situé dans le grand lagon de Rangiroa.",
+              duration: "Journée",
+              departure: "Depuis Tiputa / Avatoru",
+              price: 95,
+              localCurrency: "XPF",
+              localSymbol: "F CFP",
+              localPrice: 11300,
+              priceUnit: "/p",
+              priceLabel: "~95 € (~11 300 F CFP)/p",
+              transport: "🚤 Bateau",
+              lat: -15.085,
+              lng: -147.825,
+              importance: 5
             }
           ]
         },
@@ -1819,9 +2347,11 @@ const POLYNESIE_FRANCAISE_DATA = {
           zoom: 10,
           activities: [
             {
-              theme: "rando",
-              title: "Balade à vélo le long du lagon & des plages de Rotoava (Fakarava)",
-              summary: "Promenade tranquille à vélo entre cocoteraies, petites criques et eau turquoise au nord de l'atoll.",
+              theme: "aventure",
+              subtheme: "velo",
+              tags: ["atoll", "vélo"],
+              title: "Balade à vélo autour de Rotoava à Fakarava",
+              summary: "Promenade à vélo entre cocoteraies, plages et lagon au nord de Fakarava.",
               duration: "1h30 à 2h30",
               departure: "Depuis Rotoava",
               price: 0,
@@ -1832,12 +2362,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚲 Vélo / À pied",
               lat: -16.0585,
-              lng: -145.6195
+              lng: -145.6195,
+              importance: 3
             },
             {
               theme: "culture",
-              title: "Ancienne église en corail de Tetamanu (Passe Sud, Fakarava)",
-              summary: "Petite église historique construite en corail et chaux au bord du lagon à la passe Sud.",
+              subtheme: "monument",
+              tags: ["atoll", "architecture"],
+              title: "Église en corail de Tetamanu à Fakarava",
+              summary: "Église construite en corail et chaux à proximité de la passe Sud de Fakarava.",
               duration: "30 min à 45 min",
               departure: "Depuis Tetamanu (Passe Sud)",
               price: 0,
@@ -1848,14 +2381,17 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚶 À pied",
               lat: -16.5128,
-              lng: -145.4622
+              lng: -145.4622,
+              importance: 4
             },
             {
-              theme: "lagon",
-              title: "Réserve de biosphère de Fakarava & plage de sable rose (Tetamanu)",
-              summary: "Environnement classé UNESCO avec eaux très poissonneuses et plages au sable teinté de rose à la passe Sud.",
-              duration: "Demi-journée à Journée",
-              departure: "Depuis Rotoava ou Tetamanu (Sud)",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["atoll"],
+              title: "Plage de sable rose à Tetamanu (Fakarava)",
+              summary: "Plage au sable teinté de rose près de la passe Sud de Fakarava.",
+              duration: "Demi-journée",
+              departure: "Depuis Tetamanu (Sud)",
               price: 75,
               localCurrency: "XPF",
               localSymbol: "F CFP",
@@ -1864,12 +2400,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~75 € (~8 900 F CFP)/p",
               transport: "🚤 Bateau",
               lat: -16.5122,
-              lng: -145.4614
+              lng: -145.4614,
+              importance: 4
             },
             {
-              theme: "monument",
-              title: "Phare de Topaka & église en corail de Rotoava (Fakarava)",
-              summary: "Patrimoine local construit avec les matériaux de l'atoll au cœur d'une ambiance paisible.",
+              theme: "culture",
+              subtheme: "monument",
+              tags: ["atoll"],
+              title: "Phare de Topaka à Rotoava (Fakarava)",
+              summary: "Phare situé au nord de Fakarava près du village de Rotoava.",
               duration: "45 min à 1h",
               departure: "Depuis le centre de Rotoava",
               price: 0,
@@ -1880,14 +2419,17 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚲 Vélo / À pied",
               lat: -16.0558,
-              lng: -145.6215
+              lng: -145.6215,
+              importance: 3
             },
             {
-              theme: "plongee",
-              title: "Plongée / snorkeling dans les passes de Garuae (Nord) ou Tumakohua (Sud)",
-              summary: "Exploration sous-marine mondialement réputée pour son mur de requins gris, bancs de poissons et courants riches.",
+              theme: "mer",
+              subtheme: "plongee",
+              tags: ["atoll", "snorkeling"],
+              title: "Plongée dans la passe de Garuae à Fakarava Nord",
+              summary: "Plongée ou snorkeling dans la passe Nord de Garuae à Fakarava.",
               duration: "Demi-journée",
-              departure: "Depuis Rotoava (Nord) ou Tetamanu (Sud)",
+              departure: "Depuis Rotoava (Nord)",
               price: 90,
               localCurrency: "XPF",
               localSymbol: "F CFP",
@@ -1896,12 +2438,34 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~90 € (~10 700 F CFP)/p",
               transport: "🤿 Bateau / Plongée",
               lat: -16.0685,
-              lng: -145.6312
+              lng: -145.6312,
+              importance: 5
             },
             {
-              theme: "hebergement",
-              title: "Astuce Fakarava : combiné Nord (Rotoava) + pension isolée au Sud",
-              summary: "Séjourner quelques nuits à Rotoava puis rejoindre Tetamanu au Sud en bateau-taxi pour vivre l'expérience bout du monde.",
+              theme: "mer",
+              subtheme: "plongee",
+              tags: ["atoll", "snorkeling"],
+              title: "Plongée dans la passe de Tumakohua à Fakarava Sud",
+              summary: "Plongée ou snorkeling dans la passe Sud de Tumakohua à Fakarava.",
+              duration: "Demi-journée",
+              departure: "Depuis Tetamanu (Sud)",
+              price: 90,
+              localCurrency: "XPF",
+              localSymbol: "F CFP",
+              localPrice: 10700,
+              priceUnit: "/p",
+              priceLabel: "~90 € (~10 700 F CFP)/p",
+              transport: "🤿 Bateau / Plongée",
+              lat: -16.515,
+              lng: -145.464,
+              importance: 5
+            },
+            {
+              theme: "pratique",
+              subtheme: "transport",
+              tags: ["atoll", "liaison"],
+              title: "Transfert en bateau-taxi entre Rotoava et la passe Sud de Fakarava",
+              summary: "Liaison maritime traversant le lagon de Fakarava entre le Nord et le Sud.",
               duration: "Logistique séjour",
               departure: "Rotoava / Passe Sud",
               price: 45,
@@ -1912,7 +2476,8 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~45 € (~5 400 F CFP)/p (transfert)",
               transport: "🚤 Bateau-taxi",
               lat: -16.0565,
-              lng: -145.6205
+              lng: -145.6205,
+              importance: 1
             }
           ]
         },
@@ -1924,9 +2489,11 @@ const POLYNESIE_FRANCAISE_DATA = {
           zoom: 11,
           activities: [
             {
-              theme: "lagon",
-              title: "Île aux Oiseaux & plages de sable rose de Tikehau",
-              summary: "Réserve d'oiseaux marins et plages claires bordant un lagon réputé pour être l'un des plus poissonneux des Tuamotu.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["atoll", "lagon", "motu"],
+              title: "Île aux Oiseaux à Tikehau",
+              summary: "Motu fréquenté par les oiseaux marins dans le lagon de Tikehau.",
               duration: "Demi-journée",
               departure: "Depuis Tuherahera (Tikehau)",
               price: 70,
@@ -1937,12 +2504,34 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~70 € (~8 400 F CFP)/p",
               transport: "🚤 Bateau",
               lat: -14.9965,
-              lng: -148.1685
+              lng: -148.1685,
+              importance: 4
             },
             {
-              theme: "point-de-vue",
-              title: "Coucher de soleil sur le lagon poissonneux de Tikehau",
-              summary: "Reflets dorés et roses sur l'eau calme en fin de journée dans une atmosphère très sereine.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["atoll"],
+              title: "Plages de sable rose de Tikehau",
+              summary: "Plages de sable corallien aux reflets rosés sur l'atoll de Tikehau.",
+              duration: "Demi-journée",
+              departure: "Depuis Tuherahera (Tikehau)",
+              price: 70,
+              localCurrency: "XPF",
+              localSymbol: "F CFP",
+              localPrice: 8400,
+              priceUnit: "/p",
+              priceLabel: "~70 € (~8 400 F CFP)/p",
+              transport: "🚤 Bateau",
+              lat: -15.0045,
+              lng: -148.182,
+              importance: 4
+            },
+            {
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["atoll", "lagon"],
+              title: "Coucher de soleil sur le lagon de Tikehau",
+              summary: "Vue sur le lagon de Tikehau en fin de journée.",
               duration: "1h",
               departure: "Depuis Tuherahera / bord du lagon",
               price: 0,
@@ -1953,12 +2542,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚶 À pied / Vélo",
               lat: -14.9925,
-              lng: -148.1635
+              lng: -148.1635,
+              importance: 2
             },
             {
-              theme: "plongee",
-              title: "Snorkeling / plongée raies manta, requins & motu à Tikehau",
-              summary: "Sortie bateau conviviale alliant observation des raies manta à l'ancienne ferme perlière et détente sur un motu.",
+              theme: "mer",
+              subtheme: "faune-marine",
+              tags: ["atoll", "lagon", "motu", "faune-marine"],
+              title: "Sortie raies manta et motu à Tikehau",
+              summary: "Excursion bateau dans le lagon de Tikehau avec observation des raies manta et halte sur motu.",
               duration: "Demi-journée",
               departure: "Depuis Tuherahera",
               price: 75,
@@ -1969,7 +2561,8 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~75 € (~8 900 F CFP)/p",
               transport: "🤿 Bateau / Plongée",
               lat: -14.9942,
-              lng: -148.1618
+              lng: -148.1618,
+              importance: 4
             }
           ]
         },
@@ -1982,8 +2575,10 @@ const POLYNESIE_FRANCAISE_DATA = {
           activities: [
             {
               theme: "culture",
-              title: "Visite des fermes perlières historiques de Manihi",
-              summary: "Découverte des étapes de la perliculture sur l'atoll pionnier de la perle de culture en Polynésie.",
+              subtheme: "culture",
+              tags: ["atoll", "artisanat"],
+              title: "Fermes perlières de Manihi",
+              summary: "Visite des fermes perlières sur l'atoll de Manihi.",
               duration: "1h30 à 2h",
               departure: "Depuis le village de Manihi",
               price: 25,
@@ -1994,12 +2589,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~25 € (~3 000 F CFP)/p",
               transport: "🚲 Vélo / Bateau",
               lat: -14.4325,
-              lng: -145.9565
+              lng: -145.9565,
+              importance: 3
             },
             {
-              theme: "lagon",
-              title: "Motu & eaux cristallines du lagon de Manihi",
-              summary: "Baignade et balade tranquille le long des îlots coralliens et de l'eau claire.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["atoll", "lagon", "motu"],
+              title: "Lagon et motu de Manihi",
+              summary: "Baignade et balade le long des motu du lagon de Manihi.",
               duration: "2h à Demi-journée",
               departure: "Depuis le lagon de Manihi",
               price: 0,
@@ -2010,12 +2608,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚤 Bateau",
               lat: -14.4365,
-              lng: -145.952
+              lng: -145.952,
+              importance: 3
             },
             {
-              theme: "plongee",
-              title: "Plongée dérivante dans la passe de Tairapa (Manihi)",
-              summary: "Dérive sous-marine animée dans la passe de l'atoll avec une belle diversité de faune.",
+              theme: "mer",
+              subtheme: "plongee",
+              tags: ["atoll", "snorkeling"],
+              title: "Plongée dérivante dans la passe de Tairapa à Manihi",
+              summary: "Plongée dans la passe de Tairapa sur l'atoll de Manihi.",
               duration: "Demi-journée",
               departure: "Depuis Manihi",
               price: 85,
@@ -2026,7 +2627,8 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~85 € (~10 100 F CFP)/p",
               transport: "🤿 Bateau / Plongée",
               lat: -14.431,
-              lng: -145.961
+              lng: -145.961,
+              importance: 4
             }
           ]
         },
@@ -2038,9 +2640,11 @@ const POLYNESIE_FRANCAISE_DATA = {
           zoom: 10,
           activities: [
             {
-              theme: "point-de-vue",
-              title: "Grand lagon & motu de l'atoll de Makemo",
-              summary: "Vastité et calme d'un grand atoll central des Tuamotu bordé de cocoteraies.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["atoll", "lagon", "motu"],
+              title: "Lagon et motu de l'atoll de Makemo",
+              summary: "Lagon et motu bordés de cocotiers sur l'atoll de Makemo.",
               duration: "1h30 à 2h",
               departure: "Depuis Pouheva (Makemo)",
               price: 0,
@@ -2051,12 +2655,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚤 Bateau / Vélo",
               lat: -16.5985,
-              lng: -143.6515
+              lng: -143.6515,
+              importance: 3
             },
             {
               theme: "culture",
-              title: "Artisanat tressé en pandanus & perliculture de Makemo",
-              summary: "Aperçu des savoir-faire locaux entre tressage traditionnel et fermes perlières.",
+              subtheme: "culture",
+              tags: ["atoll", "artisanat"],
+              title: "Vannerie en pandanus et perliculture à Makemo",
+              summary: "Découverte du tressage en pandanus et des fermes perlières à Makemo.",
               duration: "1h à 1h30",
               departure: "Depuis Pouheva",
               price: 20,
@@ -2067,12 +2674,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~20 € (~2 400 F CFP)/p",
               transport: "🚲 Vélo / À pied",
               lat: -16.5995,
-              lng: -143.6535
+              lng: -143.6535,
+              importance: 3
             },
             {
-              theme: "lagon",
-              title: "Excursion motu & baignade dans le lagon de Makemo",
-              summary: "Sortie détente sur l'eau pour profiter des eaux calmes et des motu de l'atoll.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["atoll", "lagon", "motu"],
+              title: "Excursion motu dans le lagon de Makemo",
+              summary: "Sortie bateau dans le lagon de Makemo avec halte sur motu.",
               duration: "Demi-journée",
               departure: "Depuis Pouheva",
               price: 55,
@@ -2083,7 +2693,8 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~55 € (~6 600 F CFP)/p",
               transport: "🚤 Bateau",
               lat: -16.597,
-              lng: -143.649
+              lng: -143.649,
+              importance: 3
             }
           ]
         },
@@ -2095,9 +2706,11 @@ const POLYNESIE_FRANCAISE_DATA = {
           zoom: 11,
           activities: [
             {
-              theme: "monument",
-              title: "Histoire et sites anciens de l'atoll d'Anaa",
-              summary: "Atoll chargé d'histoire dans les Tuamotu avec un rythme de vie authentique.",
+              theme: "culture",
+              subtheme: "culture",
+              tags: ["atoll"],
+              title: "Sites historiques de l'atoll d'Anaa",
+              summary: "Repères historiques et village de Tukuhora sur l'atoll d'Anaa.",
               duration: "1h30 à 2h",
               departure: "Depuis Tukuhora (Anaa)",
               price: 0,
@@ -2108,12 +2721,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚲 Vélo / À pied",
               lat: -17.3585,
-              lng: -145.5025
+              lng: -145.5025,
+              importance: 3
             },
             {
-              theme: "point-de-vue",
-              title: "Cocoteraies & rivages d'Anaa",
-              summary: "Balade à vélo à l'ombre des cocotiers le long des rives de l'atoll.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["atoll"],
+              title: "Cocoteraies et rivages d'Anaa",
+              summary: "Balade à vélo le long des cocoteraies et rives de l'atoll d'Anaa.",
               duration: "1h à 1h30",
               departure: "Depuis Tukuhora",
               price: 0,
@@ -2124,12 +2740,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚲 Vélo",
               lat: -17.3565,
-              lng: -145.5045
+              lng: -145.5045,
+              importance: 2
             },
             {
-              theme: "activite",
-              title: "Sortie lagon & pêche traditionnelle à Anaa",
-              summary: "Immersion dans les pratiques maritimes locales sur le lagon.",
+              theme: "mer",
+              subtheme: "bateau",
+              tags: ["atoll", "lagon"],
+              title: "Sortie pêche et lagon à Anaa",
+              summary: "Sortie sur le lagon d'Anaa autour de la pêche traditionnelle.",
               duration: "2h à 3h",
               departure: "Depuis le rivage d'Anaa",
               price: 50,
@@ -2140,7 +2759,8 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~50 € (~6 000 F CFP)/p",
               transport: "🚤 Bateau / Pirogue",
               lat: -17.36,
-              lng: -145.5
+              lng: -145.5,
+              importance: 3
             }
           ]
         },
@@ -2152,9 +2772,11 @@ const POLYNESIE_FRANCAISE_DATA = {
           zoom: 11,
           activities: [
             {
-              theme: "point-de-vue",
-              title: "Lagon calme & motu de Kauehi",
-              summary: "Atoll paisible offrant des eaux abritées et un cadre reposant.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["atoll", "lagon", "motu"],
+              title: "Lagon et motu de Kauehi",
+              summary: "Eaux abritées et motu de l'atoll de Kauehi.",
               duration: "1h à 2h",
               departure: "Depuis Tearavero (Kauehi)",
               price: 0,
@@ -2165,12 +2787,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚤 Bateau / Vélo",
               lat: -15.845,
-              lng: -145.145
+              lng: -145.145,
+              importance: 3
             },
             {
-              theme: "lagon",
-              title: "Snorkeling & pique-nique sur un motu de Kauehi",
-              summary: "Moment simple et authentique entre baignade et pause sur le sable.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["atoll", "motu"],
+              title: "Snorkeling sur un motu de Kauehi",
+              summary: "Sortie bateau pour snorkeling et pause sur un motu de Kauehi.",
               duration: "Demi-journée",
               departure: "Depuis Tearavero",
               price: 55,
@@ -2181,7 +2806,8 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~55 € (~6 600 F CFP)/p",
               transport: "🚤 Bateau",
               lat: -15.8475,
-              lng: -145.1425
+              lng: -145.1425,
+              importance: 3
             }
           ]
         },
@@ -2193,9 +2819,11 @@ const POLYNESIE_FRANCAISE_DATA = {
           zoom: 11,
           activities: [
             {
-              theme: "parc",
-              title: "Motu & lagons d'Arutua",
-              summary: "Atoll discret aux eaux claires et aux motu tranquilles au nord-ouest des Tuamotu.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["atoll", "lagon", "motu"],
+              title: "Motu et lagon d'Arutua",
+              summary: "Motu et eaux claires de l'atoll d'Arutua.",
               duration: "1h30 à 2h",
               departure: "Depuis Rautini (Arutua)",
               price: 0,
@@ -2206,12 +2834,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚤 Bateau / Vélo",
               lat: -15.2915,
-              lng: -146.7515
+              lng: -146.7515,
+              importance: 3
             },
             {
-              theme: "lagon",
-              title: "Découverte lagonaire & observation marine à Arutua",
-              summary: "Balade aquatique et navigation douce dans le lagon.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["atoll", "lagon"],
+              title: "Sortie lagonaire à Arutua",
+              summary: "Balade aquatique et navigation dans le lagon d'Arutua.",
               duration: "2h à 3h",
               departure: "Depuis Rautini",
               price: 55,
@@ -2222,7 +2853,8 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~55 € (~6 600 F CFP)/p",
               transport: "🚤 Bateau",
               lat: -15.2935,
-              lng: -146.7485
+              lng: -146.7485,
+              importance: 3
             }
           ]
         },
@@ -2234,9 +2866,11 @@ const POLYNESIE_FRANCAISE_DATA = {
           zoom: 11,
           activities: [
             {
-              theme: "point-de-vue",
-              title: "Lagon & motu sauvages de Kaukura",
-              summary: "Atoll allongé et préservé réputé pour la clarté de son lagon et ses motu calmes.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["atoll", "lagon", "motu"],
+              title: "Lagon et motu de Kaukura",
+              summary: "Lagon et motu de l'atoll de Kaukura.",
               duration: "1h30 à 2h",
               departure: "Depuis Raitahiti (Kaukura)",
               price: 0,
@@ -2247,12 +2881,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚤 Bateau / Vélo",
               lat: -15.6625,
-              lng: -146.8685
+              lng: -146.8685,
+              importance: 3
             },
             {
-              theme: "lagon",
-              title: "Snorkeling & balade sur le motu de Kaukura",
-              summary: "Sortie bateau idéale pour explorer les fonds coralliens et profiter d'un motu.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["atoll", "motu"],
+              title: "Snorkeling et motu de Kaukura",
+              summary: "Sortie bateau pour snorkeling et halte sur un motu de Kaukura.",
               duration: "Demi-journée",
               departure: "Depuis Raitahiti",
               price: 60,
@@ -2263,7 +2900,8 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~60 € (~7 200 F CFP)/p",
               transport: "🚤 Bateau",
               lat: -15.6645,
-              lng: -146.8655
+              lng: -146.8655,
+              importance: 3
             }
           ]
         },
@@ -2275,9 +2913,11 @@ const POLYNESIE_FRANCAISE_DATA = {
           zoom: 11,
           activities: [
             {
-              theme: "point-de-vue",
-              title: "Lagon en damier & motu de Mataiva",
-              summary: "Curiosité géographique d'un lagon compartimenté par de nombreux petits récifs et bassins.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["atoll", "lagon"],
+              title: "Lagon compartimenté de Mataiva",
+              summary: "Lagon subdivisé par de nombreux petits récifs et bassins sur l'atoll de Mataiva.",
               duration: "1h30 à 2h",
               departure: "Depuis Pahua (Mataiva)",
               price: 0,
@@ -2288,12 +2928,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚤 Bateau / Vélo",
               lat: -14.8745,
-              lng: -148.7125
+              lng: -148.7125,
+              importance: 3
             },
             {
-              theme: "parc",
-              title: "Réservoirs aquatiques & nature préservée de Mataiva",
-              summary: "Balade nature au cœur d'un atoll très calme à l'ouest de Rangiroa.",
+              theme: "nature",
+              subtheme: "parc",
+              tags: ["atoll"],
+              title: "Réservoirs aquatiques de Mataiva",
+              summary: "Balade à pied ou à vélo autour des bassins et sentiers de Mataiva.",
               duration: "1h30",
               departure: "Depuis Pahua",
               price: 0,
@@ -2304,12 +2947,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚲 Vélo / À pied",
               lat: -14.876,
-              lng: -148.7095
+              lng: -148.7095,
+              importance: 3
             },
             {
-              theme: "lagon",
-              title: "Excursion lagon & pique-nique sur un motu de Mataiva",
-              summary: "Journée ou demi-journée sur l'eau pour découvrir les motu et les eaux calmes.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["atoll", "lagon", "motu"],
+              title: "Excursion lagon et motu de Mataiva",
+              summary: "Sortie bateau sur le lagon de Mataiva avec arrêt sur motu.",
               duration: "Demi-journée à Journée",
               departure: "Depuis Pahua",
               price: 65,
@@ -2320,7 +2966,8 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~65 € (~7 800 F CFP)/p",
               transport: "🚤 Bateau",
               lat: -14.8725,
-              lng: -148.715
+              lng: -148.715,
+              importance: 3
             }
           ]
         },
@@ -2333,8 +2980,10 @@ const POLYNESIE_FRANCAISE_DATA = {
           activities: [
             {
               theme: "culture",
-              title: "Perliculture & artisanat local de Takapoto",
-              summary: "Découverte des fermes perlières et des créations artisanales sur un atoll sans passe.",
+              subtheme: "culture",
+              tags: ["atoll", "artisanat"],
+              title: "Fermes perlières de Takapoto",
+              summary: "Découverte des fermes perlières sur l'atoll de Takapoto.",
               duration: "1h30",
               departure: "Depuis Fakatopatere (Takapoto)",
               price: 20,
@@ -2345,12 +2994,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~20 € (~2 400 F CFP)/p",
               transport: "🚲 Vélo / Voiture",
               lat: -14.6485,
-              lng: -145.2215
+              lng: -145.2215,
+              importance: 3
             },
             {
-              theme: "point-de-vue",
-              title: "Lagon étroit & côtes coralliennes de Takapoto",
-              summary: "Balade à vélo le long de l'atoll entre lagon intérieur et récifs océaniques.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["atoll"],
+              title: "Côtes coralliennes de Takapoto",
+              summary: "Balade à vélo le long des rives de l'atoll de Takapoto.",
               duration: "1h à 1h30",
               departure: "Depuis Fakatopatere",
               price: 0,
@@ -2361,7 +3013,8 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚲 Vélo",
               lat: -14.651,
-              lng: -145.2185
+              lng: -145.2185,
+              importance: 2
             }
           ]
         },
@@ -2374,8 +3027,10 @@ const POLYNESIE_FRANCAISE_DATA = {
           activities: [
             {
               theme: "culture",
-              title: "Fermes perlières & savoir-faire de Takaroa",
-              summary: "Visite liée à l'élevage d'huîtres perlières dans le lagon de Takaroa.",
+              subtheme: "culture",
+              tags: ["atoll", "artisanat"],
+              title: "Fermes perlières de Takaroa",
+              summary: "Visite liée à la perliculture dans le lagon de Takaroa.",
               duration: "1h30",
               departure: "Depuis Teavaroa (Takaroa)",
               price: 20,
@@ -2386,12 +3041,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~20 € (~2 400 F CFP)/p",
               transport: "🚲 Vélo / Voiture",
               lat: -14.4585,
-              lng: -145.0285
+              lng: -145.0285,
+              importance: 3
             },
             {
-              theme: "point-de-vue",
-              title: "Lagon & motu de l'atoll de Takaroa",
-              summary: "Paysages coralliens paisibles au nord des Tuamotu.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["atoll", "lagon", "motu"],
+              title: "Lagon et motu de Takaroa",
+              summary: "Paysages coralliens et motu de l'atoll de Takaroa.",
               duration: "1h à 1h30",
               departure: "Depuis Teavaroa",
               price: 0,
@@ -2402,7 +3060,8 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚤 Bateau / Vélo",
               lat: -14.4565,
-              lng: -145.0315
+              lng: -145.0315,
+              importance: 3
             }
           ]
         },
@@ -2414,9 +3073,11 @@ const POLYNESIE_FRANCAISE_DATA = {
           zoom: 11,
           activities: [
             {
-              theme: "point-de-vue",
-              title: "Rivages coralliens & motu de l'atoll de Hikueru",
-              summary: "Atoll isolé des Tuamotu centrales offrant un cadre sobre et maritime.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["atoll", "motu"],
+              title: "Motu et rivages de l'atoll de Hikueru",
+              summary: "Rivages coralliens et motu de l'atoll de Hikueru.",
               duration: "1h à 1h30",
               departure: "Depuis Tupapati (Hikueru)",
               price: 0,
@@ -2427,12 +3088,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚤 Bateau / Vélo",
               lat: -17.5625,
-              lng: -142.6585
+              lng: -142.6585,
+              importance: 3
             },
             {
-              theme: "activite",
-              title: "Balade lagonaire & découverte locale à Hikueru",
-              summary: "Sortie simple pour approcher le lagon et le quotidien insulaire.",
+              theme: "mer",
+              subtheme: "bateau",
+              tags: ["atoll", "lagon"],
+              title: "Sortie lagonaire à Hikueru",
+              summary: "Balade en bateau sur le lagon de l'atoll d'Hikueru.",
               duration: "2h",
               departure: "Depuis le rivage de Hikueru",
               price: 50,
@@ -2443,7 +3107,8 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~50 € (~6 000 F CFP)/p",
               transport: "🚤 Bateau",
               lat: -17.5645,
-              lng: -142.656
+              lng: -142.656,
+              importance: 3
             }
           ]
         },
@@ -2455,9 +3120,11 @@ const POLYNESIE_FRANCAISE_DATA = {
           zoom: 10,
           activities: [
             {
-              theme: "point-de-vue",
-              title: "Vaste lagon & passe de Kaki sur l'atoll de Hao",
-              summary: "L'un des plus grands lagons des Tuamotu, marqué par une passe large et des eaux profondes.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["atoll", "lagon"],
+              title: "Passe de Kaki et lagon de Hao",
+              summary: "Passe et vaste lagon de l'atoll de Hao dans les Tuamotu.",
               duration: "1h30 à 2h",
               departure: "Depuis Otepa (Hao)",
               price: 0,
@@ -2468,12 +3135,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚗 Voiture / Bateau",
               lat: -18.0745,
-              lng: -140.9465
+              lng: -140.9465,
+              importance: 3
             },
             {
-              theme: "activite",
+              theme: "mer",
+              subtheme: "bateau",
+              tags: ["atoll", "lagon", "motu"],
               title: "Sortie bateau sur le lagon de Hao",
-              summary: "Navigation à travers les étendues du lagon et découverte des motu environnants.",
+              summary: "Navigation dans le lagon de Hao vers les motu voisins.",
               duration: "Demi-journée",
               departure: "Depuis Otepa",
               price: 70,
@@ -2484,7 +3154,8 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~70 € (~8 400 F CFP)/p",
               transport: "🚤 Bateau",
               lat: -18.0775,
-              lng: -140.9435
+              lng: -140.9435,
+              importance: 3
             }
           ]
         },
@@ -2496,9 +3167,11 @@ const POLYNESIE_FRANCAISE_DATA = {
           zoom: 11,
           activities: [
             {
-              theme: "point-de-vue",
-              title: "Atoll isolé de l'Est des Tuamotu à Reao",
-              summary: "Étape très éloignée à l'est des Tuamotu, réputée pour son isolement et son authenticité.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["atoll"],
+              title: "Atoll de Reao",
+              summary: "Atoll situé à l'est des Tuamotu autour du village de Tapuarava.",
               duration: "1h30",
               departure: "Depuis Tapuarava (Reao)",
               price: 0,
@@ -2509,12 +3182,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚤 Bateau / Avion",
               lat: -18.5085,
-              lng: -136.4425
+              lng: -136.4425,
+              importance: 3
             },
             {
-              theme: "parc",
-              title: "Plages & cocoteraies de Reao",
-              summary: "Promenade tranquille entre sable blanc, cocotiers et brise océanique.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["atoll"],
+              title: "Plages et cocoteraies de Reao",
+              summary: "Promenade le long des plages et cocoteraies de Reao.",
               duration: "1h à 2h",
               departure: "Depuis le village de Reao",
               price: 0,
@@ -2525,7 +3201,8 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚶 À pied / Vélo",
               lat: -18.5105,
-              lng: -136.4405
+              lng: -136.4405,
+              importance: 2
             }
           ]
         },
@@ -2537,9 +3214,11 @@ const POLYNESIE_FRANCAISE_DATA = {
           zoom: 11,
           activities: [
             {
-              theme: "point-de-vue",
-              title: "Atoll reculé de Puka Puka au Nord-Est des Tuamotu",
-              summary: "L'un des atolls les plus isolés de l'archipel, offrant un dépaysement total.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["atoll"],
+              title: "Atoll de Puka Puka",
+              summary: "Atoll du nord-est des Tuamotu.",
               duration: "1h30",
               departure: "Depuis le village de Puka Puka",
               price: 0,
@@ -2550,12 +3229,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚤 Bateau / Avion",
               lat: -14.8125,
-              lng: -138.8045
+              lng: -138.8045,
+              importance: 3
             },
             {
-              theme: "parc",
-              title: "Motu & côtes sauvages de Puka Puka",
-              summary: "Marche paisible le long d'un littoral préservé et peu fréquenté.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["atoll", "motu"],
+              title: "Côtes et motu de Puka Puka",
+              summary: "Marche le long du littoral de l'atoll de Puka Puka.",
               duration: "1h30 à 2h",
               departure: "Depuis le rivage de Puka Puka",
               price: 0,
@@ -2566,7 +3248,8 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚶 À pied",
               lat: -14.814,
-              lng: -138.802
+              lng: -138.802,
+              importance: 2
             }
           ]
         },
@@ -2578,9 +3261,11 @@ const POLYNESIE_FRANCAISE_DATA = {
           zoom: 11,
           activities: [
             {
-              theme: "point-de-vue",
-              title: "Lagon & motu de l'atoll de Napuka",
-              summary: "Atoll du nord-est des Tuamotu au cadre naturel et à l'atmosphère très calme.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["atoll", "lagon", "motu"],
+              title: "Lagon et motu de Napuka",
+              summary: "Lagon et motu de l'atoll de Napuka dans le nord-est des Tuamotu.",
               duration: "1h30",
               departure: "Depuis Tepukamaruia (Napuka)",
               price: 0,
@@ -2591,12 +3276,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚤 Bateau / Avion",
               lat: -14.1685,
-              lng: -141.2485
+              lng: -141.2485,
+              importance: 3
             },
             {
-              theme: "culture",
-              title: "Découverte du lagon & traditions de Napuka",
-              summary: "Approche des eaux lagunaires et de la vie locale sur l'atoll.",
+              theme: "mer",
+              subtheme: "bateau",
+              tags: ["atoll", "lagon"],
+              title: "Découverte du lagon de Napuka",
+              summary: "Sortie en bateau sur le lagon de Napuka.",
               duration: "2h",
               departure: "Depuis Napuka",
               price: 45,
@@ -2607,7 +3295,8 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~45 € (~5 400 F CFP)/p",
               transport: "🚤 Bateau / Pirogue",
               lat: -14.1705,
-              lng: -141.2465
+              lng: -141.2465,
+              importance: 3
             }
           ]
         },
@@ -2619,9 +3308,11 @@ const POLYNESIE_FRANCAISE_DATA = {
           zoom: 11,
           activities: [
             {
-              theme: "point-de-vue",
-              title: "Rivages coralliens & motu de Fangatau",
-              summary: "Petit atoll discret entouré d'un lagon limpide et de motu bordés de cocotiers.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["atoll", "motu"],
+              title: "Motu et rivages de Fangatau",
+              summary: "Motu et rives coralliennes de l'atoll de Fangatau.",
               duration: "1h à 1h30",
               departure: "Depuis Teana (Fangatau)",
               price: 0,
@@ -2632,12 +3323,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚤 Bateau / Avion",
               lat: -15.8225,
-              lng: -140.8765
+              lng: -140.8765,
+              importance: 3
             },
             {
-              theme: "parc",
-              title: "Cocoteraies & plages tranquilles de Fangatau",
-              summary: "Balade calme à pied ou à vélo le long des chemins de l'atoll.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["atoll"],
+              title: "Cocoteraies de Fangatau",
+              summary: "Balade à pied ou à vélo sous les cocotiers de Fangatau.",
               duration: "1h à 1h30",
               departure: "Depuis le village de Fangatau",
               price: 0,
@@ -2648,7 +3342,8 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚶 À pied / Vélo",
               lat: -15.824,
-              lng: -140.8745
+              lng: -140.8745,
+              importance: 2
             }
           ]
         },
@@ -2660,9 +3355,11 @@ const POLYNESIE_FRANCAISE_DATA = {
           zoom: 11,
           activities: [
             {
-              theme: "point-de-vue",
-              title: "Atoll & lagon préservé de Fakahina",
-              summary: "Atoll à l'écart des routes fréquentées offrant un environnement naturel intact.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["atoll", "lagon"],
+              title: "Atoll et lagon de Fakahina",
+              summary: "Lagon et rives de l'atoll de Fakahina.",
               duration: "1h30",
               departure: "Depuis le village de Fakahina",
               price: 0,
@@ -2673,12 +3370,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚤 Bateau / Avion",
               lat: -15.9885,
-              lng: -140.1365
+              lng: -140.1365,
+              importance: 3
             },
             {
-              theme: "activite",
-              title: "Balade lagonaire & découverte de Fakahina",
-              summary: "Sortie tranquille sur le lagon pour profiter du calme absolu de l'atoll.",
+              theme: "mer",
+              subtheme: "bateau",
+              tags: ["atoll", "lagon"],
+              title: "Balade lagonaire à Fakahina",
+              summary: "Sortie bateau dans le lagon de Fakahina.",
               duration: "2h",
               departure: "Depuis Fakahina",
               price: 50,
@@ -2689,7 +3389,8 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~50 € (~6 000 F CFP)/p",
               transport: "🚤 Bateau",
               lat: -15.9905,
-              lng: -140.1345
+              lng: -140.1345,
+              importance: 3
             }
           ]
         },
@@ -2701,9 +3402,11 @@ const POLYNESIE_FRANCAISE_DATA = {
           zoom: 12,
           activities: [
             {
-              theme: "point-de-vue",
-              title: "Petit atoll sauvage & lagon de Tikei",
-              summary: "Atoll compact et peu fréquenté au cœur des Tuamotu.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["atoll", "lagon"],
+              title: "Lagon de l'atoll de Tikei",
+              summary: "Lagon entourant l'atoll de Tikei au centre des Tuamotu.",
               duration: "1h à 1h30",
               departure: "Depuis l'atoll de Tikei",
               price: 0,
@@ -2714,12 +3417,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "⛵ Bateau / Avion",
               lat: -14.9485,
-              lng: -144.5425
+              lng: -144.5425,
+              importance: 3
             },
             {
-              theme: "parc",
-              title: "Plages & oiseaux marins de Tikei",
-              summary: "Découverte sauvage et paisible des plages coralliennes de l'atoll.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["atoll"],
+              title: "Plages de Tikei",
+              summary: "Plages coralliennes sur l'atoll de Tikei.",
               duration: "1h30",
               departure: "Depuis le rivage de Tikei",
               price: 0,
@@ -2730,7 +3436,8 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚶 À pied",
               lat: -14.9505,
-              lng: -144.5405
+              lng: -144.5405,
+              importance: 2
             }
           ]
         }
@@ -2753,9 +3460,11 @@ const POLYNESIE_FRANCAISE_DATA = {
           zoom: 11,
           activities: [
             {
-              theme: "rando",
-              title: "Cascade de Vaipo & baie des Contrôleurs (Nuku Hiva)",
-              summary: "Randonnée spectaculaire dans la vallée d'Hakaui menant à l'une des plus hautes chutes d'eau.",
+              theme: "aventure",
+              subtheme: "rando",
+              tags: ["île-haute", "cascade", "randonnée"],
+              title: "Cascade de Vaipo dans la vallée d'Hakaui à Nuku Hiva",
+              summary: "Randonnée dans la vallée d'Hakaui menant à la cascade de Vaipo à Nuku Hiva.",
               duration: "Demi-journée à Journée",
               departure: "Depuis Taiohae ou Hakaui",
               price: 45,
@@ -2766,12 +3475,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~45 € (~5 400 F CFP)/p",
               transport: "🥾 4x4 / Randonnée",
               lat: -8.9167,
-              lng: -140.1
+              lng: -140.1,
+              importance: 5
             },
             {
-              theme: "point-de-vue",
-              title: "Baie de Taiohae & falaises volcaniques de Nuku Hiva",
-              summary: "Cirque impressionnant de falaises abruptes plongeant dans une baie profonde.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["île-haute"],
+              title: "Baie de Taiohae à Nuku Hiva",
+              summary: "Baie entourée de falaises volcaniques sur la côte sud de Nuku Hiva.",
               duration: "1h à 1h30",
               departure: "Depuis Taiohae",
               price: 0,
@@ -2782,12 +3494,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚗 4x4 / À pied",
               lat: -8.91,
-              lng: -140.105
+              lng: -140.105,
+              importance: 4
             },
             {
               theme: "culture",
-              title: "Site archéologique de Tohua Kamuihei & tiki de Taipivai (Nuku Hiva)",
-              summary: "Grande place cérémonielle en forêt et sculptures marquisiens au cœur de la vallée de Taipivai.",
+              subtheme: "culture",
+              tags: ["île-haute", "patrimoine"],
+              title: "Site archéologique de Tohua Kamuihei dans la vallée de Taipivai",
+              summary: "Place cérémonielle et sculptures en pierre dans la vallée de Taipivai à Nuku Hiva.",
               duration: "2h à 3h",
               departure: "Depuis Taiohae / vallée de Taipivai",
               price: 25,
@@ -2798,12 +3513,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~25 € (~3 000 F CFP)/p",
               transport: "🚗 4x4 / À pied",
               lat: -8.875,
-              lng: -140.045
+              lng: -140.045,
+              importance: 4
             },
             {
-              theme: "marche",
-              title: "Sculptures sur bois, os et pierre à Taiohae (Nuku Hiva)",
-              summary: "Rencontre avec les artisans sculpteurs réputés pour la finesse des motifs marquisiens.",
+              theme: "culture",
+              subtheme: "culture",
+              tags: ["île-haute", "artisanat"],
+              title: "Ateliers de sculpture à Taiohae (Nuku Hiva)",
+              summary: "Découverte des sculptures sur bois, os et pierre réalisées à Taiohae.",
               duration: "1h à 1h30",
               departure: "Depuis le centre de Taiohae",
               price: 30,
@@ -2814,7 +3532,8 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~30 € (~3 600 F CFP)/p",
               transport: "🚶 À pied",
               lat: -8.908,
-              lng: -140.102
+              lng: -140.102,
+              importance: 3
             }
           ]
         },
@@ -2826,9 +3545,11 @@ const POLYNESIE_FRANCAISE_DATA = {
           zoom: 11,
           activities: [
             {
-              theme: "rando",
-              title: "Sentiers des vallées de Puamau ou Hanaiapa (Hiva Oa)",
-              summary: "Marches au milieu de vallées verdoyantes, rivières et reliefs volcaniques marqués.",
+              theme: "aventure",
+              subtheme: "rando",
+              tags: ["île-haute", "randonnée"],
+              title: "Sentiers de la vallée de Puamau à Hiva Oa",
+              summary: "Marche dans la vallée de Puamau au nord-est d'Hiva Oa.",
               duration: "2h à 4h",
               departure: "Depuis Atuona / Puamau",
               price: 0,
@@ -2839,12 +3560,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🥾 4x4 / À pied",
               lat: -9.78,
-              lng: -138.98
+              lng: -138.98,
+              importance: 4
             },
             {
-              theme: "point-de-vue",
-              title: "Atuona, site d'Upeke & baie de Hanaiapa (Hiva Oa)",
-              summary: "Vues contrastées entre baies encaissées, vallées et pentes escarpées d'Hiva Oa.",
+              theme: "nature",
+              subtheme: "point-de-vue",
+              tags: ["île-haute", "panorama"],
+              title: "Site d'Upeke à Hiva Oa",
+              summary: "Point de vue et site archéologique sur les hauteurs d'Hiva Oa.",
               duration: "1h30 à 2h",
               departure: "Depuis Atuona",
               price: 0,
@@ -2855,14 +3579,17 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚶 À pied / 4x4",
               lat: -9.8025,
-              lng: -139.0325
+              lng: -139.0325,
+              importance: 3
             },
             {
               theme: "culture",
-              title: "Tiki géants de Puamau & cimetière marin d'Atuona (Gauguin / Brel)",
-              summary: "Site abritant les plus grands tiki des Marquises (Lipona) et belvédère surplombant la baie d'Atuona.",
+              subtheme: "culture",
+              tags: ["île-haute", "patrimoine"],
+              title: "Site de tiki de Lipona à Puamau (Hiva Oa)",
+              summary: "Site archéologique abritant d'importants tiki en pierre à Puamau sur Hiva Oa.",
               duration: "2h à 3h",
-              departure: "Depuis Atuona",
+              departure: "Depuis Atuona / Puamau",
               price: 20,
               localCurrency: "XPF",
               localSymbol: "F CFP",
@@ -2871,12 +3598,34 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~20 € (~2 400 F CFP)/p",
               transport: "🚗 4x4",
               lat: -9.775,
-              lng: -138.82
+              lng: -138.82,
+              importance: 4
             },
             {
-              theme: "marche",
-              title: "Artisanat marquisien & produits locaux d'Atuona (Hiva Oa)",
-              summary: "Découverte des créations locales et saveurs de l'île autour d'Atuona.",
+              theme: "culture",
+              subtheme: "monument",
+              tags: ["île-haute"],
+              title: "Cimetière marin Calvaire à Atuona (Hiva Oa)",
+              summary: "Cimetière surplombant la baie d'Atuona où reposent Paul Gauguin et Jacques Brel.",
+              duration: "45 min à 1h",
+              departure: "Depuis le centre d'Atuona",
+              price: 0,
+              localCurrency: "XPF",
+              localSymbol: "F CFP",
+              localPrice: 0,
+              priceUnit: "",
+              priceLabel: "Gratuit (0 F CFP)",
+              transport: "🚶 À pied / Voiture",
+              lat: -9.8058,
+              lng: -139.0378,
+              importance: 4
+            },
+            {
+              theme: "culture",
+              subtheme: "culture",
+              tags: ["île-haute"],
+              title: "Artisanat local d'Atuona à Hiva Oa",
+              summary: "Découverte des créations artisanales et produits locaux autour d'Atuona.",
               duration: "1h à 1h30",
               departure: "Depuis le centre d'Atuona",
               price: 25,
@@ -2887,7 +3636,8 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~25 € (~3 000 F CFP)/p",
               transport: "🚶 À pied",
               lat: -9.803,
-              lng: -139.035
+              lng: -139.035,
+              importance: 3
             }
           ]
         },
@@ -2899,9 +3649,11 @@ const POLYNESIE_FRANCAISE_DATA = {
           zoom: 11,
           activities: [
             {
-              theme: "rando",
-              title: "Randonnée vers les cols & sommets des pics basaltiques d'Ua Pou",
-              summary: "Marche sportive au pied de formations volcaniques élancées uniques dans le Pacifique.",
+              theme: "aventure",
+              subtheme: "rando",
+              tags: ["île-haute", "panorama", "randonnée"],
+              title: "Sentiers des cols et pics basaltiques d'Ua Pou",
+              summary: "Randonnée sur les pentes entourant les pics basaltiques d'Ua Pou.",
               duration: "3h à 5h",
               departure: "Depuis Hakahau",
               price: 35,
@@ -2912,12 +3664,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~35 € (~4 200 F CFP)/p",
               transport: "🥾 4x4 / Randonnée",
               lat: -9.405,
-              lng: -140.07
+              lng: -140.07,
+              importance: 4
             },
             {
-              theme: "point-de-vue",
-              title: "Pics / pains de sucre basaltiques & baie d'Hakahau (Ua Pou)",
-              summary: "Silhouette spectaculaire des pics basaltiques dominant la baie et le village d'Hakahau.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["île-haute"],
+              title: "Baie d'Hakahau et pics basaltiques d'Ua Pou",
+              summary: "Vue sur les pics volcaniques surplombant la baie et le village d'Hakahau.",
               duration: "1h à 1h30",
               departure: "Depuis Hakahau",
               price: 0,
@@ -2928,12 +3683,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚗 4x4 / À pied",
               lat: -9.36,
-              lng: -140.075
+              lng: -140.075,
+              importance: 4
             },
             {
               theme: "culture",
-              title: "Sculptures de pierre fleurie (pierre grise) & sites culturels d'Ua Pou",
-              summary: "Découverte de la pierre fleurie, roche volcanique tachetée propre à l'île, et des repères locaux.",
+              subtheme: "culture",
+              tags: ["île-haute"],
+              title: "Sites culturels et pierre fleurie d'Ua Pou",
+              summary: "Découverte de la pierre fleurie et des repères culturels d'Ua Pou.",
               duration: "1h à 1h30",
               departure: "Depuis Hakahau",
               price: 0,
@@ -2944,12 +3702,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚶 À pied / 4x4",
               lat: -9.362,
-              lng: -140.072
+              lng: -140.072,
+              importance: 3
             },
             {
-              theme: "marche",
+              theme: "culture",
+              subtheme: "culture",
+              tags: ["île-haute", "artisanat"],
               title: "Atelier de sculpture sur pierre fleurie à Hakahau (Ua Pou)",
-              summary: "Visite d'atelier pour observer le travail de cette pierre singulière sculptée à la main.",
+              summary: "Visite d'atelier consacré à la sculpture sur pierre fleurie à Hakahau.",
               duration: "1h",
               departure: "Depuis le centre d'Hakahau",
               price: 30,
@@ -2960,7 +3721,8 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~30 € (~3 600 F CFP)/p",
               transport: "🚶 À pied",
               lat: -9.361,
-              lng: -140.074
+              lng: -140.074,
+              importance: 3
             }
           ]
         },
@@ -2972,9 +3734,11 @@ const POLYNESIE_FRANCAISE_DATA = {
           zoom: 11,
           activities: [
             {
-              theme: "parc",
-              title: "Arboretum d'Ua Huka & chevaux sauvages de l'île",
-              summary: "Espace boisé et vallons secs où l'on croise fréquemment les chevaux en liberté.",
+              theme: "nature",
+              subtheme: "parc",
+              tags: ["île-haute", "botanique"],
+              title: "Arboretum d'Ua Huka",
+              summary: "Espace boisé et vallons sur l'île d'Ua Huka.",
               duration: "1h30 à 2h",
               departure: "Depuis Vaipaee / Hane",
               price: 0,
@@ -2985,12 +3749,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚗 4x4",
               lat: -8.905,
-              lng: -139.545
+              lng: -139.545,
+              importance: 3
             },
             {
-              theme: "point-de-vue",
-              title: "Côtes arides, falaises & baies d'Ua Huka",
-              summary: "Paysages minéraux et sauvages alternant plateaux secs, falaises et baies découpées.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["île-haute"],
+              title: "Falaises et baies d'Ua Huka",
+              summary: "Paysages côtiers alternant falaises et baies sur l'île d'Ua Huka.",
               duration: "1h30 à 2h30",
               departure: "Depuis Vaipaee",
               price: 0,
@@ -3001,14 +3768,17 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚗 4x4",
               lat: -8.9165,
-              lng: -139.5825
+              lng: -139.5825,
+              importance: 4
             },
             {
               theme: "culture",
-              title: "Pétroglyphes, marae & musée de la mer d'Ua Huka",
-              summary: "Plongée dans l'histoire maritime et les gravures anciennes de l'île.",
+              subtheme: "musee",
+              tags: ["île-haute"],
+              title: "Musée de la mer d'Ua Huka",
+              summary: "Musée consacré à l'histoire maritime et aux traditions d'Ua Huka.",
               duration: "1h30 à 2h",
-              departure: "Depuis Vaipaee / Hane",
+              departure: "Depuis Vaipaee",
               price: 15,
               localCurrency: "XPF",
               localSymbol: "F CFP",
@@ -3017,12 +3787,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~15 € (~1 800 F CFP)/p",
               transport: "🚗 4x4 / À pied",
               lat: -8.9185,
-              lng: -139.5845
+              lng: -139.5845,
+              importance: 3
             },
             {
-              theme: "activite",
-              title: "Balade à cheval ou 4x4 dans les vallées d'Ua Huka",
-              summary: "Parcours immersif à travers les pistes et vallons typiques d'Ua Huka.",
+              theme: "aventure",
+              subtheme: "excursion",
+              tags: ["île-haute"],
+              title: "Balade à cheval dans les vallées d'Ua Huka",
+              summary: "Sortie à cheval à travers les vallons et pistes d'Ua Huka.",
               duration: "2h à 3h",
               departure: "Depuis les villages d'Ua Huka",
               price: 55,
@@ -3033,7 +3806,8 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~55 € (~6 600 F CFP)/p",
               transport: "🐎 Cheval / 4x4",
               lat: -8.915,
-              lng: -139.578
+              lng: -139.578,
+              importance: 4
             }
           ]
         },
@@ -3045,9 +3819,11 @@ const POLYNESIE_FRANCAISE_DATA = {
           zoom: 11,
           activities: [
             {
-              theme: "lagon",
-              title: "Baie de Vaitahu & plages de sable blanc de Tahuata",
-              summary: "Petite île au sud d'Hiva Oa offrant de jolies plages claires dans des baies abritées.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["île-haute"],
+              title: "Baie de Vaitahu à Tahuata",
+              summary: "Baie et plage sur la côte ouest de Tahuata au sud d'Hiva Oa.",
               duration: "2h à Demi-journée",
               departure: "Depuis Vaitahu (ou Hiva Oa en bateau)",
               price: 0,
@@ -3058,12 +3834,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚤 Bateau / À pied",
               lat: -9.945,
-              lng: -139.105
+              lng: -139.105,
+              importance: 4
             },
             {
-              theme: "monument",
-              title: "Sites historiques & église de Vaitahu (Tahuata)",
-              summary: "Découverte du village principal et des repères historiques liés aux premiers contacts européens.",
+              theme: "culture",
+              subtheme: "monument",
+              tags: ["île-haute", "architecture"],
+              title: "Église et village de Vaitahu à Tahuata",
+              summary: "Découverte du village de Vaitahu et de son église sur Tahuata.",
               duration: "1h",
               departure: "Depuis le débarcadère de Vaitahu",
               price: 0,
@@ -3074,12 +3853,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚶 À pied",
               lat: -9.944,
-              lng: -139.106
+              lng: -139.106,
+              importance: 2
             },
             {
-              theme: "activite",
-              title: "Excursion côtière & snorkeling autour de Tahuata",
-              summary: "Navigation le long des falaises et baignade dans les criques de l'île.",
+              theme: "mer",
+              subtheme: "bateau",
+              tags: ["île-haute"],
+              title: "Excursion côtière et snorkeling à Tahuata",
+              summary: "Sortie bateau le long des côtes de Tahuata avec snorkeling.",
               duration: "Demi-journée",
               departure: "Depuis Vaitahu ou Hiva Oa",
               price: 60,
@@ -3090,7 +3872,8 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~60 € (~7 200 F CFP)/p",
               transport: "🚤 Bateau",
               lat: -9.9465,
-              lng: -139.1085
+              lng: -139.1085,
+              importance: 3
             }
           ]
         },
@@ -3102,9 +3885,11 @@ const POLYNESIE_FRANCAISE_DATA = {
           zoom: 11,
           activities: [
             {
-              theme: "rando",
-              title: "Sentier de crête entre Hanavave et Omoa (Fatu Hiva)",
-              summary: "Traversée pédestre mythique reliant les deux villages à travers des reliefs escarpés.",
+              theme: "aventure",
+              subtheme: "rando",
+              tags: ["île-haute", "randonnée"],
+              title: "Sentier de crête entre Hanavave et Omoa à Fatu Hiva",
+              summary: "Sentier reliant les baies de Hanavave et d'Omoa à travers les reliefs de Fatu Hiva.",
               duration: "4h à 6h",
               departure: "Depuis Hanavave ou Omoa",
               price: 0,
@@ -3115,12 +3900,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🥾 À pied",
               lat: -10.475,
-              lng: -138.66
+              lng: -138.66,
+              importance: 4
             },
             {
-              theme: "point-de-vue",
-              title: "La Baie des Vierges (Hanavave) & falaises de Fatu Hiva",
-              summary: "Site célèbre pour ses aiguilles rocheuses et ses falaises vertigineuses tombant dans la baie.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["île-haute"],
+              title: "Baie des Vierges (Hanavave) à Fatu Hiva",
+              summary: "Baie et formations rocheuses sur la côte ouest de Fatu Hiva.",
               duration: "1h à 2h",
               departure: "Depuis Hanavave",
               price: 0,
@@ -3131,12 +3919,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚤 Bateau / À pied",
               lat: -10.465,
-              lng: -138.665
+              lng: -138.665,
+              importance: 5
             },
             {
               theme: "culture",
-              title: "Tapa (écorce battue) & artisanat traditionnel d'Omoa / Hanavave",
-              summary: "Savoir-faire ancestral du tapa peint et artisanat marquisien perpétué sur l'île.",
+              subtheme: "culture",
+              tags: ["île-haute", "artisanat"],
+              title: "Atelier de tapa à Fatu Hiva",
+              summary: "Découverte de la fabrication de tapa (écorce battue) à Fatu Hiva.",
               duration: "1h à 1h30",
               departure: "Depuis Omoa ou Hanavave",
               price: 30,
@@ -3147,7 +3938,8 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~30 € (~3 600 F CFP)/p",
               transport: "🚶 À pied",
               lat: -10.505,
-              lng: -138.662
+              lng: -138.662,
+              importance: 3
             }
           ]
         },
@@ -3159,9 +3951,11 @@ const POLYNESIE_FRANCAISE_DATA = {
           zoom: 12,
           activities: [
             {
-              theme: "point-de-vue",
-              title: "Plateau tabulaire & falaises de l'île inhabitée de Fatu Huku",
-              summary: "Îlot escarpé et plat au sommet au nord d'Hiva Oa, observé surtout depuis la mer.",
+              theme: "nature",
+              subtheme: "point-de-vue",
+              tags: ["île-haute", "panorama"],
+              title: "Île de Fatu Huku",
+              summary: "Île au sommet tabulaire au nord d'Hiva Oa, observée depuis la mer.",
               duration: "1h (observation)",
               departure: "Depuis Hiva Oa / Ua Pou",
               price: 0,
@@ -3172,12 +3966,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "⛵ Bateau",
               lat: -9.4333,
-              lng: -138.9333
+              lng: -138.9333,
+              importance: 2
             },
             {
-              theme: "parc",
-              title: "Réserve ornithologique & côtes de Fatu Huku",
-              summary: "Site naturel très sauvage fréquenté par les oiseaux marins au large des Marquises.",
+              theme: "nature",
+              subtheme: "parc",
+              tags: ["île-haute"],
+              title: "Côtes de l'île de Fatu Huku",
+              summary: "Observation côtière et des oiseaux marins au large de Fatu Huku.",
               duration: "1h à 1h30",
               departure: "Depuis le large de Fatu Huku",
               price: 0,
@@ -3188,7 +3985,8 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "⛵ Bateau",
               lat: -9.435,
-              lng: -138.93
+              lng: -138.93,
+              importance: 2
             }
           ]
         }
@@ -3211,9 +4009,11 @@ const POLYNESIE_FRANCAISE_DATA = {
           zoom: 12,
           activities: [
             {
-              theme: "rando",
-              title: "Sentiers côtiers & crêtes calcaires de Rurutu",
-              summary: "Balades entre falaises coralliennes soulevées, vallons et vues sur l'océan austral.",
+              theme: "aventure",
+              subtheme: "rando",
+              tags: ["île-haute", "randonnée"],
+              title: "Sentiers côtiers et falaises calcaires de Rurutu",
+              summary: "Marches entre falaises calcaires soulevées et sentiers côtiers sur Rurutu.",
               duration: "2h à 3h",
               departure: "Depuis Moerai / Avera",
               price: 0,
@@ -3224,12 +4024,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🥾 À pied / Scooter",
               lat: -22.46,
-              lng: -151.34
+              lng: -151.34,
+              importance: 4
             },
             {
-              theme: "plongee",
-              title: "Falaises, grottes & mise à l'eau avec les baleines à bosse (Rurutu)",
-              summary: "Observation privilégiée des baleines à bosse et leurs baleineaux en saison (juillet à octobre) près des côtes de Rurutu.",
+              theme: "mer",
+              subtheme: "faune-marine",
+              tags: ["île-haute", "faune-marine"],
+              title: "Observation des baleines à bosse au large de Rurutu",
+              summary: "Sortie en mer près des côtes de Rurutu durant la saison des baleines (juillet à octobre).",
               duration: "2h à Demi-journée",
               departure: "Depuis les côtes de Rurutu",
               price: 75,
@@ -3240,12 +4043,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~75 € (~8 900 F CFP)/p",
               transport: "🐋 Bateau / Randonnée",
               lat: -22.4525,
-              lng: -151.3485
+              lng: -151.3485,
+              importance: 5
             },
             {
               theme: "culture",
-              title: "Vannerie tressée (nape, chapeaux) & produits locaux de Rurutu",
-              summary: "Réputation reconnue de la vannerie locale et accueil chaleureux dans les villages.",
+              subtheme: "culture",
+              tags: ["île-haute", "artisanat"],
+              title: "Vannerie artisanale de Rurutu",
+              summary: "Découverte de la vannerie tressée à Moerai sur l'île de Rurutu.",
               duration: "1h",
               departure: "Depuis Moerai",
               price: 20,
@@ -3256,7 +4062,8 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~20 € (~2 400 F CFP)/p",
               transport: "🚶 À pied / Scooter",
               lat: -22.455,
-              lng: -151.345
+              lng: -151.345,
+              importance: 3
             }
           ]
         },
@@ -3268,9 +4075,11 @@ const POLYNESIE_FRANCAISE_DATA = {
           zoom: 12,
           activities: [
             {
-              theme: "rando",
-              title: "Mont Taitaa & sentiers intérieurs de Tubuai",
-              summary: "Montée offrant de larges perspectives sur l'île, son lagon et les motu.",
+              theme: "aventure",
+              subtheme: "rando",
+              tags: ["île-haute", "randonnée"],
+              title: "Mont Taitaa à Tubuai",
+              summary: "Randonnée vers le Mont Taitaa offrant une vue sur Tubuai et son lagon.",
               duration: "2h à 3h",
               departure: "Depuis Mataura (Tubuai)",
               price: 0,
@@ -3281,12 +4090,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🥾 À pied",
               lat: -23.355,
-              lng: -149.485
+              lng: -149.485,
+              importance: 5
             },
             {
-              theme: "lagon",
-              title: "Motu et plages de sable blanc de Tubuai",
-              summary: "Étapes paisibles sur les motu bordant le lagon aux eaux calmes de Tubuai.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["île-haute", "lagon", "motu"],
+              title: "Motu et plages de Tubuai",
+              summary: "Plages et motu bordant le lagon de Tubuai.",
               duration: "2h à Demi-journée",
               departure: "Depuis Mataura / bord de lagon",
               price: 0,
@@ -3297,12 +4109,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚲 Vélo / À pied",
               lat: -23.35,
-              lng: -149.4833
+              lng: -149.4833,
+              importance: 4
             },
             {
-              theme: "monument",
-              title: "Fort George (vestiges de la révolte de la Bounty) à Tubuai",
-              summary: "Site historique rappelant l'épisode des révoltés de la Bounty sur l'île.",
+              theme: "culture",
+              subtheme: "monument",
+              tags: ["île-haute"],
+              title: "Fort George à Tubuai",
+              summary: "Vestiges historiques sur l'île de Tubuai.",
               duration: "45 min à 1h",
               departure: "Depuis Mahu / Mataura",
               price: 0,
@@ -3313,12 +4128,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚗 Voiture / Vélo",
               lat: -23.345,
-              lng: -149.455
+              lng: -149.455,
+              importance: 3
             },
             {
-              theme: "activite",
-              title: "Excursion lagon & motu de Tubuai",
-              summary: "Sortie bateau conviviale pour explorer le lagon et faire halte sur un motu.",
+              theme: "mer",
+              subtheme: "bateau",
+              tags: ["île-haute", "lagon", "motu"],
+              title: "Excursion lagon et motu de Tubuai",
+              summary: "Sortie bateau sur le lagon de Tubuai avec halte sur motu.",
               duration: "Demi-journée",
               departure: "Depuis le quai de Tubuai",
               price: 55,
@@ -3329,7 +4147,8 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~55 € (~6 600 F CFP)/p",
               transport: "🚤 Bateau",
               lat: -23.3425,
-              lng: -149.4785
+              lng: -149.4785,
+              importance: 4
             }
           ]
         },
@@ -3341,9 +4160,11 @@ const POLYNESIE_FRANCAISE_DATA = {
           zoom: 12,
           activities: [
             {
-              theme: "rando",
-              title: "Ascension du Mont Hiro (point culminant de Raivavae)",
-              summary: "Randonnée sur les hauteurs dominant le lagon aux teintes émeraude et turquoise.",
+              theme: "aventure",
+              subtheme: "rando",
+              tags: ["île-haute", "randonnée"],
+              title: "Ascension du Mont Hiro à Raivavae",
+              summary: "Randonnée vers le sommet du Mont Hiro dominant le lagon de Raivavae.",
               duration: "2h à 3h",
               departure: "Depuis Rairua / Anatonu",
               price: 0,
@@ -3354,12 +4175,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🥾 À pied",
               lat: -23.87,
-              lng: -147.67
+              lng: -147.67,
+              importance: 5
             },
             {
-              theme: "lagon",
-              title: "Motu Vaiamanu (motu piscine) & plages du lagon de Raivavae",
-              summary: "Sable blanc et eau translucide dans l'un des lagons les plus réputés des Australes.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["île-haute", "lagon", "motu"],
+              title: "Motu Vaiamanu dans le lagon de Raivavae",
+              summary: "Motu et eaux claires du lagon de Raivavae.",
               duration: "Demi-journée",
               departure: "Depuis le village de Raivavae",
               price: 0,
@@ -3370,12 +4194,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚤 Pirogue / Vélo",
               lat: -23.865,
-              lng: -147.65
+              lng: -147.65,
+              importance: 4
             },
             {
-              theme: "monument",
-              title: "Tiki & sites archéologiques de Raivavae",
-              summary: "Sculptures en pierre et vestiges anciens témoignant de la culture passée de l'île.",
+              theme: "culture",
+              subtheme: "monument",
+              tags: ["île-haute", "patrimoine"],
+              title: "Sites archéologiques et tiki de Raivavae",
+              summary: "Sculptures et vestiges en pierre sur l'île de Raivavae.",
               duration: "1h à 1h30",
               departure: "Depuis le tour de l'île",
               price: 0,
@@ -3386,12 +4213,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚲 Vélo / À pied",
               lat: -23.868,
-              lng: -147.668
+              lng: -147.668,
+              importance: 3
             },
             {
-              theme: "activite",
-              title: "Balade en pirogue sur le lagon turquoise de Raivavae",
-              summary: "Navigation douce au fil des nuances de bleu et de vert du lagon.",
+              theme: "mer",
+              subtheme: "bateau",
+              tags: ["île-haute", "lagon"],
+              title: "Balade en pirogue sur le lagon de Raivavae",
+              summary: "Sortie en pirogue sur le lagon de Raivavae.",
               duration: "2h à Demi-journée",
               departure: "Depuis le rivage de Raivavae",
               price: 60,
@@ -3402,7 +4232,8 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~60 € (~7 200 F CFP)/p",
               transport: "🚤 Pirogue / Bateau",
               lat: -23.8645,
-              lng: -147.6685
+              lng: -147.6685,
+              importance: 4
             }
           ]
         },
@@ -3414,9 +4245,11 @@ const POLYNESIE_FRANCAISE_DATA = {
           zoom: 12,
           activities: [
             {
-              theme: "parc",
-              title: "Forêt & habitat du Lori de Rimatara (petit oiseau endémique)",
-              summary: "Île verdoyante abritant le lori de Rimatara, petit oiseau coloré protégé.",
+              theme: "nature",
+              subtheme: "faune",
+              tags: ["île-haute", "faune"],
+              title: "Sentiers et habitat du Lori de Rimatara",
+              summary: "Promenade sur l'île de Rimatara où vit le lori endémique de Rimatara.",
               duration: "1h30 à 2h",
               departure: "Depuis Amaru / Anapoto",
               price: 0,
@@ -3427,12 +4260,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚲 Vélo / À pied",
               lat: -22.65,
-              lng: -152.8
+              lng: -152.8,
+              importance: 4
             },
             {
-              theme: "point-de-vue",
-              title: "Tour de l'île circulaire de Rimatara & plages",
-              summary: "Boucle paisible à vélo à travers villages, champs et littoraux tranquilles.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["île-haute"],
+              title: "Tour de l'île de Rimatara à vélo",
+              summary: "Boucle à vélo autour de l'île de Rimatara et de ses littoraux.",
               duration: "1h30 à 2h",
               departure: "Depuis Amaru",
               price: 0,
@@ -3443,12 +4279,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚲 Vélo",
               lat: -22.645,
-              lng: -152.805
+              lng: -152.805,
+              importance: 2
             },
             {
-              theme: "activite",
-              title: "Découverte naturelle & balade à Rimatara",
-              summary: "Exploration douce d'une île intime et préservée à l'ouest des Australes.",
+              theme: "aventure",
+              subtheme: "excursion",
+              tags: ["île-haute"],
+              title: "Découverte de l'île de Rimatara",
+              summary: "Balade accompagnée sur l'île de Rimatara dans les Australes.",
               duration: "2h à 3h",
               departure: "Depuis les villages de Rimatara",
               price: 40,
@@ -3459,7 +4298,8 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~40 € (~4 800 F CFP)/p",
               transport: "🚲 Vélo / Bateau",
               lat: -22.655,
-              lng: -152.795
+              lng: -152.795,
+              importance: 3
             }
           ]
         },
@@ -3471,9 +4311,11 @@ const POLYNESIE_FRANCAISE_DATA = {
           zoom: 12,
           activities: [
             {
-              theme: "rando",
-              title: "Sentiers de crête & baies escarpées de Rapa Iti",
-              summary: "Randonnées sauvages et ventées sur une île australe très isolée au relief accidenté.",
+              theme: "aventure",
+              subtheme: "rando",
+              tags: ["île-haute", "randonnée"],
+              title: "Sentiers de crête de Rapa Iti",
+              summary: "Randonnées sur les crêtes de l'île de Rapa dans les Australes.",
               duration: "3h à 5h",
               departure: "Depuis Ahurei",
               price: 0,
@@ -3484,12 +4326,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🥾 À pied",
               lat: -27.6,
-              lng: -144.3333
+              lng: -144.3333,
+              importance: 4
             },
             {
-              theme: "monument",
-              title: "Pā (anciennes forteresses fortifiées sur les hauteurs de Rapa)",
-              summary: "Vestiges de fortifications perchées sur les crêtes témoignant de l'organisation défensive locale.",
+              theme: "culture",
+              subtheme: "monument",
+              tags: ["île-haute"],
+              title: "Forteresses Pā sur les hauteurs de Rapa",
+              summary: "Vestiges de fortifications perchées sur les hauteurs de Rapa.",
               duration: "2h à 3h",
               departure: "Depuis Ahurei",
               price: 0,
@@ -3500,12 +4345,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🥾 À pied",
               lat: -27.595,
-              lng: -144.34
+              lng: -144.34,
+              importance: 4
             },
             {
-              theme: "point-de-vue",
-              title: "Baie d'Ahurei & paysages australes de Rapa",
-              summary: "Panorama saisissant sur la baie abritée et les pentes verdoyantes de Rapa.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["île-haute"],
+              title: "Baie d'Ahurei à Rapa",
+              summary: "Vue sur la baie d'Ahurei et les pentes de l'île de Rapa.",
               duration: "1h à 2h",
               departure: "Depuis Ahurei",
               price: 0,
@@ -3516,7 +4364,8 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🥾 À pied / Bateau",
               lat: -27.615,
-              lng: -144.335
+              lng: -144.335,
+              importance: 3
             }
           ]
         },
@@ -3528,9 +4377,11 @@ const POLYNESIE_FRANCAISE_DATA = {
           zoom: 12,
           activities: [
             {
-              theme: "point-de-vue",
-              title: "Atoll occidental des Australes aux Îles Maria (Nororotu)",
-              summary: "Groupe de quatre motu formant un atoll isolé à l'ouest de l'archipel des Australes.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["atoll", "motu"],
+              title: "Atoll des Îles Maria",
+              summary: "Atoll formé de quatre motu à l'ouest de l'archipel des Australes.",
               duration: "1h30",
               departure: "Depuis Rimatara / Îles Sous-le-Vent",
               price: 0,
@@ -3541,12 +4392,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "⛵ Bateau / Avion",
               lat: -21.8,
-              lng: -154.7
+              lng: -154.7,
+              importance: 3
             },
             {
-              theme: "parc",
-              title: "Motu coralliens & plages isolées des Îles Maria",
-              summary: "Environnement maritime sauvage et paisible loin des lieux fréquentés.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["atoll", "motu"],
+              title: "Motu et plages des Îles Maria",
+              summary: "Motu coralliens et plages des Îles Maria.",
               duration: "1h30 à 2h",
               departure: "Depuis le mouillage des Îles Maria",
               price: 0,
@@ -3557,7 +4411,8 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "⛵ Bateau",
               lat: -21.802,
-              lng: -154.698
+              lng: -154.698,
+              importance: 2
             }
           ]
         }
@@ -3580,9 +4435,11 @@ const POLYNESIE_FRANCAISE_DATA = {
           zoom: 11,
           activities: [
             {
-              theme: "rando",
-              title: "Ascension du Mont Duff (point culminant de Mangareva)",
-              summary: "Randonnée offrant un panorama grandiose sur le lagon des Gambier et les îles voisines.",
+              theme: "aventure",
+              subtheme: "rando",
+              tags: ["île-haute", "randonnée"],
+              title: "Ascension du Mont Duff à Mangareva",
+              summary: "Randonnée vers le point culminant de Mangareva dominant le lagon des Gambier.",
               duration: "2h30 à 3h30",
               departure: "Depuis Rikitea",
               price: 0,
@@ -3593,12 +4450,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🥾 À pied",
               lat: -23.112,
-              lng: -134.975
+              lng: -134.975,
+              importance: 5
             },
             {
-              theme: "monument",
-              title: "Cathédrale Saint-Michel & vestiges historiques de Rikitea (Mangareva)",
-              summary: "Édifice monumental en pierre volcanique et chaux de corail orné de nacre au cœur de Rikitea.",
+              theme: "culture",
+              subtheme: "monument",
+              tags: ["île-haute", "architecture"],
+              title: "Cathédrale Saint-Michel à Rikitea (Mangareva)",
+              summary: "Cathédrale en pierre volcanique et chaux de corail située à Rikitea sur Mangareva.",
               duration: "1h à 1h30",
               departure: "Depuis le centre de Rikitea",
               price: 0,
@@ -3609,12 +4469,15 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "Gratuit (0 F CFP)",
               transport: "🚶 À pied / Vélo",
               lat: -23.121,
-              lng: -134.968
+              lng: -134.968,
+              importance: 4
             },
             {
-              theme: "lagon",
-              title: "Tour du lagon, motu & fermes perlières des Gambier",
-              summary: "Sortie bateau à travers les eaux cristallines du lagon entre motu, chapelles insulaires et perliculture.",
+              theme: "mer",
+              subtheme: "lagon",
+              tags: ["île-haute", "lagon", "motu"],
+              title: "Sortie lagon et motu des Gambier",
+              summary: "Excursion bateau dans le lagon des Gambier vers les motu et fermes perlières.",
               duration: "Demi-journée à Journée",
               departure: "Depuis Rikitea",
               price: 75,
@@ -3625,7 +4488,8 @@ const POLYNESIE_FRANCAISE_DATA = {
               priceLabel: "~75 € (~8 900 F CFP)/p",
               transport: "🚤 Bateau",
               lat: -23.1167,
-              lng: -134.9667
+              lng: -134.9667,
+              importance: 4
             }
           ]
         }
