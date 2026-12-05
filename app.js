@@ -18,8 +18,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const buildGoogleMapsUrl = (title, subplaceLabel = "", regionLabel = "", countryLabel = "") => {
     const cleanRegion = String(regionLabel || "")
-      .replace(/^Archipel\s*:\s*\d+\.\s*/i, "")
-      .replace(/^Région\s*:\s*\d+\.\s*/i, "")
+      .replace(/^(Archipel|Région|État|Province|Zone|Département)\s*:\s*\d+\.\s*/i, "")
+      .replace(/^\d+\.\s*/, "")
       .trim();
 
     const parts = [title, subplaceLabel, cleanRegion, countryLabel]
@@ -99,7 +99,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
-  // Correspondance legacy (au cas où d'anciens thèmes plats sont encore dans les données)
   const LEGACY_THEME_MAP = {
     rando: { theme: "aventure", subtheme: "rando" },
     parc: { theme: "nature", subtheme: "parc" },
@@ -276,29 +275,106 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 2. Génération dynamique des sections de destination avec Thèmes + Sous-thèmes dépliables
   const dynamicSectionsMount = document.getElementById("destination-dynamic-sections");
-  const destData =
-    typeof DESTINATION_PAGE_DATA !== "undefined"
-      ? DESTINATION_PAGE_DATA
-      : typeof POLYNESIE_FRANCAISE_DATA !== "undefined"
-        ? POLYNESIE_FRANCAISE_DATA
-        : null;
+  const resolveDestinationData = () => {
+    const raw =
+      typeof DESTINATION_PAGE_DATA !== "undefined"
+        ? DESTINATION_PAGE_DATA
+        : typeof POLYNESIE_FRANCAISE_DATA !== "undefined"
+          ? POLYNESIE_FRANCAISE_DATA
+          : Object.keys(window)
+              .filter((k) => /_DATA$/.test(k) && k !== "VISITOR_REGIONS_DATA")
+              .map((k) => window[k])
+              .find(
+                (obj) =>
+                  obj &&
+                  typeof obj === "object" &&
+                  (obj.archipels || obj.regions || obj.states || obj.provinces || obj.zones || obj.departements)
+              ) || null;
 
-  const pageLabels =
-    typeof DESTINATION_PAGE_DATA !== "undefined" && DESTINATION_PAGE_DATA.labels
-      ? DESTINATION_PAGE_DATA.labels
-      : {};
+    if (!raw) return null;
 
-  const GROUP_LABEL = pageLabels.group || "Archipel";
+    const groups =
+      raw.archipels ||
+      raw.regions ||
+      raw.states ||
+      raw.provinces ||
+      raw.zones ||
+      raw.departments ||
+      raw.departements ||
+      [];
+
+    const normalizedGroups = Array.isArray(groups)
+      ? groups.map((grp, gIdx) => {
+          const items =
+            grp.islands ||
+            grp.subplaces ||
+            grp.cities ||
+            grp.villes ||
+            grp.places ||
+            grp.areas ||
+            grp.departments ||
+            grp.departements ||
+            grp.zones ||
+            [];
+
+          const normalizedItems =
+            Array.isArray(items) && items.length > 0
+              ? items.map((it, iIdx) => ({
+                  ...it,
+                  id: it.id || `${grp.id || `grp_${gIdx}`}_sub_${iIdx}`,
+                  label: it.label || it.name || it.title || `Sous-zone ${iIdx + 1}`,
+                  activities: Array.isArray(it.activities) ? it.activities : []
+                }))
+              : Array.isArray(grp.activities) && grp.activities.length > 0
+                ? [
+                    {
+                      id: `${grp.id || `grp_${gIdx}`}_main`,
+                      label: grp.label || grp.title || grp.name || "Général",
+                      lat: grp.lat,
+                      lng: grp.lng,
+                      zoom: grp.zoom,
+                      activities: grp.activities
+                    }
+                  ]
+                : [];
+
+          return {
+            ...grp,
+            id: grp.id || `group_${gIdx}`,
+            title: grp.title || grp.label || grp.name || `Zone ${gIdx + 1}`,
+            islands: normalizedItems
+          };
+        })
+      : [];
+
+    return {
+      ...raw,
+      archipels: normalizedGroups
+    };
+  };
+
+  const destData = resolveDestinationData();
+
+  const pageLabels = destData && destData.labels ? destData.labels : {};
+
+  const GROUP_LABEL = pageLabels.group || "Région / Zone";
   const GROUP_LABEL_LOWER = GROUP_LABEL.toLowerCase();
-  const ITEM_LABEL = pageLabels.item || "Île";
+  const ITEM_LABEL = pageLabels.item || "Sous-zone / Ville";
   const ITEM_LABEL_LOWER = ITEM_LABEL.toLowerCase();
-  const ALL_ITEMS_LABEL = pageLabels.allItems || `Toutes les ${ITEM_LABEL_LOWER}s`;
+  const ALL_ITEMS_LABEL = pageLabels.allItems || "Toutes les sous-zones";
+
+  const getActivityImportance = (el) => {
+    const raw = Number(el?.getAttribute("data-importance"));
+    if (Number.isNaN(raw)) return 3;
+    return Math.max(1, Math.min(5, raw));
+  };
 
   const renderActivityCardHtml = (act, tax) => {
     const summaryText = act.summary || act.description || "";
     const durationText = act.duration || "";
     const departureText = act.departure || "";
     const transportText = act.transport || "";
+    const importanceVal = Math.max(1, Math.min(5, Number(act.importance ?? act.priority) || 3));
     const priceText =
       act.priceLabel || (Number(act.price) === 0 ? "Gratuit" : `~${act.price} €/p`);
     const tagsAttr = tax.tags.join(",");
@@ -313,6 +389,7 @@ document.addEventListener("DOMContentLoaded", () => {
         data-theme="${escapeAttr(tax.theme)}"
         data-subtheme="${escapeAttr(tax.subtheme)}"
         data-tags="${escapeAttr(tagsAttr)}"
+        data-importance="${escapeAttr(importanceVal)}"
         data-lat="${escapeAttr(act.lat)}"
         data-lng="${escapeAttr(act.lng)}"
         data-price="${escapeAttr(act.price ?? 0)}"
@@ -425,7 +502,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             return `
               <div class="subplace-group" data-subplace="${escapeAttr(isl.id)}" data-subplace-label="${escapeAttr(isl.label)}"${typeof isl.lat === "number" ? ` data-lat="${isl.lat}"` : ""}${typeof isl.lng === "number" ? ` data-lng="${isl.lng}"` : ""}${typeof isl.zoom === "number" ? ` data-zoom="${isl.zoom}"` : ""}>
-                <h4 class="subplace-heading">🏝️ ${escapeAttr(isl.label)}</h4>
+                <h4 class="subplace-heading">${escapeAttr(isl.icon || pageLabels.itemIcon || "📍")} ${escapeAttr(isl.label)}</h4>
                 ${themesHtml}
               </div>
             `;
@@ -583,6 +660,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   };
 
+  const INTERACTIVE_ITEM_SELECTOR =
+    ".delete-custom-poi-btn, .verify-poi-btn, .report-activity-btn, .star-rate-btn, .google-maps-link-btn, .comment-activity-btn, .activity-comments-section";
+
   if (checkboxes.length > 0) {
     let saved = null;
     try {
@@ -610,11 +690,7 @@ document.addEventListener("DOMContentLoaded", () => {
       });
 
       item.addEventListener("click", (e) => {
-        if (
-          e.target.closest(
-            ".delete-custom-poi-btn, .verify-poi-btn, .report-activity-btn, .star-rate-btn, .google-maps-link-btn"
-          )
-        ) {
+        if (e.target.closest(INTERACTIVE_ITEM_SELECTOR)) {
           return;
         }
         e.preventDefault();
@@ -719,6 +795,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let countryBounds = null;
   let defaultCenter = [23.6345, -102.5528];
   let defaultZoom = 5;
+  let isSyncingFromZoom = false;
 
   const refreshMapSize = (delay = 80) => {
     if (!map) return;
@@ -726,6 +803,16 @@ document.addEventListener("DOMContentLoaded", () => {
       if (map) map.invalidateSize();
     }, delay);
   };
+
+  let isPanelMinimized = false;
+  let showMapInPanel = true;
+  let activeState = "all";
+  let activeSubplace = "all";
+  let activeBudget = "all";
+  let selectedThemes = new Set();
+  let selectedSubthemes = new Set();
+  let showPriceInPanel = false;
+  let showFiltersInPanel = false;
 
   if (realMapEl && typeof L !== "undefined") {
     const isPolynesiePage =
@@ -741,8 +828,9 @@ document.addEventListener("DOMContentLoaded", () => {
       scrollWheelZoom: false,
       tap: true
     }).setView(defaultCenter, defaultZoom);
-window.map = map;
-window.destinationMap = map;
+    window.map = map;
+    window.destinationMap = map;
+
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       attribution: "&copy; OpenStreetMap",
       maxZoom: 18
@@ -773,18 +861,15 @@ window.destinationMap = map;
       map.setView(defaultCenter, defaultZoom);
     }
 
+    map.on("zoomend", () => {
+      if (isSyncingFromZoom || activeState === "all") return;
+      isSyncingFromZoom = true;
+      syncMapWithFilters({ fromZoom: true });
+      isSyncingFromZoom = false;
+    });
+
     refreshMapSize(120);
   }
-
-  let isPanelMinimized = false;
-  let showMapInPanel = true;
-  let activeState = "all";
-  let activeSubplace = "all";
-  let activeBudget = "all";
-  let selectedThemes = new Set();
-  let selectedSubthemes = new Set();
-  let showPriceInPanel = false;
-  let showFiltersInPanel = false;
 
   if (stickyTopPanelEl && !stickyTopPanelEl.querySelector(".panel-shortcuts-bar")) {
     const mapBoxShortcutEl =
@@ -1041,7 +1126,12 @@ window.destinationMap = map;
     headerBar.appendChild(toggleBtn);
   }
 
-  const getSubplaceId = (el) => el.getAttribute("data-subplace") || el.getAttribute("data-island") || "";
+  const getSubplaceId = (el) =>
+    el.getAttribute("data-subplace") ||
+    el.getAttribute("data-island") ||
+    el.getAttribute("data-city") ||
+    el.getAttribute("data-zone") ||
+    "";
 
   const matchesSubplace = (itemSubplaceId) => {
     if (activeSubplace === "all") return true;
@@ -1191,7 +1281,8 @@ window.destinationMap = map;
     hideEmptySubthemes();
   };
 
-  syncMapWithFilters = () => {
+  syncMapWithFilters = (options = {}) => {
+    const { fromZoom = false } = options;
     if (!map || typeof L === "undefined") return;
 
     stateMarkersLayer.clearLayers();
@@ -1234,10 +1325,12 @@ window.destinationMap = map;
         mapLabelEl.textContent = `Lieu : Vue d'ensemble (clique sur un(e) ${GROUP_LABEL_LOWER} ou un point)`;
       }
 
-      if (countryBounds && countryBounds.isValid()) {
-        map.fitBounds(countryBounds, { padding: [20, 20], maxZoom: 6 });
-      } else {
-        map.setView(defaultCenter, defaultZoom);
+      if (!fromZoom) {
+        if (countryBounds && countryBounds.isValid()) {
+          map.fitBounds(countryBounds, { padding: [20, 20], maxZoom: 6 });
+        } else {
+          map.setView(defaultCenter, defaultZoom);
+        }
       }
 
       refreshMapSize(60);
@@ -1273,10 +1366,47 @@ window.destinationMap = map;
       selectedSection.querySelector("h3")?.textContent?.trim() ||
       activeState;
 
+    const currentZoom = map.getZoom() || defaultZoom;
+    const minImportanceForZoom =
+      currentZoom <= 7 ? 4 : currentZoom <= 10 ? 3 : currentZoom <= 11 ? 2 : 1;
+
+    const visibleActivitiesAll = Array.from(
+      selectedSection.querySelectorAll(".activity-item[data-price][data-lat][data-lng]")
+    ).filter((item) => !item.hidden);
+
+    const hasActiveUserFilter =
+      activeBudget !== "all" || selectedThemes.size > 0 || selectedSubthemes.size > 0;
+    const isZoomedIn = currentZoom >= 12 || activeSubplace !== "all";
+    const shouldFilterByZoomAndImportance =
+      !isZoomedIn && !hasActiveUserFilter && visibleActivitiesAll.length > 8;
+
+    let visibleActivities = visibleActivitiesAll;
+
+    if (shouldFilterByZoomAndImportance) {
+      const filteredByImp = visibleActivitiesAll.filter((item) => {
+        const isChecked = Boolean(item.querySelector("input[type='checkbox']")?.checked);
+        const isPreview = item.classList.contains("is-preview") && !isChecked;
+        if (isChecked || isPreview) return true;
+        return getActivityImportance(item) >= minImportanceForZoom;
+      });
+
+      const minQuota = Math.min(5, visibleActivitiesAll.length);
+      if (filteredByImp.length >= minQuota) {
+        visibleActivities = filteredByImp;
+      } else {
+        visibleActivities = [...visibleActivitiesAll]
+          .sort((a, b) => getActivityImportance(b) - getActivityImportance(a))
+          .slice(0, minQuota);
+      }
+    }
+
     if (mapLabelEl) {
+      const zoomHint = shouldFilterByZoomAndImportance
+        ? ` · Priorité ≥ ${minImportanceForZoom}/5 (${visibleActivities.length}/${visibleActivitiesAll.length})`
+        : "";
       mapLabelEl.textContent = activeSubplaceLabel
-        ? `Lieu : ${secLabel} — ${activeSubplaceLabel}`
-        : `Lieu : ${secLabel} — ${ALL_ITEMS_LABEL}`;
+        ? `Lieu : ${secLabel} — ${activeSubplaceLabel}${zoomHint}`
+        : `Lieu : ${secLabel} — ${ALL_ITEMS_LABEL}${zoomHint}`;
     }
 
     const allCoordsToFit = [];
@@ -1319,10 +1449,6 @@ window.destinationMap = map;
       });
     });
 
-    const visibleActivities = Array.from(
-      selectedSection.querySelectorAll(".activity-item[data-price][data-lat][data-lng]")
-    ).filter((item) => !item.hidden);
-
     const actCoords = [];
     let hasFocusedPreview = false;
 
@@ -1336,6 +1462,7 @@ window.destinationMap = map;
       const subtheme = item.getAttribute("data-subtheme") || "";
       const theme = item.getAttribute("data-theme") || "aventure";
       const icon = themeIcons[subtheme] || themeIcons[theme] || "📍";
+      const imp = getActivityImportance(item);
       const isChecked = Boolean(item.querySelector("input[type='checkbox']")?.checked);
       const isPreview = item.classList.contains("is-preview") && !isChecked;
 
@@ -1345,14 +1472,18 @@ window.destinationMap = map;
       allCoordsToFit.push([lat, lng]);
 
       const stateClass = isChecked ? "is-done" : isPreview ? "is-preview" : "";
+      const pinSize = imp >= 4 ? 34 : imp <= 2 ? 26 : 30;
       const divIcon = L.divIcon({
         className: "",
-        html: `<div class="theme-pin-marker ${stateClass}">${icon}</div>`,
-        iconSize: [30, 30],
-        iconAnchor: [15, 15]
+        html: `<div class="theme-pin-marker ${stateClass}" style="width:${pinSize}px;height:${pinSize}px;">${icon}</div>`,
+        iconSize: [pinSize, pinSize],
+        iconAnchor: [pinSize / 2, pinSize / 2]
       });
 
-      const marker = L.marker([lat, lng], { icon: divIcon })
+      const marker = L.marker([lat, lng], {
+        icon: divIcon,
+        zIndexOffset: imp * 200 + (isPreview ? 1000 : 0)
+      })
         .bindTooltip(`${icon} ${title}${priceTag ? ` (${priceTag})` : ""}`, { direction: "top" })
         .addTo(activityMarkersLayer);
 
@@ -1365,45 +1496,42 @@ window.destinationMap = map;
       });
     });
 
-    if (hasFocusedPreview) {
-      refreshMapSize(60);
-      return;
-    }
+    if (!fromZoom && !hasFocusedPreview) {
+      if (activeSubplace !== "all" && activeSubplaceEl) {
+        const subLat = Number(activeSubplaceEl.getAttribute("data-lat"));
+        const subLng = Number(activeSubplaceEl.getAttribute("data-lng"));
+        const subZoom = Number(activeSubplaceEl.getAttribute("data-zoom")) || 11;
 
-    if (activeSubplace !== "all" && activeSubplaceEl) {
-      const subLat = Number(activeSubplaceEl.getAttribute("data-lat"));
-      const subLng = Number(activeSubplaceEl.getAttribute("data-lng"));
-      const subZoom = Number(activeSubplaceEl.getAttribute("data-zoom")) || 11;
+        if (actCoords.length > 1) {
+          map.fitBounds(L.latLngBounds(actCoords), { padding: [24, 24], maxZoom: 13 });
+        } else if (actCoords.length === 1) {
+          map.setView(actCoords[0], subZoom);
+        } else if (!Number.isNaN(subLat) && !Number.isNaN(subLng)) {
+          L.circleMarker([subLat, subLng], {
+            radius: 8,
+            fillColor: "#0f766e",
+            color: "#ffffff",
+            weight: 2,
+            opacity: 1,
+            fillOpacity: 0.95
+          })
+            .bindTooltip(`${activeSubplaceLabel || activeSubplace}`, { direction: "top" })
+            .addTo(activityMarkersLayer);
 
-      if (actCoords.length > 1) {
-        map.fitBounds(L.latLngBounds(actCoords), { padding: [24, 24], maxZoom: 13 });
-      } else if (actCoords.length === 1) {
-        map.setView(actCoords[0], subZoom);
-      } else if (!Number.isNaN(subLat) && !Number.isNaN(subLng)) {
-        L.circleMarker([subLat, subLng], {
-          radius: 8,
-          fillColor: "#0f766e",
-          color: "#ffffff",
-          weight: 2,
-          opacity: 1,
-          fillOpacity: 0.95
-        })
-          .bindTooltip(`${activeSubplaceLabel || activeSubplace}`, { direction: "top" })
-          .addTo(activityMarkersLayer);
-
-        map.setView([subLat, subLng], subZoom);
-      }
-    } else if (allCoordsToFit.length > 1) {
-      map.fitBounds(L.latLngBounds(allCoordsToFit), { padding: [24, 24], maxZoom: 10 });
-    } else if (allCoordsToFit.length === 1) {
-      const secZoom = Number(selectedSection.getAttribute("data-zoom")) || 8;
-      map.setView(allCoordsToFit[0], secZoom);
-    } else {
-      const secLat = Number(selectedSection.getAttribute("data-lat"));
-      const secLng = Number(selectedSection.getAttribute("data-lng"));
-      const secZoom = Number(selectedSection.getAttribute("data-zoom")) || 8;
-      if (!Number.isNaN(secLat) && !Number.isNaN(secLng)) {
-        map.setView([secLat, secLng], secZoom);
+          map.setView([subLat, subLng], subZoom);
+        }
+      } else if (allCoordsToFit.length > 1) {
+        map.fitBounds(L.latLngBounds(allCoordsToFit), { padding: [24, 24], maxZoom: 10 });
+      } else if (allCoordsToFit.length === 1) {
+        const secZoom = Number(selectedSection.getAttribute("data-zoom")) || 8;
+        map.setView(allCoordsToFit[0], secZoom);
+      } else {
+        const secLat = Number(selectedSection.getAttribute("data-lat"));
+        const secLng = Number(selectedSection.getAttribute("data-lng"));
+        const secZoom = Number(selectedSection.getAttribute("data-zoom")) || 8;
+        if (!Number.isNaN(secLat) && !Number.isNaN(secLng)) {
+          map.setView([secLat, secLng], secZoom);
+        }
       }
     }
 
@@ -2186,8 +2314,7 @@ window.destinationMap = map;
         };
 
         Object.entries(VISITOR_REGIONS_DATA).forEach(([countryName, entry]) => {
-          if (!entry) return;
-          const isReady = hasReadySheet(entry);
+          if (!hasReadySheet(entry)) return;
           const flag = entry.flag || "🏳️";
           const continent = entry.continent || "";
           const subcontinent = entry.subcontinent || "";
@@ -2198,14 +2325,25 @@ window.destinationMap = map;
             priority: 100,
             title: countryName,
             icon: flag,
-            meta: [subcontinent, continent, !isReady ? "Checklist" : ""].filter(Boolean).join(" · "),
+            meta: [subcontinent, continent].filter(Boolean).join(" · "),
             country: countryName,
-            ready: isReady,
+            ready: true,
             raw: entry
           });
 
           const subList =
-            entry.regions || entry.places || entry.states || entry.islands || entry.items || [];
+            entry.regions ||
+            entry.places ||
+            entry.states ||
+            entry.provinces ||
+            entry.departments ||
+            entry.departements ||
+            entry.cities ||
+            entry.villes ||
+            entry.islands ||
+            entry.zones ||
+            entry.items ||
+            [];
 
           if (Array.isArray(subList)) {
             subList.forEach((subItem) => {
@@ -2224,19 +2362,14 @@ window.destinationMap = map;
                 icon: flag,
                 meta: [countryName, subcontinent].filter(Boolean).join(" · "),
                 country: countryName,
-                ready: isReady,
+                ready: true,
                 raw: subItem
               });
             });
           }
         });
 
-        const loadedDestData =
-          typeof DESTINATION_PAGE_DATA !== "undefined"
-            ? DESTINATION_PAGE_DATA
-            : typeof POLYNESIE_FRANCAISE_DATA !== "undefined"
-              ? POLYNESIE_FRANCAISE_DATA
-              : null;
+        const loadedDestData = resolveDestinationData();
 
         if (loadedDestData && Array.isArray(loadedDestData.archipels)) {
           const destCountryName =
@@ -2246,8 +2379,10 @@ window.destinationMap = map;
             "Destination";
 
           const destEntry = VISITOR_REGIONS_DATA[destCountryName] || {};
+          if (!hasReadySheet(destEntry)) {
+            return entries;
+          }
           const destFlag = destEntry.flag || "🗺️";
-          const destReady = Boolean(destEntry.ready);
 
           loadedDestData.archipels.forEach((arch) => {
             const archTitle = arch.title || arch.name || "";
@@ -2261,7 +2396,7 @@ window.destinationMap = map;
                 icon: destFlag,
                 meta: destCountryName,
                 country: destCountryName,
-                ready: destReady,
+                ready: true,
                 targetSectionId: arch.id || ""
               });
             }
@@ -2278,7 +2413,7 @@ window.destinationMap = map;
                   icon: "🏝️",
                   meta: [archTitle, destCountryName].filter(Boolean).join(" · "),
                   country: destCountryName,
-                  ready: destReady,
+                  ready: true,
                   targetSectionId: arch.id || "",
                   targetSubplaceId: isl.id || ""
                 });
@@ -2299,7 +2434,7 @@ window.destinationMap = map;
                   meta: [islLabel, destCountryName, tax.subthemeLabel].filter(Boolean).join(" · "),
                   extraSearch: `${tax.theme} ${tax.subtheme} ${tax.tags.join(" ")} ${act.summary || ""} ${act.description || ""} ${act.transport || ""}`,
                   country: destCountryName,
-                  ready: destReady,
+                  ready: true,
                   targetSectionId: arch.id || "",
                   targetSubplaceId: isl.id || ""
                 });
@@ -2568,7 +2703,7 @@ window.destinationMap = map;
         scrollWheelZoom: false,
         tap: true
       }).setView([20, 0], 2);
-window.visitorWorldMap = etToiMap;
+      window.visitorWorldMap = etToiMap;
 
       L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
         attribution: "&copy; OpenStreetMap",
@@ -3181,6 +3316,8 @@ window.visitorWorldMap = etToiMap;
     setTimeout(() => reportMessageInput?.focus(), 50);
   };
 
+  let attachActivityComments = () => {};
+
   document.querySelectorAll(".activity-item:not(.is-user-added)").forEach((item, idx) => {
     const contentEl = item.querySelector(".activity-content");
     const titleEl = item.querySelector(".activity-title");
@@ -3214,7 +3351,7 @@ window.visitorWorldMap = etToiMap;
       "";
     const countryLabel =
       document.body.getAttribute("data-place-name") ||
-      (typeof DESTINATION_PAGE_DATA !== "undefined" ? DESTINATION_PAGE_DATA.country : "") ||
+      (destData ? destData.country : "") ||
       "";
 
     const mapsBtn = document.createElement("a");
@@ -3539,6 +3676,317 @@ window.visitorWorldMap = etToiMap;
     onLocalUpdate: () => {
       updateCountrySummaryPercentage();
     }
+  });
+
+  // --- 10. Pop-up commentaires par activité ---
+  const COMMENTS_API_URL = "";
+  const commentsStorageKey = "activity_comments_v1_" + window.location.pathname;
+  const commentAuthorStorageKey = "activity_comment_author_v1";
+
+  let commentsByActivity = {};
+  try {
+    commentsByActivity = JSON.parse(localStorage.getItem(commentsStorageKey) || "{}");
+    if (!commentsByActivity || typeof commentsByActivity !== "object" || Array.isArray(commentsByActivity)) {
+      commentsByActivity = {};
+    }
+  } catch (_) {
+    commentsByActivity = {};
+  }
+
+  let savedAuthorName = "";
+  try {
+    savedAuthorName = localStorage.getItem(commentAuthorStorageKey) || "";
+  } catch (_) {}
+
+  const persistComments = () => {
+    try {
+      localStorage.setItem(commentsStorageKey, JSON.stringify(commentsByActivity));
+    } catch (_) {}
+  };
+
+  const formatCommentDate = (isoString) => {
+    const d = isoString ? new Date(isoString) : new Date();
+    if (Number.isNaN(d.getTime())) return "";
+    return d.toLocaleDateString("fr-FR", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric"
+    });
+  };
+
+  const sendCommentToServer = async ({ activityKey, comment }) => {
+    if (!COMMENTS_API_URL) return null;
+    try {
+      const res = await fetch(COMMENTS_API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          page: window.location.pathname,
+          activityKey,
+          comment
+        })
+      });
+      if (!res.ok) return null;
+      return await res.json();
+    } catch (_) {
+      return null;
+    }
+  };
+
+  let commentModalBackdrop = document.getElementById("activity-comment-modal-backdrop");
+  if (!commentModalBackdrop) {
+    commentModalBackdrop = document.createElement("div");
+    commentModalBackdrop.id = "activity-comment-modal-backdrop";
+    commentModalBackdrop.className = "region-modal-backdrop";
+    commentModalBackdrop.hidden = true;
+    commentModalBackdrop.innerHTML = `
+      <div class="region-modal-card comment-modal-card" role="dialog" aria-modal="true" aria-labelledby="comment-modal-title">
+        <div class="region-modal-header">
+          <div>
+            <h3 id="comment-modal-title">💬 Commentaires</h3>
+            <p class="region-panel-sub" id="comment-modal-activity-title">—</p>
+          </div>
+          <button type="button" class="region-close-btn" id="comment-modal-close" aria-label="Fermer">✕</button>
+        </div>
+
+        <div id="comment-modal-list-view" class="comment-list-view">
+          <div id="comment-modal-list" class="comment-list-container"></div>
+          <div class="comment-list-footer">
+            <button type="button" class="poi-submit-btn comment-add-trigger-btn" id="comment-open-form-btn">
+              + Ajouter un commentaire
+            </button>
+          </div>
+        </div>
+
+        <form id="comment-modal-form-view" class="poi-form comment-form-view" hidden>
+          <button type="button" class="back-continents-btn comment-back-list-btn" id="comment-back-to-list-btn">
+            ← Retour aux commentaires
+          </button>
+          <label class="poi-field">
+            <span>Ton prénom / pseudo (optionnel)</span>
+            <input
+              type="text"
+              id="comment-modal-author"
+              maxlength="40"
+              placeholder="Voyageur"
+            >
+          </label>
+          <label class="poi-field">
+            <span>Ton commentaire *</span>
+            <textarea
+              id="comment-modal-text"
+              rows="3"
+              maxlength="600"
+              required
+              placeholder="Partage un conseil, une heure d'arrivée, un bon plan..."
+            ></textarea>
+          </label>
+          <p class="comment-modal-feedback" id="comment-modal-feedback" hidden></p>
+          <div class="poi-actions">
+            <button type="submit" class="poi-submit-btn" id="comment-modal-submit">Publier</button>
+          </div>
+        </form>
+      </div>
+    `;
+    document.body.appendChild(commentModalBackdrop);
+  }
+
+  const commentModalActivityEl = document.getElementById("comment-modal-activity-title");
+  const commentModalListView = document.getElementById("comment-modal-list-view");
+  const commentModalListEl = document.getElementById("comment-modal-list");
+  const commentOpenFormBtn = document.getElementById("comment-open-form-btn");
+  const commentFormView = document.getElementById("comment-modal-form-view");
+  const commentBackToListBtn = document.getElementById("comment-back-to-list-btn");
+  const commentAuthorInput = document.getElementById("comment-modal-author");
+  const commentTextInput = document.getElementById("comment-modal-text");
+  const commentFeedbackEl = document.getElementById("comment-modal-feedback");
+
+  let activeCommentContext = null;
+  const commentButtonUpdaters = new Map();
+
+  const switchCommentModalView = (viewName) => {
+    const showForm = viewName === "form";
+    if (commentModalListView) commentModalListView.hidden = showForm;
+    if (commentFormView) commentFormView.hidden = !showForm;
+    if (commentFeedbackEl) {
+      commentFeedbackEl.hidden = true;
+      commentFeedbackEl.textContent = "";
+    }
+    if (showForm) {
+      if (commentAuthorInput) commentAuthorInput.value = savedAuthorName || "";
+      if (commentTextInput) commentTextInput.value = "";
+      setTimeout(() => commentTextInput?.focus(), 40);
+    }
+  };
+
+  const renderCommentModalList = () => {
+    if (!activeCommentContext || !commentModalListEl) return;
+    const { actKey } = activeCommentContext;
+    const list = commentsByActivity[actKey] || [];
+
+    const updater = commentButtonUpdaters.get(actKey);
+    if (typeof updater === "function") updater();
+
+    if (list.length === 0) {
+      commentModalListEl.innerHTML = `<p class="comment-empty-text">Aucun commentaire présent</p>`;
+      return;
+    }
+
+    commentModalListEl.innerHTML = list
+      .map(
+        (c) => `
+          <div class="comment-entry-card" data-comment-id="${escapeAttr(c.id)}">
+            <div class="comment-entry-header">
+              <strong>${escapeAttr(c.author || "Voyageur")}</strong>
+              <span>${escapeAttr(formatCommentDate(c.createdAt))}</span>
+              <button
+                type="button"
+                class="activity-comment-delete-btn"
+                data-delete-comment="${escapeAttr(c.id)}"
+                title="Supprimer ce commentaire"
+                aria-label="Supprimer ce commentaire"
+              >✕</button>
+            </div>
+            <p class="comment-entry-text">${escapeAttr(c.text)}</p>
+          </div>
+        `
+      )
+      .join("");
+
+    commentModalListEl.querySelectorAll("[data-delete-comment]").forEach((delBtn) => {
+      delBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const cid = delBtn.getAttribute("data-delete-comment");
+        commentsByActivity[actKey] = (commentsByActivity[actKey] || []).filter((c) => c.id !== cid);
+        persistComments();
+        renderCommentModalList();
+      });
+    });
+  };
+
+  const openCommentModal = (actKey, activityTitle) => {
+    activeCommentContext = { actKey, activityTitle };
+    if (commentModalActivityEl) {
+      commentModalActivityEl.textContent = activityTitle || "Activité";
+    }
+    switchCommentModalView("list");
+    renderCommentModalList();
+
+    commentModalBackdrop.hidden = false;
+    commentModalBackdrop.classList.add("is-open");
+    document.body.classList.add("modal-open");
+  };
+
+  const closeCommentModal = () => {
+    commentModalBackdrop.hidden = true;
+    commentModalBackdrop.classList.remove("is-open");
+    document.body.classList.remove("modal-open");
+    activeCommentContext = null;
+  };
+
+  document.getElementById("comment-modal-close")?.addEventListener("click", closeCommentModal);
+  commentModalBackdrop.addEventListener("click", (e) => {
+    if (e.target === commentModalBackdrop) closeCommentModal();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && commentModalBackdrop && !commentModalBackdrop.hidden) {
+      closeCommentModal();
+    }
+  });
+
+  commentOpenFormBtn?.addEventListener("click", () => {
+    switchCommentModalView("form");
+  });
+
+  commentBackToListBtn?.addEventListener("click", () => {
+    switchCommentModalView("list");
+  });
+
+  commentFormView?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!activeCommentContext) return;
+
+    const cleanText = commentTextInput?.value?.trim() || "";
+    if (!cleanText) return;
+
+    const cleanAuthor = (commentAuthorInput?.value?.trim() || "Voyageur").slice(0, 40);
+    if (commentAuthorInput?.value?.trim()) {
+      savedAuthorName = commentAuthorInput.value.trim();
+      try {
+        localStorage.setItem(commentAuthorStorageKey, savedAuthorName);
+      } catch (_) {}
+    }
+
+    const newComment = {
+      id: "cmt_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+      author: cleanAuthor,
+      text: cleanText,
+      createdAt: new Date().toISOString()
+    };
+
+    const { actKey } = activeCommentContext;
+    commentsByActivity[actKey] = [...(commentsByActivity[actKey] || []), newComment];
+    persistComments();
+
+    switchCommentModalView("list");
+    renderCommentModalList();
+
+    await sendCommentToServer({ activityKey: actKey, comment: newComment });
+  });
+
+  attachActivityComments = (item, fallbackIdx = 0) => {
+    const titleEl = item.querySelector(".activity-title");
+    if (!titleEl) return;
+
+    const actKey = getActivityRatingKey(item, fallbackIdx);
+    if (!Array.isArray(commentsByActivity[actKey])) {
+      commentsByActivity[actKey] = [];
+    }
+
+    let titleRow = item.querySelector(".activity-title-row");
+    if (!titleRow) {
+      titleRow = document.createElement("div");
+      titleRow.className = "activity-title-row";
+      titleEl.parentNode.insertBefore(titleRow, titleEl);
+      titleRow.appendChild(titleEl);
+    }
+
+    let actionsBox = titleRow.querySelector(".poi-item-actions");
+    if (!actionsBox) {
+      actionsBox = document.createElement("div");
+      actionsBox.className = "poi-item-actions";
+      titleRow.appendChild(actionsBox);
+    }
+
+    let commentBtn = actionsBox.querySelector(".comment-activity-btn");
+    if (!commentBtn) {
+      commentBtn = document.createElement("button");
+      commentBtn.type = "button";
+      commentBtn.className = "comment-activity-btn";
+      commentBtn.title = "Voir ou ajouter des commentaires";
+      actionsBox.appendChild(commentBtn);
+    }
+
+    const syncButtonLabel = () => {
+      const count = (commentsByActivity[actKey] || []).length;
+      commentBtn.textContent = `💬 Commenter (${count})`;
+      commentBtn.classList.toggle("has-comments", count > 0);
+    };
+
+    commentButtonUpdaters.set(actKey, syncButtonLabel);
+    syncButtonLabel();
+
+    commentBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      openCommentModal(actKey, titleEl.textContent.trim());
+    });
+  };
+
+  document.querySelectorAll(".activity-item").forEach((item, idx) => {
+    attachActivityComments(item, idx);
   });
 
   if (map && typeof L !== "undefined" && destinationSections.length > 0) {
@@ -3918,6 +4366,7 @@ window.visitorWorldMap = etToiMap;
       labelEl.setAttribute("data-theme", tax.theme);
       labelEl.setAttribute("data-subtheme", tax.subtheme);
       labelEl.setAttribute("data-tags", tax.tags.join(","));
+      labelEl.setAttribute("data-importance", String(act.importance || 2));
       labelEl.setAttribute("data-lat", String(act.lat));
       labelEl.setAttribute("data-lng", String(act.lng));
       labelEl.setAttribute("data-price", String(act.price));
@@ -4055,11 +4504,7 @@ window.visitorWorldMap = etToiMap;
 
       const box = labelEl.querySelector("input[type='checkbox']");
       labelEl.addEventListener("click", (e) => {
-        if (
-          e.target.closest(
-            ".delete-custom-poi-btn, .verify-poi-btn, .report-activity-btn, .star-rate-btn, .google-maps-link-btn"
-          )
-        ) {
+        if (e.target.closest(INTERACTIVE_ITEM_SELECTOR)) {
           return;
         }
         e.preventDefault();
@@ -4092,6 +4537,7 @@ window.visitorWorldMap = etToiMap;
       if (communityRatings?.attachFiveStars) {
         communityRatings.attachFiveStars(labelEl, customActivities.length);
       }
+      attachActivityComments(labelEl, customActivities.length);
       subthemeItemsBox.appendChild(labelEl);
     };
 
@@ -4117,6 +4563,7 @@ window.visitorWorldMap = etToiMap;
         theme: poiThemeSelect?.value || "aventure",
         subtheme: poiSubthemeSelect?.value || "",
         tags: parsedTags,
+        importance: 2,
         price: Math.max(0, Number(poiPriceInput?.value) || 0),
         duration: poiDurationInput?.value?.trim() || "",
         transport: poiTransportInput?.value?.trim() || "",
@@ -4231,7 +4678,8 @@ window.visitorWorldMap = etToiMap;
     document.body.classList.add("modal-open");
   });
 })();
-  // --- TÉLÉCHARGEMENT HORS LIGNE (PAGE + TUILES CARTE) ---
+
+// --- TÉLÉCHARGEMENT HORS LIGNE (PAGE + TUILES CARTE) ---
 function lon2tile(lon, zoom) {
   return Math.floor(((lon + 180) / 360) * Math.pow(2, zoom));
 }
@@ -4243,15 +4691,17 @@ function lat2tile(lat, zoom) {
       Math.pow(2, zoom)
   );
 }
+
 function buildTransportGuideFromData(data) {
-  if (!data || !Array.isArray(data.regions)) return null;
+  const groups = data && (data.regions || data.archipels || data.states || data.provinces || data.zones);
+  if (!data || !Array.isArray(groups)) return null;
   return {
     countryTitle: `Transports — ${data.country || "Destination"}`,
     subtitle: data.currency ? `Devise de référence : ${data.currency} (${data.symbol || ""})` : "",
     archipelagos: [
       {
         name: data.country || "Régions",
-        islands: data.regions.map((reg) => ({
+        islands: groups.map((reg) => ({
           name: reg.label || reg.id,
           interIsland:
             (reg.routes || [])
@@ -4270,11 +4720,11 @@ function buildTransportGuideFromData(data) {
   };
 }
 
-// Récupère l'URL du fond de carte utilisé sur la page
 function getTileUrlTemplate(mapInstance) {
-  let template = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
+  let template = "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png";
+  if (!mapInstance || typeof mapInstance.eachLayer !== "function") return template;
   mapInstance.eachLayer((layer) => {
-    if (layer && typeof layer.getTileUrl === 'function' && layer._url) {
+    if (layer && typeof layer.getTileUrl === "function" && layer._url) {
       template = layer._url;
     }
   });
@@ -4282,17 +4732,16 @@ function getTileUrlTemplate(mapInstance) {
 }
 
 async function downloadDestinationOffline(btn, mapInstance) {
-  if (!('caches' in window)) {
-    alert('Ton navigateur ne supporte pas le mode hors ligne.');
+  if (!("caches" in window)) {
+    alert("Ton navigateur ne supporte pas le mode hors ligne.");
     return;
   }
 
   btn.disabled = true;
-  btn.textContent = '⏳ Préparation...';
+  btn.textContent = "⏳ Préparation...";
 
   try {
-    // 1. Mise en cache de la page actuelle et de ses scripts/styles
-    const siteCache = await caches.open('carnet-voyage-v1');
+    const siteCache = await caches.open("carnet-voyage-v1");
     const pageAssets = [window.location.href];
 
     document.querySelectorAll('link[rel="stylesheet"], script[src]').forEach((el) => {
@@ -4307,7 +4756,6 @@ async function downloadDestinationOffline(btn, mapInstance) {
       })
     );
 
-    // 2. Calcul des tuiles de la carte à télécharger (autour de la vue actuelle)
     if (mapInstance) {
       const bounds = mapInstance.getBounds();
       const north = bounds.getNorth();
@@ -4316,9 +4764,9 @@ async function downloadDestinationOffline(btn, mapInstance) {
       const west = bounds.getWest();
 
       const minZoom = Math.max(5, Math.floor(mapInstance.getZoom()));
-      const maxZoom = Math.min(14, minZoom + 5); // +5 niveaux de détail (max 14 pour rester léger)
+      const maxZoom = Math.min(14, minZoom + 5);
       const urlTemplate = getTileUrlTemplate(mapInstance);
-      const subdomains = ['a', 'b', 'c'];
+      const subdomains = ["a", "b", "c"];
       const tileUrls = [];
 
       for (let z = minZoom; z <= maxZoom; z++) {
@@ -4331,22 +4779,20 @@ async function downloadDestinationOffline(btn, mapInstance) {
           for (let y = yMin; y <= yMax; y++) {
             const s = subdomains[(x + y) % subdomains.length];
             const tileUrl = urlTemplate
-              .replace('{s}', s)
-              .replace('{z}', z)
-              .replace('{x}', x)
-              .replace('{y}', y)
-              .replace('{r}', '');
+              .replace("{s}", s)
+              .replace("{z}", z)
+              .replace("{x}", x)
+              .replace("{y}", y)
+              .replace("{r}", "");
             tileUrls.push(tileUrl);
           }
         }
       }
 
-      // Sécurité anti-saturation (max ~800 tuiles par téléchargement)
       const limitedTiles = tileUrls.slice(0, 800);
-      const tileCache = await caches.open('carnet-carte-tuiles-v1');
+      const tileCache = await caches.open("carnet-carte-tuiles-v1");
       let done = 0;
 
-      // Téléchargement par lots de 10 pour ne pas bloquer le téléphone
       const batchSize = 10;
       for (let i = 0; i < limitedTiles.length; i += batchSize) {
         const batch = limitedTiles.slice(i, i + batchSize);
@@ -4365,50 +4811,47 @@ async function downloadDestinationOffline(btn, mapInstance) {
       }
     }
 
-    // Sauvegarde l'état "téléchargé" pour cette page
-    localStorage.setItem(`offline_ready_${window.location.pathname}`, 'true');
-    btn.textContent = '✅ Disponible hors ligne';
-    btn.classList.add('is-active');
+    localStorage.setItem(`offline_ready_${window.location.pathname}`, "true");
+    btn.textContent = "✅ Disponible hors ligne";
+    btn.classList.add("is-active");
   } catch (err) {
-    console.error('Erreur téléchargement hors ligne :', err);
-    btn.textContent = '❌ Réessayer';
+    console.error("Erreur téléchargement hors ligne :", err);
+    btn.textContent = "❌ Réessayer";
   } finally {
     btn.disabled = false;
   }
 }
 
-// Initialisation du bouton au chargement
-document.addEventListener('DOMContentLoaded', () => {
-  const offlineBtn = document.getElementById('btn-download-offline');
+document.addEventListener("DOMContentLoaded", () => {
+  const offlineBtn = document.getElementById("btn-download-offline");
   if (!offlineBtn) return;
 
-  if (localStorage.getItem(`offline_ready_${window.location.pathname}`) === 'true') {
-    offlineBtn.textContent = '✅ Disponible hors ligne';
-    offlineBtn.classList.add('is-active');
+  if (localStorage.getItem(`offline_ready_${window.location.pathname}`) === "true") {
+    offlineBtn.textContent = "✅ Disponible hors ligne";
+    offlineBtn.classList.add("is-active");
   }
 
-  offlineBtn.addEventListener('click', () => {
-    // Remplace `map` par le nom exact de ta variable Leaflet dans app.js si différent
+  offlineBtn.addEventListener("click", () => {
     const activeMap = window.destinationMap || window.map || null;
     downloadDestinationOffline(offlineBtn, activeMap);
   });
 });
+
 async function downloadHomeOffline(btn, worldMapInstance) {
-  if (!('caches' in window)) {
-    alert('Ton navigateur ne supporte pas le mode hors ligne.');
+  if (!("caches" in window)) {
+    alert("Ton navigateur ne supporte pas le mode hors ligne.");
     return;
   }
 
   btn.disabled = true;
-  btn.textContent = '⏳ Préparation...';
+  btn.textContent = "⏳ Préparation...";
 
   try {
-    // 1. Mise en cache de la page d'accueil et de ses ressources liées
-    const siteCache = await caches.open('carnet-voyage-v1');
+    const siteCache = await caches.open("carnet-voyage-v1");
     const homeAssets = [
       window.location.href,
-      './',
-      './index.html'
+      "./",
+      "./index.html"
     ];
 
     document.querySelectorAll('link[rel="stylesheet"], script[src]').forEach((el) => {
@@ -4423,11 +4866,10 @@ async function downloadHomeOffline(btn, worldMapInstance) {
       })
     );
 
-    // 2. Téléchargement d'une couche globale de carte (zooms 2 à 5 pour rester léger)
     const urlTemplate = worldMapInstance
       ? getTileUrlTemplate(worldMapInstance)
-      : 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
-    const subdomains = ['a', 'b', 'c'];
+      : "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png";
+    const subdomains = ["a", "b", "c"];
     const tileUrls = [];
 
     for (let z = 2; z <= 5; z++) {
@@ -4436,17 +4878,17 @@ async function downloadHomeOffline(btn, worldMapInstance) {
         for (let y = 0; y <= maxIndex; y++) {
           const s = subdomains[(x + y) % subdomains.length];
           const tileUrl = urlTemplate
-            .replace('{s}', s)
-            .replace('{z}', z)
-            .replace('{x}', x)
-            .replace('{y}', y)
-            .replace('{r}', '');
+            .replace("{s}", s)
+            .replace("{z}", z)
+            .replace("{x}", x)
+            .replace("{y}", y)
+            .replace("{r}", "");
           tileUrls.push(tileUrl);
         }
       }
     }
 
-    const tileCache = await caches.open('carnet-carte-tuiles-v1');
+    const tileCache = await caches.open("carnet-carte-tuiles-v1");
     let done = 0;
     const batchSize = 12;
 
@@ -4466,29 +4908,28 @@ async function downloadHomeOffline(btn, worldMapInstance) {
       btn.textContent = `📥 Carte : ${pct}%`;
     }
 
-    localStorage.setItem('offline_ready_home', 'true');
-    btn.textContent = '✅ Accueil disponible hors ligne';
-    btn.classList.add('is-active');
+    localStorage.setItem("offline_ready_home", "true");
+    btn.textContent = "✅ Accueil disponible hors ligne";
+    btn.classList.add("is-active");
   } catch (err) {
-    console.error('Erreur téléchargement accueil hors ligne :', err);
-    btn.textContent = '❌ Réessayer';
+    console.error("Erreur téléchargement accueil hors ligne :", err);
+    btn.textContent = "❌ Réessayer";
   } finally {
     btn.disabled = false;
   }
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  const homeOfflineBtn = document.getElementById('btn-download-home-offline');
+document.addEventListener("DOMContentLoaded", () => {
+  const homeOfflineBtn = document.getElementById("btn-download-home-offline");
   if (!homeOfflineBtn) return;
 
-  if (localStorage.getItem('offline_ready_home') === 'true') {
-    homeOfflineBtn.textContent = '✅ Accueil disponible hors ligne';
-    homeOfflineBtn.classList.add('is-active');
+  if (localStorage.getItem("offline_ready_home") === "true") {
+    homeOfflineBtn.textContent = "✅ Accueil disponible hors ligne";
+    homeOfflineBtn.classList.add("is-active");
   }
 
-  homeOfflineBtn.addEventListener('click', () => {
+  homeOfflineBtn.addEventListener("click", () => {
     const worldMap = window.visitorWorldMap || window.worldMap || window.map || null;
     downloadHomeOffline(homeOfflineBtn, worldMap);
   });
 });
-

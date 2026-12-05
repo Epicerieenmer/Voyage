@@ -1823,7 +1823,7 @@ const VISITOR_REGIONS_DATA = {
     lng: 1.8883,
     zoom: 5,
     unit: "régions",
-    ready: false,
+    ready: true,
     regions: [
       { name: "Nouvelle-Aquitaine (Bassin d'Arcachon / Bordeaux)", lat: 44.8378, lng: -0.5792 },
       { name: "Île-de-France (Paris)", lat: 48.8566, lng: 2.3522 },
@@ -2799,7 +2799,7 @@ const VISITOR_REGIONS_DATA = {
     lng: 101.9758,
     zoom: 6,
     unit: "États / territoires",
-    ready: false,
+    ready: true,
     regions: [
       { name: "Kuala Lumpur", lat: 3.139, lng: 101.6869 },
       { name: "Penang (George Town)", lat: 5.4141, lng: 100.3288 },
